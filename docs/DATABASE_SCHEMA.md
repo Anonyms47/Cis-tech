@@ -1,0 +1,88 @@
+# Schéma de données (proposition)
+
+PostgreSQL (Supabase, version 17 prévue ; testé localement sur 16.15). 9 migrations
+versionnées dans `supabase/migrations/`, toutes **appliquées et testées** (`pnpm test:db`).
+
+## Conventions
+
+- Clés primaires `uuid` (`gen_random_uuid()`) ; journaux en `bigint identity`.
+- **Montants : `bigint` (domaine `amount_xof`, 0 … 1 milliard), F CFA entiers.** Jamais de flottant.
+  ⚠️ Un cast SQL `numeric → bigint` **arrondit** (`10.5 → 11`) : interdit dans le code ; les
+  entrées texte/JSON de l'API sont, elles, rejetées.
+- Téléphones : domaine `phone_e164`. Slugs : domaine `slug`.
+- `timestamptz` partout ; affichage en Africa/Dakar.
+- `is_demo` sur produits, clients, commandes, zones : marque les données fictives.
+- Fonctions internes dans le schéma `private` (non exposé par l'API), `SECURITY DEFINER`
+  avec `search_path = ''`.
+
+## Entités (≈ 30 tables)
+
+| Domaine             | Tables                                                                                                                                                   |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Comptes & accès     | `profiles`, `roles`, `permissions`, `role_permissions`, `staff_members`                                                                                  |
+| Catalogue           | `brands`, `categories` (arbre), `products`, `product_variants`, `variant_costs`, `product_images`, `product_specs`, `collections`, `collection_products` |
+| Stocks              | `inventory_levels` (on_hand, reserved, available calculé), `stock_movements` (journal)                                                                   |
+| Clients & livraison | `customers` (invités possibles), `addresses` (repère/landmark), `delivery_zones`                                                                         |
+| Commandes           | `orders`, `order_items`, `order_status_history`, `payments`, `shipments`                                                                                 |
+| Engagement          | `promotions`, `promo_codes`, `wishlist_items`, `return_requests`, `return_items`, `warranty_claims`                                                      |
+| Plateforme          | `settings`, `analytics_events`, `audit_log`                                                                                                              |
+
+Choix notables :
+
+- **`variant_costs` séparée** : les variantes sont lisibles publiquement, les prix de revient non
+  (RLS par ligne, pas par colonne).
+- Utilisateurs = `auth.users` (Supabase) ; marques et comparateur sans table dédiée inutile
+  (comparaison côté client à partir de `product_specs`).
+- Pas de table « avis clients » : **aucun avis fictif** ne sera publié.
+
+## Intégrité garantie par la base
+
+| Règle                     | Mécanisme                                                                                                                                            |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Totaux cohérents          | `CHECK (total = sous-total − remise + livraison)`, remise ≤ sous-total                                                                               |
+| Prix figés à la commande  | Copie dans `order_items` (nom, SKU, prix unitaire, garantie) ; `line_total` généré ; triggers d'immutabilité des montants et lignes                  |
+| Prix barré honnête        | `compare_at_price_xof > price_xof`                                                                                                                   |
+| Pas de survente           | `0 ≤ reserved ≤ on_hand` ; `private.reserve_stock` = mise à jour conditionnelle atomique (test : 25 réservations concurrentes sur 10 → 10 acceptées) |
+| Traçabilité du stock      | `public.apply_stock_movement` : variation + journal dans la même transaction                                                                         |
+| Zone active ⇒ tarif connu | `CHECK (not is_active or fee_xof is not null)`                                                                                                       |
+| Historique des statuts    | trigger `order_status_history`                                                                                                                       |
+| Audit                     | triggers sur 18 tables ; valeurs complètes sauf tables à données personnelles (noms de colonnes seulement) ; append-only                             |
+
+## Suppression et archivage
+
+- Catalogue : `status` draft/active/archived (+ `archived_at`) ; `ON DELETE RESTRICT` dès qu'un
+  historique existe. Les commandes survivent à la suppression d'une variante (`SET NULL` + copie).
+- Clients : suppression du compte ⇒ `customers.user_id` à NULL (commandes conservées).
+  Politique de conservation / anonymisation RGPD-CDP à définir (loi sénégalaise n° 2008-12).
+
+## Politiques d'accès (RLS activée sur toutes les tables)
+
+- **Public (anon)** : catalogue _publié_ seulement, zones de livraison actives, paramètres
+  publics, disponibilité par niveau (`get_variant_availability`, sans quantités).
+- **Client** : sa fiche, ses adresses, ses commandes et lignes, ses favoris ; création de
+  retours/garanties sur ses propres commandes, statut initial imposé.
+- **Équipe** : selon permissions (`private.has_permission`). Anti-escalade : nul ne modifie sa
+  propre fiche `staff_members`.
+- **Aucune écriture client sur `orders`** : la création passera par une fonction serveur qui
+  recalcule les prix depuis le catalogue (module « commande »).
+
+Toutes ces règles sont couvertes par 70 assertions SQL (`tests/db/`).
+
+## Stockage
+
+Bucket `product-media` public en lecture, 5 Mio max, AVIF/WebP/JPEG/PNG uniquement ;
+écriture `media.manage`. Revalidation serveur (type réel, dimensions) prévue au téléversement.
+
+## Transactions
+
+Fonctions PL/pgSQL atomiques (stock). La future `place_order` regroupera, dans une seule
+transaction : recalcul des prix, réservation du stock, création commande + lignes + paiement.
+
+## Sauvegardes et environnements
+
+Voir `ENVIRONMENTS.md` et `DEPLOYMENT.md` (un projet Supabase par environnement ; sauvegardes
+quotidiennes + PITR à activer en production ; export `supabase db dump` avant chaque migration).
+
+## Types TypeScript
+
+À générer après création du projet : `pnpm exec supabase gen types typescript --linked > src/types/database.ts`.

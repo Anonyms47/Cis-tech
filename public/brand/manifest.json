@@ -1,0 +1,128 @@
+[
+  {
+    "path": "/brand/logos/logo-primary-on-light.png",
+    "width": 1282,
+    "height": 874,
+    "bytes": 83837,
+    "id": "logoPrimaryOnLight",
+    "source": "01-logo-principal-noir.png",
+    "status": "provisional"
+  },
+  {
+    "path": "/brand/logos/logo-primary-on-dark.png",
+    "width": 1367,
+    "height": 932,
+    "bytes": 99518,
+    "id": "logoPrimaryOnDark",
+    "source": "02-logo-principal-blanc.png",
+    "status": "provisional"
+  },
+  {
+    "path": "/brand/logos/logo-exploration-navy-cyan.png",
+    "width": 1297,
+    "height": 845,
+    "bytes": 726360,
+    "id": "logoExplorationNavyCyan",
+    "source": "05-logo-marine-cyan.png",
+    "status": "exploration"
+  },
+  {
+    "path": "/brand/logos/logo-original-reference.png",
+    "width": 489,
+    "height": 328,
+    "bytes": 43166,
+    "id": "logoOriginalReference",
+    "source": "logo-original-site.png",
+    "status": "reference"
+  },
+  {
+    "path": "/brand/symbols/symbol-on-light.png",
+    "width": 498,
+    "height": 505,
+    "bytes": 25356,
+    "id": "symbolOnLight",
+    "source": "01-logo-principal-noir.png (emblème extrait)",
+    "status": "provisional"
+  },
+  {
+    "path": "/brand/symbols/symbol-on-dark.png",
+    "width": 875,
+    "height": 889,
+    "bytes": 64468,
+    "id": "symbolOnDark",
+    "source": "04-embleme-blanc.png",
+    "status": "provisional"
+  },
+  {
+    "path": "/brand/symbols/symbol-badge.png",
+    "width": 498,
+    "height": 505,
+    "bytes": 33735,
+    "id": "symbolBadge",
+    "source": "01-logo-principal-noir.png (emblème + réserves blanches)",
+    "status": "provisional"
+  },
+  {
+    "path": "/brand/favicons/favicon-16.png",
+    "width": 16,
+    "height": 16,
+    "bytes": 733,
+    "id": "favicon16",
+    "source": "symbol-badge",
+    "status": "provisional"
+  },
+  {
+    "path": "/brand/favicons/favicon-32.png",
+    "width": 32,
+    "height": 32,
+    "bytes": 2147,
+    "id": "favicon32",
+    "source": "symbol-badge",
+    "status": "provisional"
+  },
+  {
+    "path": "/brand/favicons/favicon.ico",
+    "width": 48,
+    "height": 48,
+    "bytes": 6443,
+    "id": "faviconIco",
+    "source": "symbol-badge",
+    "status": "provisional"
+  },
+  {
+    "path": "/brand/app-icons/apple-touch-icon.png",
+    "width": 180,
+    "height": 180,
+    "bytes": 12216,
+    "id": "appleTouchIcon",
+    "source": "symbol-on-light",
+    "status": "provisional"
+  },
+  {
+    "path": "/brand/app-icons/icon-192.png",
+    "width": 192,
+    "height": 192,
+    "bytes": 12949,
+    "id": "pwaIcon192",
+    "source": "symbol-on-light",
+    "status": "provisional"
+  },
+  {
+    "path": "/brand/app-icons/icon-512.png",
+    "width": 512,
+    "height": 512,
+    "bytes": 40173,
+    "id": "pwaIcon512",
+    "source": "symbol-on-light",
+    "status": "provisional"
+  },
+  {
+    "path": "/brand/app-icons/icon-maskable-512.png",
+    "width": 512,
+    "height": 512,
+    "bytes": 30591,
+    "id": "pwaIconMaskable",
+    "source": "symbol-on-light",
+    "status": "provisional"
+  }
+]

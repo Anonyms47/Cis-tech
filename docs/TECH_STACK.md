@@ -1,0 +1,42 @@
+# Pile technique
+
+Versions **réellement installées** (verrouillées par `pnpm-lock.yaml`, `save-exact`).
+Environnement de vérification : Ubuntu 24.04, Node.js 22.23.5, pnpm 10.28.0.
+
+| Domaine                   | Outil                                                                          | Version                                   | Justification                                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Framework                 | Next.js (App Router, Turbopack)                                                | 16.5.1                                    | Server Components, rendu statique/ISR, optimisation images, proxy                             |
+| UI                        | React / React DOM                                                              | 19.3.1                                    | Requis par Next 16                                                                            |
+| Langage                   | TypeScript (strict + `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) | 6.0.3                                     | **TS 7 écarté** : `typescript-eslint` et `eslint-config-next` exigent `<6.1.0`                |
+| Styles                    | Tailwind CSS + @tailwindcss/postcss                                            | 4.3.5                                     | Tokens CSS natifs via `@theme`, aucun JS d'exécution                                          |
+| Données / Auth / Stockage | @supabase/supabase-js, @supabase/ssr                                           | 2.120.0 / 0.12.7                          | Postgres managé, RLS, auth par cookies (SSR)                                                  |
+| CLI Supabase              | supabase                                                                       | 3.5.0                                     | Configuration locale, migrations, génération de types                                         |
+| Validation                | Zod                                                                            | 4.6.7                                     | Environnement, entrées serveur                                                                |
+| Animations                | Motion                                                                         | 15.0.2                                    | Déclaratif, `LazyMotion` + `domAnimation` (JS réduit)                                         |
+| Icônes                    | lucide-react                                                                   | 1.89.0                                    | Import par icône (tree-shaking)                                                               |
+| Téléphones                | libphonenumber-js                                                              | 1.13.18                                   | Plan de numérotation +221 maintenu (pas de préfixes codés en dur)                             |
+| Classes                   | clsx + tailwind-merge                                                          | 2.1.1 / 3.7.3                             | Composition sûre des classes                                                                  |
+| Polices                   | @fontsource-variable/inter, /space-grotesk                                     | 5.3.1                                     | Auto-hébergées, OFL 1.1, build sans réseau tiers                                              |
+| Tests unitaires           | Vitest (+ coverage v8), Vite, @vitejs/plugin-react                             | 5.1.2 / 8.4.2 / 6.3.1                     | Rapide, ESM natif                                                                             |
+| Tests composants          | Testing Library (react, dom, jest-dom, user-event), jsdom                      | 16.3.3 / 10.4.2 / 8.0.0 / 14.6.14, 31.0.1 | Tests orientés utilisateur                                                                    |
+| E2E                       | @playwright/test                                                               | **1.63.0**                                | Aligné sur le Chromium préinstallé de l'environnement ; 1.65 disponible (à monter avec la CI) |
+| Accessibilité auto.       | @axe-core/playwright                                                           | 4.14.1                                    | Contrôles WCAG 2.2 AA dans les E2E                                                            |
+| Lint                      | ESLint + eslint-config-next                                                    | **9.39.5** / 16.5.1                       | Voir ci-dessous                                                                               |
+| Format                    | Prettier + prettier-plugin-tailwindcss                                         | 3.10.2 / 0.8.1                            | Ordre de classes déterministe                                                                 |
+| CI                        | GitHub Actions                                                                 | —                                         | Qualité, BDD, build, E2E multi-navigateurs, gitleaks                                          |
+| Hébergement visé          | Vercel                                                                         | —                                         | **Non configuré** (aucun déploiement sans autorisation)                                       |
+
+## Choix et écarts documentés
+
+- **ESLint 9 plutôt que 10.** ESLint 10 a été testé : les règles se déclenchent, mais
+  `eslint-plugin-react`, `eslint-plugin-jsx-a11y` et `eslint-plugin-import` (dépendances
+  d'`eslint-config-next`) ne déclarent pas ESLint 10. ESLint 9 est marqué « non supporté »
+  par ses mainteneurs : risque limité (outil de développement, non livré). Migration dès que
+  les plugins certifient ESLint 10 (D-003).
+- **Dépendances volontairement NON installées en phase 0** : GSAP (aucune séquence complexe
+  ne le justifie encore), React Hook Form + resolvers (aucun formulaire complexe),
+  Radix UI (Dialog, Drawer, Tabs, Tooltip, Select : décision D-009 en phase 1),
+  `@next/bundle-analyzer` (webpack uniquement ; Next 16 fournit `next experimental-analyze`).
+- **Un seul gestionnaire de paquets : pnpm** (`packageManager`, `engine-strict`,
+  `--frozen-lockfile` en CI). Scripts d'installation bloqués sauf `supabase` (`pnpm-workspace.yaml`).
+- Python 3 + Pillow + NumPy : uniquement pour le script reproductible des déclinaisons du logo.

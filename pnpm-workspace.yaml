@@ -1,0 +1,3 @@
+# Scripts d'installation explicitement autorisés (pnpm bloque les autres par défaut).
+onlyBuiltDependencies:
+  - supabase

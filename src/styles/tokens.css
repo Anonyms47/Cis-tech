@@ -1,0 +1,185 @@
+/*
+ * CIS-TECH — Design tokens (Phase 0)
+ * ------------------------------------------------------------------
+ * Source unique des valeurs de design. Les composants consomment les tokens
+ * SÉMANTIQUES (--color-surface, --color-text…), jamais les primitives directement.
+ *
+ * Statuts :
+ *   [mesuré]     valeur relevée sur le logo (docs/BRAND_ASSETS.md)
+ *   [provisoire] proposition Drifty, non validée par CIS-TECH
+ *   [exploration] piste créative secondaire NON approuvée — ne pas utiliser en production
+ *
+ * Les contrastes WCAG des paires sémantiques sont vérifiés par tests/unit/design-tokens.test.ts.
+ */
+
+:root {
+  /* ---- Primitives de marque ---- */
+  --brand-ink: #0a0a0a; /* [mesuré] encre du logo (variante 01) */
+  --brand-paper: #ffffff; /* [mesuré] fond du logo original */
+  --brand-exploration-navy: #02173f; /* [exploration] variante 05 */
+  --brand-exploration-cyan: #00cbfd; /* [exploration] variante 05 */
+
+  /* ---- Neutres [provisoire] ---- */
+  --neutral-0: #ffffff;
+  --neutral-50: #f6f6f7;
+  --neutral-100: #ededef;
+  --neutral-200: #dbdbdf;
+  --neutral-300: #c1c1c7;
+  --neutral-400: #8c8c94; /* ≥ 3:1 sur blanc (WCAG 1.4.11, bordures de champs) */
+  --neutral-500: #6d6d75;
+  --neutral-600: #55555c;
+  --neutral-700: #3e3e44;
+  --neutral-800: #26262a;
+  --neutral-900: #17171a;
+  --neutral-950: #0a0a0a;
+
+  /* ---- Rétroaction [provisoire] ---- */
+  --feedback-success-600: #157a45;
+  --feedback-success-50: #eaf6ef;
+  --feedback-danger-600: #c42b2b;
+  --feedback-danger-50: #fcecec;
+  --feedback-warning-700: #8a4b00;
+  --feedback-warning-50: #fdf3e3;
+  --feedback-info-600: #1f5fbf;
+  --feedback-info-50: #eaf1fb;
+
+  /* ---- Sémantique : surface claire (par défaut) ---- */
+  --color-background: var(--brand-paper);
+  --color-surface: var(--neutral-0);
+  --color-surface-muted: var(--neutral-50);
+  --color-surface-raised: var(--neutral-0);
+  --color-surface-inverse: var(--brand-ink);
+  --color-text: var(--brand-ink);
+  --color-text-muted: var(--neutral-600);
+  --color-text-subtle: var(--neutral-500);
+  --color-text-inverse: var(--brand-paper);
+  --color-border: var(--neutral-200);
+  --color-border-strong: var(--neutral-400);
+  --color-interactive: var(--brand-ink);
+  --color-interactive-hover: var(--neutral-800);
+  --color-interactive-active: var(--neutral-700);
+  --color-on-interactive: var(--brand-paper);
+  --color-focus-ring: var(--brand-ink);
+  --color-disabled-bg: var(--neutral-100);
+  --color-disabled-text: var(--neutral-400);
+  --color-success: var(--feedback-success-600);
+  --color-success-bg: var(--feedback-success-50);
+  --color-danger: var(--feedback-danger-600);
+  --color-danger-bg: var(--feedback-danger-50);
+  --color-warning: var(--feedback-warning-700);
+  --color-warning-bg: var(--feedback-warning-50);
+  --color-info: var(--feedback-info-600);
+  --color-info-bg: var(--feedback-info-50);
+  --color-demo-bg: #fff4c2; /* bandeau démonstration [provisoire] */
+  --color-demo-text: var(--brand-ink);
+
+  /* ---- Typographie [provisoire] — voir docs/DESIGN_SYSTEM.md ---- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-sans);
+  /* Échelle fluide (mobile → desktop), base 16 px */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --text-4xl: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  --text-5xl: clamp(2.75rem, 1.8rem + 4.4vw, 5.5rem);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.55;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.06em;
+
+  /* ---- Espacements (grille 4 px) ---- */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-section: clamp(3rem, 2rem + 5vw, 7.5rem);
+
+  /* ---- Rayons [provisoire] — l'emblème octogonal suggère des angles nets ---- */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+
+  /* ---- Ombres ---- */
+  --shadow-xs: 0 1px 2px rgb(10 10 10 / 0.06);
+  --shadow-sm: 0 2px 6px rgb(10 10 10 / 0.08);
+  --shadow-md: 0 8px 24px rgb(10 10 10 / 0.1);
+  --shadow-lg: 0 20px 48px rgb(10 10 10 / 0.14);
+
+  /* ---- Z-index (échelle fermée) ---- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-header: 200;
+  --z-drawer: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-demo-banner: 600;
+
+  /* ---- Mouvement (synchronisé avec src/lib/motion/tokens.ts) ---- */
+  --duration-instant: 80ms;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 400ms;
+  --duration-slower: 640ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1.2);
+
+  /* ---- Mise en page ---- */
+  --container-max: 90rem; /* 1440 px */
+  --container-prose: 42rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --header-height: 4rem;
+  --tap-target-min: 44px; /* WCAG 2.5.8 recommande ≥ 24 px ; 44 px visé */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* ---- Sémantique : surface sombre (sections / thème) ---- */
+[data-surface="dark"] {
+  --color-background: var(--brand-ink);
+  --color-surface: var(--neutral-900);
+  --color-surface-muted: var(--neutral-800);
+  --color-surface-raised: var(--neutral-800);
+  --color-surface-inverse: var(--brand-paper);
+  --color-text: var(--brand-paper);
+  --color-text-muted: var(--neutral-300);
+  --color-text-subtle: var(--neutral-400);
+  --color-text-inverse: var(--brand-ink);
+  --color-border: var(--neutral-700);
+  --color-border-strong: var(--neutral-500);
+  --color-interactive: var(--brand-paper);
+  --color-interactive-hover: var(--neutral-200);
+  --color-interactive-active: var(--neutral-300);
+  --color-on-interactive: var(--brand-ink);
+  --color-focus-ring: var(--brand-paper);
+  --color-disabled-bg: var(--neutral-800);
+  --color-disabled-text: var(--neutral-500);
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
