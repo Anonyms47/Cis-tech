@@ -98,6 +98,8 @@ select tests.assert(
   'variations de stock auditées');
 
 -- Purge de démonstration.
+select count(*) as categories_before from public.categories \gset
+select count(*) as observed_before from public.products p join public.product_sources s on s.product_id = p.id \gset
 begin;
 select tests.login(null, 'service_role');
 set local role service_role;
@@ -107,4 +109,7 @@ select tests.assert((select count(*) = 0 from public.products where is_demo), 'p
 select tests.assert((select count(*) = 0 from public.orders where is_demo), 'purge : commandes fictives supprimées');
 select tests.assert((select count(*) = 0 from public.delivery_zones where is_demo), 'purge : zones fictives supprimées');
 select tests.assert((select count(*) = 1 from public.products where slug = 'brouillon-test'), 'purge : données non fictives conservées');
-select tests.assert((select count(*) = 7 from public.categories), 'purge : référentiel conservé');
+select tests.assert((select count(*) = :categories_before from public.categories), 'purge : référentiel conservé');
+select tests.assert(:observed_before > 0 and (select count(*) = :observed_before from public.products p join public.product_sources s on s.product_id = p.id),
+  'purge : catalogue observé conservé');
+select tests.assert((select count(*) = 0 from public.inventory_levels where is_demo), 'purge : stocks fictifs supprimés');

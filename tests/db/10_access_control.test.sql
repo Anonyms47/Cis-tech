@@ -29,12 +29,21 @@ select id, 4000 from public.product_variants where sku = 'DEMO-EAR-001';
 
 select tests.assert((select count(*) = 4 from public.profiles), 'un profil est créé pour chaque compte');
 
+-- Références calculées avec les droits complets (catalogue observé + fixtures).
+select count(*) as active_products from public.products where status = 'active' \gset
+select count(*) as visible_variants from public.product_variants v join public.products p on p.id = v.product_id
+  where v.status = 'active' and p.status = 'active' \gset
+select count(*) as all_products from public.products \gset
+select count(*) as all_costs from public.variant_costs \gset
+select tests.assert(:active_products > 2 and (select count(*) > 0 from public.products where status = 'draft'),
+  'jeu de test : produits publiés et brouillons présents');
+
 -- ---- Visiteur anonyme ----
 begin;
 set local role anon;
-select tests.assert((select count(*) = 2 from public.products), 'anon : seuls les produits publiés sont visibles');
+select tests.assert((select count(*) = :active_products from public.products), 'anon : seuls les produits publiés sont visibles');
 select tests.assert((select count(*) = 0 from public.products where status = 'draft'), 'anon : aucun brouillon');
-select tests.assert((select count(*) = 2 from public.product_variants), 'anon : variantes des produits publiés uniquement');
+select tests.assert((select count(*) = :visible_variants from public.product_variants), 'anon : variantes des produits publiés uniquement');
 select tests.assert((select count(*) = 0 from public.variant_costs), 'anon : prix de revient invisibles');
 select tests.assert((select count(*) = 0 from public.inventory_levels), 'anon : quantités de stock invisibles');
 select tests.assert((select count(*) = 0 from public.orders), 'anon : aucune commande visible');
@@ -99,7 +108,7 @@ rollback;
 begin;
 select tests.login(:editor);
 set local role authenticated;
-select tests.assert((select count(*) = 3 from public.products), 'éditeur : voit aussi les brouillons');
+select tests.assert((select count(*) = :all_products and count(*) filter (where status = 'draft') > 0 from public.products), 'éditeur : voit aussi les brouillons');
 select tests.assert((select count(*) = 0 from public.orders), 'éditeur : pas d''accès aux commandes');
 select tests.assert((select count(*) = 0 from public.variant_costs), 'éditeur : pas d''accès aux marges');
 insert into public.products (slug, name) values ('nouveau-produit-test', 'Nouveau (test)');
@@ -121,7 +130,7 @@ select tests.login(:owner);
 set local role authenticated;
 select tests.assert(public.has_permission('users.manage'), 'direction : permission users.manage');
 select tests.assert((select count(*) = 2 from public.orders), 'direction : voit toutes les commandes');
-select tests.assert((select count(*) = 1 from public.variant_costs), 'direction : voit les marges');
+select tests.assert((select count(*) = :all_costs and :all_costs > 0 from public.variant_costs), 'direction : voit les marges');
 update public.staff_members set role_code = 'support' where user_id = auth.uid();
 select tests.assert((select role_code = 'owner' from public.staff_members where user_id = auth.uid()),
   'direction : ne peut pas modifier son propre rôle (anti-verrouillage)');

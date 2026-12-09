@@ -27,7 +27,10 @@
     "brand:build": "python3 -I scripts/brand/build_brand_assets.py",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm secrets:scan",
     "brand:marks": ".venv-brand/bin/python -I scripts/brand/build_brand_marks.py",
-    "brand:verify": "node scripts/brand/verify-marks.mjs"
+    "brand:verify": "node scripts/brand/verify-marks.mjs",
+    "catalog:extract": "node scripts/catalog/extract-official.mjs",
+    "catalog:normalize": "node scripts/catalog/normalize-official.mjs",
+    "catalog:sql": "node scripts/catalog/build-catalog-sql.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.3.2",

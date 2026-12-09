@@ -9,12 +9,12 @@ UX-02;P0;11;Responsive;12 largeurs, pas de débordement involontaire;Captures + 
 UX-03;P0;02;Composants;Select/combobox/dialog/drawer/focus/états corrects;Tests composants + E2E;NON_COMMENCÉ;;;;;
 UX-04;P0;05;Confort;Panier/favoris persistants, retour et erreurs;E2E;NON_COMMENCÉ;;;;;
 ST-01;P0;04;Pages;Routes essentielles fonctionnelles, pages facultatives conditionnelles;Smoke + revue;NON_COMMENCÉ;;;;;
-ST-02;P0;03;Catalogue;Exhaustivité mesurée, prix/provenance, inconnues explicites;Rapport import;EN_COURS;scripts/catalog/*, data/catalog/*;node scripts/catalog/extract-official.mjs + normalize-official.mjs;40 fiches observées (40 cartes rendues = 40 enregistrements), 62 images officielles téléchargées, 25 tierces exclues, 14 anomalies;docs/master-execution/CATALOG_EXTRACTION.md;Import en base à faire
+ST-02;P0;03;Catalogue;Exhaustivité mesurée, prix/provenance, inconnues explicites;Rapport import;EN_COURS;scripts/catalog/*, data/catalog/*, supabase/seeds/10_catalog_observed.sql;"pnpm catalog:extract / catalog:normalize / catalog:sql ; tests/db/40_search_catalog.test.sql";"40 produits, 101 variantes, 57 images importés avec provenance ; 22 assertions recherche/catalogue OK ; affichage vitrine à faire";docs/master-execution/CATALOG_EXTRACTION.md;Import en base à faire
 ST-03;P0;03;Recherche;Synonymes, fautes, budget, résultats pertinents;Tests recherche;NON_COMMENCÉ;;;;;
 ST-04;P1;05;Smart shopping;Finder/Compare/appareil sans compatibilité inventée;E2E;NON_COMMENCÉ;;;;;
-CO-01;P0;06;Checkout;Invité 3 étapes, prix serveur, retry sans doublon;E2E + intégration;NON_COMMENCÉ;;;;;
-CO-02;P0;06;États;Commercial/logistique/paiement indépendants, suivi isolé;Tests transitions;NON_COMMENCÉ;;;;;
-CO-03;P0;06;Stock;Concurrence 25/10, aucune double sortie, retour contrôlé;SQL concurrence;NON_COMMENCÉ;;;;;
+CO-01;P0;06;Checkout;Invité 3 étapes, prix serveur, retry sans doublon;E2E + intégration;EN_COURS;private.place_order;tests/db/30_order_engine.test.sql;"Prix relus en base, price_changed, payload_changed, idempotence testés en SQL ; parcours invité à faire";;
+CO-02;P0;06;États;Commercial/logistique/paiement indépendants, suivi isolé;Tests transitions;EN_COURS;supabase/migrations/20261210090300_order_engine.sql;tests/db/30_order_engine.test.sql;"36 assertions OK (axes, versions, motifs, clôture) ; interface et suivi isolé à faire";;
+CO-03;P0;06;Stock;Concurrence 25/10, aucune double sortie, retour contrôlé;SQL concurrence;EN_COURS;supabase/migrations/20261210090200_stock_model.sql, 20261210090300_order_engine.sql;pnpm test:db (concurrence moteur);"25 confirmations / stock 10 : 10 confirmées, 15 refusées, 10/10/0 ; double soumission : 1 commande, 0 erreur ; quarantaine testée";;
 CO-04;P0;06;Paiement;Simulation claire, état vérifié, webhook/replay selon adaptateur;Tests intégration;NON_COMMENCÉ;;;;;
 CO-05;P0;06;Livraison;Zone/frais/délais et échec/reprogrammation corrects;E2E;NON_COMMENCÉ;;;;;
 CM-01;P0;09;WhatsApp;URL encodée et interdite vers réel en démo;Tests sécurité;NON_COMMENCÉ;;;;;

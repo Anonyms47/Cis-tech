@@ -48,8 +48,11 @@ run "$WORK/db/00_supabase_stub.sql"
 run "$WORK/db/01_helpers.sql"
 echo "Migrations :"
 for migration in "$WORK"/supabase/migrations/*.sql; do run "$migration"; done
-echo "Seed de démonstration :"
+echo "Seed et jeux de données (catalogue observé + opérations [DÉMO]) :"
 run "$WORK/supabase/seed.sql"
+for seed in "$WORK"/supabase/seeds/*.sql; do run "$seed"; done
+echo "Fixtures de test :"
+run "$WORK/db/02_fixtures.sql"
 echo "Tests d'intégration :"
 for test in "$WORK"/db/[1-9]*.test.sql; do run "$test"; done
 
