@@ -2,6 +2,11 @@ import { expect, test } from "@playwright/test";
 
 import { E2E_CREDENTIALS } from "../../playwright.config";
 
+function validAuthorization(): string {
+  const { username, password } = E2E_CREDENTIALS;
+  return `Basic ${Buffer.from(`${username}:${password}`).toString("base64")}`;
+}
+
 /** La préproduction doit être réellement protégée (robots/noindex ne suffisent pas). */
 test.describe("restriction d'accès de la préproduction", () => {
   // `fetch` natif : aucune option Playwright (les contextes Playwright hériteraient des
@@ -21,6 +26,11 @@ test.describe("restriction d'accès de la préproduction", () => {
     "/robots.txt",
     "/manifest.webmanifest",
     "/page-inconnue",
+    // Phase 0.1 : plus aucune exception (fichiers de marque, optimiseur d'images).
+    "/brand/marks/full-signature-obsidian.svg",
+    "/brand/logos/logo-primary-on-light.png",
+    "/brand/favicons/favicon.ico",
+    "/_next/image?url=%2Fimages%2Fproduit.png&w=64&q=75",
   ]) {
     test(`refuse ${path} sans identifiants`, async () => {
       const response = await anonymous.get(path);
@@ -30,8 +40,15 @@ test.describe("restriction d'accès de la préproduction", () => {
     });
   }
 
-  test("laisse passer uniquement les fichiers de marque statiques (non confidentiels)", async () => {
-    expect((await anonymous.get("/brand/logos/logo-primary-on-light.png")).status).toBe(200);
+  test("protège aussi les ressources de build (JavaScript contenant les textes)", async () => {
+    const page = await anonymous.get("/", { headers: { authorization: validAuthorization() } });
+    const chunk = /\/_next\/static\/[^"]+\.js/.exec(await page.text())?.[0];
+    expect(chunk).toBeDefined();
+    expect((await anonymous.get(chunk ?? "")).status).toBe(401);
+    const authorized = await anonymous.get(chunk ?? "", {
+      headers: { authorization: validAuthorization() },
+    });
+    expect(authorized.status).toBe(200);
   });
 
   test("refuse des identifiants erronés", async () => {
@@ -42,11 +59,8 @@ test.describe("restriction d'accès de la préproduction", () => {
   });
 
   test("accepte les identifiants valides", async () => {
-    const token = Buffer.from(`${E2E_CREDENTIALS.username}:${E2E_CREDENTIALS.password}`).toString(
-      "base64",
-    );
     const response = await anonymous.get("/api/health", {
-      headers: { authorization: `Basic ${token}` },
+      headers: { authorization: validAuthorization() },
     });
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({

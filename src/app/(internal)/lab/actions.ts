@@ -5,6 +5,7 @@ import { z } from "zod";
 import { isLabEnabled } from "@/config/env.schema";
 import { getServerEnv } from "@/config/env.server";
 import { normalizeSenegalPhone } from "@/lib/locale/phone";
+import { enforceRateLimit } from "@/server/security/rate-limit";
 
 export interface PhoneCheckState {
   status: "idle" | "valid" | "invalid";
@@ -27,6 +28,9 @@ export async function checkPhoneAction(
 ): Promise<PhoneCheckState> {
   // La Server Action est un endpoint public : elle revérifie elle-même son autorisation.
   if (!isLabEnabled(getServerEnv())) return { status: "invalid", message: "Indisponible." };
+  if (!(await enforceRateLimit("labTool")).allowed) {
+    return { status: "invalid", message: "Trop de requêtes, réessayez dans une minute." };
+  }
   const parsed = inputSchema.safeParse({ phone: formData.get("phone") ?? "" });
   if (!parsed.success) return { status: "invalid", message: MESSAGES.invalid };
   const result = normalizeSenegalPhone(parsed.data.phone);

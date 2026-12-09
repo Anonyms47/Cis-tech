@@ -25,10 +25,12 @@
     "test:e2e:ui": "playwright test --ui",
     "secrets:scan": "node scripts/security/scan-secrets.mjs",
     "brand:build": "python3 -I scripts/brand/build_brand_assets.py",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm secrets:scan"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm secrets:scan",
+    "brand:marks": ".venv-brand/bin/python -I scripts/brand/build_brand_marks.py",
+    "brand:verify": "node scripts/brand/verify-marks.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "5.3.1",
+    "@fontsource-variable/manrope": "5.3.2",
     "@fontsource-variable/space-grotesk": "5.3.1",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.120.0",

@@ -18,6 +18,10 @@
   --color-interactive-hover: var(--color-interactive-hover);
   --color-interactive-active: var(--color-interactive-active);
   --color-on-interactive: var(--color-on-interactive);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-on-accent: var(--color-on-accent);
+  --color-link: var(--color-link);
   --color-focus: var(--color-focus-ring);
   --color-disabled: var(--color-disabled-bg);
   --color-disabled-fg: var(--color-disabled-text);

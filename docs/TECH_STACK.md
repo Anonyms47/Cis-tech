@@ -16,7 +16,7 @@ Environnement de vérification : Ubuntu 24.04, Node.js 22.23.5, pnpm 10.28.0.
 | Icônes                    | lucide-react                                                                   | 1.89.0                                    | Import par icône (tree-shaking)                                                               |
 | Téléphones                | libphonenumber-js                                                              | 1.13.18                                   | Plan de numérotation +221 maintenu (pas de préfixes codés en dur)                             |
 | Classes                   | clsx + tailwind-merge                                                          | 2.1.1 / 3.7.3                             | Composition sûre des classes                                                                  |
-| Polices                   | @fontsource-variable/inter, /space-grotesk                                     | 5.3.1                                     | Auto-hébergées, OFL 1.1, build sans réseau tiers                                              |
+| Polices                   | @fontsource-variable/manrope, /space-grotesk                                   | 5.3.2 / 5.3.1                             | Auto-hébergées, OFL 1.1 ; Manrope remplace Inter (D-005, Phase 0.1)                           |
 | Tests unitaires           | Vitest (+ coverage v8), Vite, @vitejs/plugin-react                             | 5.1.2 / 8.4.2 / 6.3.1                     | Rapide, ESM natif                                                                             |
 | Tests composants          | Testing Library (react, dom, jest-dom, user-event), jsdom                      | 16.3.3 / 10.4.2 / 8.0.0 / 14.6.14, 31.0.1 | Tests orientés utilisateur                                                                    |
 | E2E                       | @playwright/test                                                               | **1.63.0**                                | Aligné sur le Chromium préinstallé de l'environnement ; 1.65 disponible (à monter avec la CI) |
@@ -39,4 +39,8 @@ Environnement de vérification : Ubuntu 24.04, Node.js 22.23.5, pnpm 10.28.0.
   `@next/bundle-analyzer` (webpack uniquement ; Next 16 fournit `next experimental-analyze`).
 - **Un seul gestionnaire de paquets : pnpm** (`packageManager`, `engine-strict`,
   `--frozen-lockfile` en CI). Scripts d'installation bloqués sauf `supabase` (`pnpm-workspace.yaml`).
-- Python 3 + Pillow + NumPy : uniquement pour le script reproductible des déclinaisons du logo.
+- Python 3, outillage de marque uniquement (jamais livré) : environnement isolé `.venv-brand`,
+  versions figées dans `scripts/brand/requirements.txt` (numpy 2.5.5, pillow 13.0.0, fonttools
+  4.69.1, brotli 1.2.1, uharfbuzz 0.57.0) : contours de police, mise en forme du slogan,
+  génération des SVG et icônes (D-025).
+- Limitation de débit distribuée : **aucune dépendance** ajoutée ; client REST écrit sur `fetch`.

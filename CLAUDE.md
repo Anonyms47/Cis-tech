@@ -20,16 +20,26 @@ CIS-TECH (Dakar). Langue : français. Devise : XOF (F CFA, entiers). Fuseau : Af
 ## Marque
 
 - Respecter l'identité graphique originale (`brand-source/original-pack/Reference`).
-- N'utiliser que les variantes validées via `<Logo>` ; toute ressource non validée doit être
+- N'afficher le logo que via `<Logo>` (variante ou contexte) ; toute ressource non validée doit être
   identifiée comme telle. `03-embleme-noir` (hexagone) est **rejeté**. Originaux en lecture seule.
 - Les valeurs graphiques non validées restent marquées « provisoire ».
+- Système de marque : une seule géométrie de référence (`scripts/brand/build_brand_marks.py`) ;
+  ne jamais éditer les SVG générés à la main ni créer une variante hors de ce script.
+  Reconstruction vectorielle **non officielle** tant que CIS-TECH ne l'a pas approuvée.
+- Palette : Obsidian, Carbon, Pure White, Ice Silver, Titanium, Signal Blue. **Titanium jamais
+  en texte sur fond clair ; Signal Blue jamais en texte sur fond sombre** (tests de contraste).
+  La piste marine/cyan reste une exploration : aucun token ne l'utilise.
+- Polices : Space Grotesk (titres), Manrope (interface) ; IBM Plex Mono seulement si justifiée.
 
 ## Code
 
 - TypeScript strict maintenu : pas de `any`, `@ts-ignore`, `eslint-disable` abusif ni test exclu.
 - Toute logique sensible (prix, totaux, stock, permissions, mode démo) est appliquée côté
   serveur et en base. Server Actions et Route Handlers : validation Zod + `requirePermission()`
-  si administration + `requireRealOperation()` si effet réel + erreurs via `toPublicError`.
+  si administration, `requireRealOperation()` si effet réel, `enforceRateLimit()` si sensible,
+  erreurs via `toPublicError`.
+- CSP à nonce : aucun script inline sans nonce ; ne jamais réintroduire `'unsafe-inline'` pour
+  les scripts.
 - Montants : `Xof` (entiers) via `src/lib/commerce/money.ts` ; jamais de flottant ni de cast numeric→bigint.
 - Variables d'environnement lues uniquement via `src/config/env.*`.
 - Composants : tokens sémantiques uniquement (pas de couleurs en dur), accessibles WCAG 2.2 AA,

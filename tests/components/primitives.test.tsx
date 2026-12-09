@@ -2,7 +2,6 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import { Logo } from "@/components/brand/logo";
 import { Price } from "@/components/commerce/price";
 import { DemoBanner } from "@/components/shared/demo-banner";
 import { Button } from "@/components/ui/button";
@@ -70,26 +69,6 @@ describe("Price", () => {
   it("ignore un prix de comparaison inférieur (fausse promotion)", () => {
     render(<Price amount={toXof(9900)} compareAt={toXof(5000)} />);
     expect(screen.queryByText("Prix précédent :")).toBeNull();
-  });
-});
-
-describe("Logo", () => {
-  it("sélectionne la variante adaptée au fond et conserve les proportions", () => {
-    render(<Logo variant="full" height={100} surface="dark" />);
-    const img = screen.getByRole("img", { name: "CIS-TECH" });
-    expect(img.getAttribute("src")).toContain("logo-primary-on-dark");
-    expect(img).toHaveAttribute("height", "100");
-    expect(Number(img.getAttribute("width"))).toBe(Math.round((1367 / 932) * 100));
-  });
-
-  it("utilise l'emblème seul en navigation mobile", () => {
-    render(<Logo context="header-mobile" />);
-    expect(screen.getByRole("img").getAttribute("src")).toContain("symbol-on-light");
-  });
-
-  it("peut être décoratif (alt vide)", () => {
-    const { container } = render(<Logo context="loader" decorative />);
-    expect(container.querySelector("img")).toHaveAttribute("alt", "");
   });
 });
 

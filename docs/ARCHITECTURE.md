@@ -19,20 +19,21 @@ cis-tech/
 │   ├── app/
 │   │   ├── (storefront)/page.tsx     Page d'attente temporaire (PAS l'accueil)
 │   │   ├── (internal)/lab/           Laboratoire technique (jamais en production)
-│   │   ├── api/health/route.ts       Sonde de santé (booléens non sensibles)
+│   │   ├── api/health/route.ts       Sonde de santé (`{status:"ok"}` seul en production)
 │   │   ├── layout.tsx, error.tsx, global-error.tsx, not-found.tsx
 │   │   └── robots.ts, manifest.ts
 │   ├── components/
 │   │   ├── ui/          Button, IconButton, Input, Badge, Skeleton
 │   │   ├── layout/      Container, Section
-│   │   ├── brand/       Logo + brand-assets.generated.ts
+│   │   ├── brand/       Logo (SVG inline) + brand-marks.generated.ts
 │   │   ├── commerce/    Price (fondation provisoire)
 │   │   ├── shared/      DemoBanner, SkipLink
 │   │   └── animations/  MotionProvider, Reveal
 │   ├── config/          env.schema (pur) / env.server / env.client, locale, site, security-headers
 │   ├── lib/             commerce/money, locale/{phone,dates}, security/{basic-auth,rate-limit},
 │   │                    supabase/{client,server,admin}, motion/, whatsapp/, logger, errors, utils/
-│   ├── server/          auth/{permissions,require-permission}, demo/{policy,guard}
+│   ├── server/          auth/{permissions,require-permission}, demo/{policy,guard},
+│   │                    security/rate-limit (enforceRateLimit)
 │   ├── styles/          tokens.css, globals.css, fonts.ts
 │   └── proxy.ts         Restriction d'accès des déploiements privés (Next 16)
 ├── supabase/            config.jsonc, migrations/ (9), seed.sql

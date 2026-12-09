@@ -1,0 +1,173 @@
+[
+  {
+    "path": "/brand/marks/full-signature-obsidian.svg",
+    "width": 520.5,
+    "height": 363.47,
+    "bytes": 20691,
+    "status": "provisional",
+    "id": "fullSignature:obsidian",
+    "mark": "Full Signature"
+  },
+  {
+    "path": "/brand/marks/full-signature-white.svg",
+    "width": 520.5,
+    "height": 363.47,
+    "bytes": 20691,
+    "status": "provisional",
+    "id": "fullSignature:white",
+    "mark": "Full Signature"
+  },
+  {
+    "path": "/brand/marks/horizontal-lockup-obsidian.svg",
+    "width": 858.34,
+    "height": 200,
+    "bytes": 3798,
+    "status": "provisional",
+    "id": "horizontalLockup:obsidian",
+    "mark": "Horizontal Lockup"
+  },
+  {
+    "path": "/brand/marks/horizontal-lockup-white.svg",
+    "width": 858.34,
+    "height": 200,
+    "bytes": 3798,
+    "status": "provisional",
+    "id": "horizontalLockup:white",
+    "mark": "Horizontal Lockup"
+  },
+  {
+    "path": "/brand/marks/compact-signature-obsidian.svg",
+    "width": 340,
+    "height": 281.13,
+    "bytes": 3844,
+    "status": "provisional",
+    "id": "compactSignature:obsidian",
+    "mark": "Compact Signature"
+  },
+  {
+    "path": "/brand/marks/compact-signature-white.svg",
+    "width": 340,
+    "height": 281.13,
+    "bytes": 3844,
+    "status": "provisional",
+    "id": "compactSignature:white",
+    "mark": "Compact Signature"
+  },
+  {
+    "path": "/brand/marks/brand-symbol-obsidian.svg",
+    "width": 200,
+    "height": 200,
+    "bytes": 696,
+    "status": "provisional",
+    "id": "brandSymbol:obsidian",
+    "mark": "Brand Symbol"
+  },
+  {
+    "path": "/brand/marks/brand-symbol-white.svg",
+    "width": 200,
+    "height": 200,
+    "bytes": 696,
+    "status": "provisional",
+    "id": "brandSymbol:white",
+    "mark": "Brand Symbol"
+  },
+  {
+    "path": "/brand/marks/micro-mark-obsidian.svg",
+    "width": 200,
+    "height": 200,
+    "bytes": 367,
+    "status": "provisional",
+    "id": "microMark:obsidian",
+    "mark": "Micro Mark"
+  },
+  {
+    "path": "/brand/marks/micro-mark-white.svg",
+    "width": 200,
+    "height": 200,
+    "bytes": 367,
+    "status": "provisional",
+    "id": "microMark:white",
+    "mark": "Micro Mark"
+  },
+  {
+    "path": "/brand/marks/motion-mark.svg",
+    "width": 200,
+    "height": 200,
+    "bytes": 1053,
+    "status": "provisional",
+    "id": "motionMark",
+    "mark": "Motion Mark"
+  },
+  {
+    "path": "/brand/favicons/favicon.svg",
+    "width": 200,
+    "height": 200,
+    "bytes": 361,
+    "status": "provisional",
+    "id": "faviconSvg",
+    "mark": "Micro Mark"
+  },
+  {
+    "path": "/brand/favicons/favicon-16.png",
+    "width": 16,
+    "height": 16,
+    "bytes": 663,
+    "status": "provisional",
+    "id": "favicon16",
+    "mark": "Micro Mark"
+  },
+  {
+    "path": "/brand/favicons/favicon-32.png",
+    "width": 32,
+    "height": 32,
+    "bytes": 1595,
+    "status": "provisional",
+    "id": "favicon32",
+    "mark": "Micro Mark"
+  },
+  {
+    "path": "/brand/favicons/favicon.ico",
+    "width": 48,
+    "height": 48,
+    "bytes": 4800,
+    "status": "provisional",
+    "id": "faviconIco",
+    "mark": "Micro Mark"
+  },
+  {
+    "path": "/brand/app-icons/apple-touch-icon.png",
+    "width": 180,
+    "height": 180,
+    "bytes": 12321,
+    "status": "provisional",
+    "id": "appleTouchIcon",
+    "mark": "Brand Symbol"
+  },
+  {
+    "path": "/brand/app-icons/icon-192.png",
+    "width": 192,
+    "height": 192,
+    "bytes": 13412,
+    "status": "provisional",
+    "id": "pwaIcon192",
+    "mark": "Brand Symbol"
+  },
+  {
+    "path": "/brand/app-icons/icon-512.png",
+    "width": 512,
+    "height": 512,
+    "bytes": 38901,
+    "status": "provisional",
+    "id": "pwaIcon512",
+    "mark": "Brand Symbol"
+  },
+  {
+    "path": "/brand/app-icons/icon-maskable-512.png",
+    "width": 512,
+    "height": 512,
+    "bytes": 32330,
+    "status": "provisional",
+    "id": "pwaIconMaskable",
+    "mark": "Brand Symbol"
+  }
+]

@@ -1,80 +1,96 @@
 /*
- * CIS-TECH — Design tokens (Phase 0)
+ * CIS-TECH — Design tokens (Phase 0.1 — direction « Connected by Design »)
  * ------------------------------------------------------------------
  * Source unique des valeurs de design. Les composants consomment les tokens
  * SÉMANTIQUES (--color-surface, --color-text…), jamais les primitives directement.
  *
  * Statuts :
- *   [mesuré]     valeur relevée sur le logo (docs/BRAND_ASSETS.md)
- *   [provisoire] proposition Drifty, non validée par CIS-TECH
+ *   [retenu]      arbitré par Drifty (Phase 0.1), en attente de validation CIS-TECH
+ *   [dérivé]      calculé à partir d'une couleur retenue pour satisfaire WCAG 2.2 AA
+ *   [provisoire]  proposition Drifty, non arbitrée
  *   [exploration] piste créative secondaire NON approuvée — ne pas utiliser en production
  *
- * Les contrastes WCAG des paires sémantiques sont vérifiés par tests/unit/design-tokens.test.ts.
+ * Règles de contraste (vérifiées en contexte par tests/unit/design-tokens.test.ts) :
+ *   texte ordinaire ≥ 4,5:1 · grand texte et composants d'interface ≥ 3:1.
+ *   Titanium (2,73:1 sur blanc) n'est JAMAIS un texte sur fond clair.
+ *   Signal Blue (3,85:1 sur Obsidian) est remplacé par --brand-signal-blue-light sur fond sombre.
  */
 
 :root {
-  /* ---- Primitives de marque ---- */
-  --brand-ink: #0a0a0a; /* [mesuré] encre du logo (variante 01) */
-  --brand-paper: #ffffff; /* [mesuré] fond du logo original */
+  /* ---- Palette de marque [retenu] ---- */
+  --brand-obsidian: #08090b;
+  --brand-carbon: #14161a;
+  --brand-white: #ffffff;
+  --brand-ice-silver: #f3f5f7;
+  --brand-titanium: #969da8;
+  --brand-signal-blue: #2563eb;
+  --brand-signal-blue-strong: #1d4ed8; /* [dérivé] survol / pression sur fond clair */
+  --brand-signal-blue-light: #6b9bf5; /* [dérivé] accent sur fond sombre (≥ 4,9:1) */
   --brand-exploration-navy: #02173f; /* [exploration] variante 05 */
   --brand-exploration-cyan: #00cbfd; /* [exploration] variante 05 */
 
-  /* ---- Neutres [provisoire] ---- */
-  --neutral-0: #ffffff;
-  --neutral-50: #f6f6f7;
-  --neutral-100: #ededef;
-  --neutral-200: #dbdbdf;
-  --neutral-300: #c1c1c7;
-  --neutral-400: #8c8c94; /* ≥ 3:1 sur blanc (WCAG 1.4.11, bordures de champs) */
-  --neutral-500: #6d6d75;
-  --neutral-600: #55555c;
-  --neutral-700: #3e3e44;
-  --neutral-800: #26262a;
-  --neutral-900: #17171a;
-  --neutral-950: #0a0a0a;
+  /* ---- Neutres froids [dérivé] — ancrés sur Ice Silver, Titanium, Carbon et Obsidian ---- */
+  --neutral-0: var(--brand-white);
+  --neutral-50: var(--brand-ice-silver);
+  --neutral-100: #e6e9ed;
+  --neutral-200: #d3d8de;
+  --neutral-300: #b6bcc5;
+  --neutral-400: var(--brand-titanium);
+  --neutral-500: #7a818d; /* ≥ 3:1 sur blanc, Ice Silver, Obsidian et Carbon (bordures de champs) */
+  --neutral-600: #5c636e; /* ≥ 4,5:1 sur blanc et Ice Silver (texte atténué) */
+  --neutral-700: #424851;
+  --neutral-800: #2a2e35;
+  --neutral-900: var(--brand-carbon);
+  --neutral-950: var(--brand-obsidian);
 
   /* ---- Rétroaction [provisoire] ---- */
   --feedback-success-600: #157a45;
   --feedback-success-50: #eaf6ef;
+  --feedback-success-400: #4ade80; /* fond sombre */
   --feedback-danger-600: #c42b2b;
   --feedback-danger-50: #fcecec;
+  --feedback-danger-400: #f87171; /* fond sombre */
   --feedback-warning-700: #8a4b00;
   --feedback-warning-50: #fdf3e3;
-  --feedback-info-600: #1f5fbf;
-  --feedback-info-50: #eaf1fb;
+  --feedback-warning-400: #fbbf24; /* fond sombre */
 
-  /* ---- Sémantique : surface claire (par défaut) ---- */
-  --color-background: var(--brand-paper);
+  /* ---- Sémantique : surface claire (interfaces commerciales, par défaut) ---- */
+  --color-background: var(--brand-white);
   --color-surface: var(--neutral-0);
   --color-surface-muted: var(--neutral-50);
   --color-surface-raised: var(--neutral-0);
-  --color-surface-inverse: var(--brand-ink);
-  --color-text: var(--brand-ink);
-  --color-text-muted: var(--neutral-600);
-  --color-text-subtle: var(--neutral-500);
-  --color-text-inverse: var(--brand-paper);
-  --color-border: var(--neutral-200);
-  --color-border-strong: var(--neutral-400);
-  --color-interactive: var(--brand-ink);
+  --color-surface-inverse: var(--brand-obsidian);
+  --color-text: var(--brand-obsidian);
+  --color-text-muted: var(--neutral-700);
+  --color-text-subtle: var(--neutral-600);
+  --color-text-inverse: var(--brand-white);
+  --color-border: var(--neutral-100); /* décoratif uniquement (séparateurs) */
+  --color-border-strong: var(--neutral-500); /* limites de composants (champs, cases) */
+  --color-interactive: var(--brand-obsidian);
   --color-interactive-hover: var(--neutral-800);
   --color-interactive-active: var(--neutral-700);
-  --color-on-interactive: var(--brand-paper);
-  --color-focus-ring: var(--brand-ink);
+  --color-on-interactive: var(--brand-white);
+  --color-accent: var(--brand-signal-blue);
+  --color-accent-hover: var(--brand-signal-blue-strong);
+  --color-on-accent: var(--brand-white);
+  --color-link: var(--brand-signal-blue);
+  --color-focus-ring: var(--brand-signal-blue);
   --color-disabled-bg: var(--neutral-100);
-  --color-disabled-text: var(--neutral-400);
+  /* WCAG 1.4.3 exempte les composants désactivés ; on conserve néanmoins ≥ 3:1. */
+  --color-disabled-text: var(--neutral-600);
   --color-success: var(--feedback-success-600);
   --color-success-bg: var(--feedback-success-50);
   --color-danger: var(--feedback-danger-600);
   --color-danger-bg: var(--feedback-danger-50);
   --color-warning: var(--feedback-warning-700);
   --color-warning-bg: var(--feedback-warning-50);
-  --color-info: var(--feedback-info-600);
-  --color-info-bg: var(--feedback-info-50);
+  --color-info: var(--brand-signal-blue-strong);
+  --color-info-bg: #eaf1fb;
   --color-demo-bg: #fff4c2; /* bandeau démonstration [provisoire] */
-  --color-demo-text: var(--brand-ink);
+  --color-demo-text: var(--brand-obsidian);
 
-  /* ---- Typographie [provisoire] — voir docs/DESIGN_SYSTEM.md ---- */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  /* ---- Typographie [retenu] : Manrope (interface), Space Grotesk (titres) — D-005 ---- */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-space-grotesk), var(--font-sans);
   /* Échelle fluide (mobile → desktop), base 16 px */
   --text-xs: 0.75rem;
@@ -122,10 +138,10 @@
   --radius-full: 9999px;
 
   /* ---- Ombres ---- */
-  --shadow-xs: 0 1px 2px rgb(10 10 10 / 0.06);
-  --shadow-sm: 0 2px 6px rgb(10 10 10 / 0.08);
-  --shadow-md: 0 8px 24px rgb(10 10 10 / 0.1);
-  --shadow-lg: 0 20px 48px rgb(10 10 10 / 0.14);
+  --shadow-xs: 0 1px 2px rgb(8 9 11 / 0.06);
+  --shadow-sm: 0 2px 6px rgb(8 9 11 / 0.08);
+  --shadow-md: 0 8px 24px rgb(8 9 11 / 0.1);
+  --shadow-lg: 0 20px 48px rgb(8 9 11 / 0.14);
 
   /* ---- Z-index (échelle fermée) ---- */
   --z-base: 0;
@@ -160,26 +176,39 @@
   --safe-right: env(safe-area-inset-right, 0px);
 }
 
-/* ---- Sémantique : surface sombre (sections / thème) ---- */
+/* ---- Sémantique : surface sombre (sections éditoriales) ---- */
 [data-surface="dark"] {
-  --color-background: var(--brand-ink);
-  --color-surface: var(--neutral-900);
-  --color-surface-muted: var(--neutral-800);
+  --color-background: var(--brand-obsidian);
+  --color-surface: var(--brand-carbon);
+  --color-surface-muted: var(--brand-carbon);
   --color-surface-raised: var(--neutral-800);
-  --color-surface-inverse: var(--brand-paper);
-  --color-text: var(--brand-paper);
+  --color-surface-inverse: var(--brand-white);
+  --color-text: var(--brand-white);
   --color-text-muted: var(--neutral-300);
-  --color-text-subtle: var(--neutral-400);
-  --color-text-inverse: var(--brand-ink);
-  --color-border: var(--neutral-700);
+  --color-text-subtle: var(--brand-titanium);
+  --color-text-inverse: var(--brand-obsidian);
+  --color-border: var(--neutral-800); /* décoratif */
   --color-border-strong: var(--neutral-500);
-  --color-interactive: var(--brand-paper);
-  --color-interactive-hover: var(--neutral-200);
-  --color-interactive-active: var(--neutral-300);
-  --color-on-interactive: var(--brand-ink);
-  --color-focus-ring: var(--brand-paper);
+  --color-interactive: var(--brand-white);
+  --color-interactive-hover: var(--neutral-100);
+  --color-interactive-active: var(--neutral-200);
+  --color-on-interactive: var(--brand-obsidian);
+  --color-accent: var(--brand-signal-blue-light);
+  --color-accent-hover: #8fb4f8;
+  --color-on-accent: var(--brand-obsidian);
+  --color-link: var(--brand-signal-blue-light);
+  --color-focus-ring: var(--brand-signal-blue-light);
   --color-disabled-bg: var(--neutral-800);
-  --color-disabled-text: var(--neutral-500);
+  --color-disabled-text: var(--neutral-300);
+  --color-success: var(--feedback-success-400);
+  --color-danger: var(--feedback-danger-400);
+  --color-warning: var(--feedback-warning-400);
+  --color-info: var(--brand-signal-blue-light);
+  --color-success-bg: #0f2a1b;
+  --color-danger-bg: #3a1414;
+  --color-warning-bg: #33240a;
+  --color-info-bg: #14213d;
   color: var(--color-text);
+  color-scheme: dark;
   background-color: var(--color-background);
 }

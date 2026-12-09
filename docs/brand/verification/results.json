@@ -1,0 +1,50 @@
+[
+  {
+    "id": "symbol-vs-original",
+    "label": "Brand Symbol / emblème du logo ORIGINAL (référence prioritaire)",
+    "iou": 0.8849,
+    "referenceOnly": 0.0377,
+    "reconstructionOnly": 0.0774,
+    "aspectRatioDelta": -0.0315,
+    "resolution": [
+      700,
+      680
+    ]
+  },
+  {
+    "id": "symbol-vs-variant-01",
+    "label": "Brand Symbol / emblème de la variante 01",
+    "iou": 0.8452,
+    "referenceOnly": 0.045,
+    "reconstructionOnly": 0.1099,
+    "aspectRatioDelta": 0.0142,
+    "resolution": [
+      498,
+      505
+    ]
+  },
+  {
+    "id": "signature-vs-original",
+    "label": "Full Signature (hors slogan) / lockup ORIGINAL (hors slogan)",
+    "iou": 0.7222,
+    "referenceOnly": 0.1444,
+    "reconstructionOnly": 0.1334,
+    "aspectRatioDelta": 0.0006,
+    "resolution": [
+      1500,
+      918
+    ]
+  },
+  {
+    "id": "signature-vs-variant-01",
+    "label": "Full Signature (hors slogan) / variante 01 (hors slogan)",
+    "iou": 0.7486,
+    "referenceOnly": 0.1597,
+    "reconstructionOnly": 0.0917,
+    "aspectRatioDelta": -0.0126,
+    "resolution": [
+      1282,
+      790
+    ]
+  }
+]

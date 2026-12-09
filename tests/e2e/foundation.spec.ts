@@ -27,12 +27,9 @@ test.describe("socle technique", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
     await expect(page.getByTestId("demo-banner")).toContainText("non officielle");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    await expect(page.getByRole("img", { name: "CIS-TECH" })).toBeVisible();
-    expect(
-      await page
-        .getByRole("img", { name: "CIS-TECH" })
-        .evaluate((img: HTMLImageElement) => img.naturalWidth),
-    ).toBeGreaterThan(0);
+    const logo = page.getByRole("img", { name: /^CIS-TECH — La Technologie à portée de main$/ });
+    await expect(logo).toBeVisible();
+    expect((await logo.boundingBox())?.height).toBe(160);
     expect(problems).toEqual([]);
   });
 
@@ -45,6 +42,27 @@ test.describe("socle technique", () => {
     expect(headers["x-robots-tag"]).toContain("noindex");
     expect(headers["strict-transport-security"]).toContain("max-age=");
     expect(headers["x-powered-by"]).toBeUndefined();
+  });
+
+  test("CSP à nonce : unique par requête, appliqué à tous les scripts, sans 'unsafe-inline'", async ({
+    request,
+  }) => {
+    const responses = await Promise.all([request.get("/"), request.get("/")]);
+    const nonces = [];
+    for (const response of responses) {
+      const csp = response.headers()["content-security-policy"] ?? "";
+      const scriptSrc = csp.split("; ").find((d) => d.startsWith("script-src ")) ?? "";
+      expect(scriptSrc).not.toContain("'unsafe-inline'");
+      expect(scriptSrc).toContain("'strict-dynamic'");
+      const nonce = /'nonce-([^']+)'/.exec(scriptSrc)?.[1];
+      expect(nonce).toBeDefined();
+      nonces.push(nonce);
+      const html = await response.text();
+      const scripts = html.match(/<script\b[^>]*>/g) ?? [];
+      expect(scripts.length).toBeGreaterThan(0);
+      for (const tag of scripts) expect(tag).toContain(`nonce="${nonce}"`);
+    }
+    expect(nonces[0]).not.toBe(nonces[1]);
   });
 
   test("robots.txt interdit toute indexation", async ({ request }) => {
@@ -89,14 +107,20 @@ test.describe("laboratoire technique", () => {
     ).toBeVisible();
     await expect(page.getByTestId("env-status")).toContainText("preview");
     await expect(page.getByTestId("env-status")).toContainText("bloquées (serveur)");
-    // Toutes les images de marque se chargent réellement.
-    const images = page.locator("main img");
-    expect(await images.count()).toBe(9);
-    for (const img of await images.all()) {
-      await img.scrollIntoViewIfNeeded();
-      await expect
-        .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
-        .toBe(true);
+    // Marques vectorielles inline : la couleur suit la surface (Obsidian / blanc).
+    const fill = (testId: string) =>
+      page
+        .getByTestId(testId)
+        .locator("svg[data-logo-mark]")
+        .first()
+        .evaluate((el) => getComputedStyle(el).color);
+    expect(await fill("brand-light")).toBe("rgb(8, 9, 11)");
+    expect(await fill("brand-dark")).toBe("rgb(255, 255, 255)");
+    await expect(
+      page.getByTestId("brand-light").locator('[data-logo-mark="microMark"]'),
+    ).toHaveCount(2);
+    for (const svg of await page.locator("main svg[data-logo-mark]").all()) {
+      expect((await svg.boundingBox())?.width ?? 0).toBeGreaterThan(0);
     }
     expect(problems).toEqual([]);
   });
@@ -112,6 +136,27 @@ test.describe("laboratoire technique", () => {
     // (L'annonceur de route de Next.js porte aussi role="alert" : on cible le contenu principal.)
     await expect(page.locator("main").getByRole("alert")).toHaveText("Numéro sénégalais invalide.");
     await expect(field).toHaveAttribute("aria-invalid", "true");
+  });
+
+  test("limitation de débit appliquée côté serveur à l'action du laboratoire", async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop-chromium", "Un seul navigateur suffit.");
+    // Compartiment dédié (le magasin en mémoire est partagé par tous les tests).
+    await page.setExtraHTTPHeaders({ "x-forwarded-for": `198.51.100.${Date.now() % 250}` });
+    await page.goto("/lab");
+    const field = page.getByLabel("Numéro de téléphone");
+    const button = page.getByRole("button", { name: "Vérifier" });
+    // 20 requêtes autorisées par minute : on alterne deux numéros pour observer chaque réponse.
+    for (let i = 0; i < 20; i += 1) {
+      const prefix = i % 2 === 0 ? "77" : "78";
+      await field.fill(`${prefix} 123 45 67`);
+      await button.click();
+      await expect(page.getByTestId("phone-result")).toContainText(`+221${prefix}1234567`);
+    }
+    await field.fill("76 123 45 67");
+    await button.click();
+    await expect(page.locator("main").getByRole("alert")).toHaveText(/Trop de requêtes/);
   });
 
   test("respect de la réduction des animations", async ({ page }) => {

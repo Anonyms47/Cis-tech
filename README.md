@@ -7,14 +7,16 @@
 Plateforme e-commerce destinée à CIS-TECH (accessoires technologiques, Dakar, Sénégal) :
 français, franc CFA (XOF), fuseau Africa/Dakar, mobile d'abord.
 
-**État : Phase 0 — fondations techniques.** Aucune page commerciale n'est encore conçue.
-Rapport : [`docs/PHASE_0_REPORT.md`](docs/PHASE_0_REPORT.md).
+**État : Phase 0.1 — fondations techniques corrigées après validation conditionnelle.**
+Aucune page commerciale n'est encore conçue. Rapports : [`docs/PHASE_0_REPORT.md`](docs/PHASE_0_REPORT.md),
+[`docs/PHASE_0_1_REPORT.md`](docs/PHASE_0_1_REPORT.md).
 
 ## Prérequis
 
 - Node.js **22.x** (`.nvmrc` : 22.23.5) — `engine-strict` activé
 - pnpm **10.28+** (`corepack enable`)
-- Python 3.11+ avec Pillow et NumPy (régénération des logos uniquement)
+- Python 3.11+ (outillage de marque uniquement) :
+  `python3 -m venv .venv-brand && .venv-brand/bin/pip install -r scripts/brand/requirements.txt`
 - PostgreSQL 14+ (binaires) pour `pnpm test:db` ; Docker pour `supabase start` (optionnel)
 
 ## Installation
@@ -30,18 +32,20 @@ pnpm dev
 
 ## Commandes
 
-| Commande                                     | Rôle                                                     |
-| -------------------------------------------- | -------------------------------------------------------- |
-| `pnpm dev` / `build` / `start`               | Développement, build, serveur de production              |
-| `pnpm lint`                                  | ESLint (0 avertissement toléré)                          |
-| `pnpm format` / `format:check`               | Prettier                                                 |
-| `pnpm typecheck`                             | TypeScript strict                                        |
-| `pnpm test` / `test:watch` / `test:coverage` | Tests unitaires et composants (Vitest)                   |
-| `pnpm test:db`                               | Migrations + tests RLS/intégrité sur PostgreSQL éphémère |
-| `pnpm test:e2e` / `test:e2e:ui`              | Playwright (build de production en mode préproduction)   |
-| `pnpm secrets:scan`                          | Détection de secrets versionnés                          |
-| `pnpm brand:build`                           | Régénère les déclinaisons du logo depuis `brand-source/` |
-| `pnpm check`                                 | format:check + lint + typecheck + test + secrets:scan    |
+| Commande                                     | Rôle                                                      |
+| -------------------------------------------- | --------------------------------------------------------- |
+| `pnpm dev` / `build` / `start`               | Développement, build, serveur de production               |
+| `pnpm lint`                                  | ESLint (0 avertissement toléré)                           |
+| `pnpm format` / `format:check`               | Prettier                                                  |
+| `pnpm typecheck`                             | TypeScript strict                                         |
+| `pnpm test` / `test:watch` / `test:coverage` | Tests unitaires et composants (Vitest)                    |
+| `pnpm test:db`                               | Migrations + tests RLS/intégrité sur PostgreSQL éphémère  |
+| `pnpm test:e2e` / `test:e2e:ui`              | Playwright (build de production en mode préproduction)    |
+| `pnpm secrets:scan`                          | Détection de secrets versionnés                           |
+| `pnpm brand:marks`                           | Génère le système de marque vectoriel, favicons et icônes |
+| `pnpm brand:verify`                          | Compare les SVG à l'original (rendu Chromium, IoU)        |
+| `pnpm brand:build`                           | Régénère les dérivés raster historiques                   |
+| `pnpm check`                                 | format:check + lint + typecheck + test + secrets:scan     |
 
 ## Configuration
 
@@ -69,8 +73,10 @@ n'est pas installé sont signalés comme ignorés ; la CI exécute Chromium, Fir
 ## Limitations actuelles
 
 - Aucun projet Supabase créé (aucun credential) ; aucun déploiement.
-- Logo : uniquement des PNG ; variantes à valider par CIS-TECH ; une variante rejetée (hexagone).
-- Typographies et couleurs provisoires ; aucune page commerciale.
+- Logo : reconstruction vectorielle **non officielle** (mesurée sur l'original) ; tout reste
+  provisoire jusqu'à validation de CIS-TECH ; une variante source rejetée (hexagone).
+- Palette et typographies retenues mais provisoires ; aucune page commerciale.
+- Firefox, WebKit et iPhone non exécutés localement ; aucun store de limitation de débit souscrit.
 - Règles commerciales inconnues (livraison, retours, garanties…) : [`docs/BUSINESS_RULES.md`](docs/BUSINESS_RULES.md).
 
 ## Documentation
@@ -84,5 +90,5 @@ n'est pas installé sont signalés comme ignorés ; la CI exécute Chromium, Fir
 
 ## Prochaines étapes
 
-Validation de la phase 0, puis phase 1 (direction artistique et système de composants) après
-arbitrage des décisions ouvertes (`docs/DECISIONS.md`).
+Attente du **dossier maître consolidé** (modules CIS Store, Finder, Compare, Control, Stock…)
+avant toute évolution du périmètre métier et la phase 1.

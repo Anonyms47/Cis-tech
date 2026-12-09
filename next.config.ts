@@ -20,11 +20,17 @@ const nextConfig: NextConfig = {
     deviceSizes: [360, 414, 640, 768, 1024, 1280, 1536, 1920],
     imageSizes: [32, 48, 64, 96, 128, 192, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,
-    // Seul le stockage Supabase du projet est autorisé comme source distante.
+    // Images locales optimisables : uniquement le futur répertoire public/images (produits,
+    // collections…), sans paramètre de requête. Les fichiers de marque ne passent pas par là.
+    localPatterns: [{ pathname: "/images/**", search: "" }],
+    // Seul le stockage Supabase PUBLIC du projet est autorisé comme source distante : les
+    // compartiments privés (URL signées) ne transitent jamais par l'optimiseur partagé.
+    // Pas de SVG via l'optimiseur (dangerouslyAllowSVG reste à false) : les logos sont inline.
     remotePatterns: supabaseHost
       ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }]
       : [],
   },
+  // La CSP (à nonce, dépendante de la requête) est posée par src/proxy.ts.
   async headers() {
     return [
       {

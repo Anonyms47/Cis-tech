@@ -10,7 +10,7 @@ export default function HomePlaceholder() {
   return (
     <main id="contenu" tabIndex={-1} className="flex min-h-[80dvh] items-center py-16">
       <Container size="prose" className="flex flex-col items-center gap-8 text-center">
-        <Logo variant="full" height={160} surface="light" preload />
+        <Logo variant="full-signature" height={160} />
         <div className="flex flex-col gap-3">
           <h1 className="text-2xl font-semibold">{SITE.projectName}</h1>
           <p className="text-fg-muted">

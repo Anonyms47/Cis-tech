@@ -45,42 +45,6 @@ export const BRAND_ASSETS = {
     height: 505,
     status: "provisional",
   },
-  favicon16: {
-    src: "/brand/favicons/favicon-16.png",
-    width: 16,
-    height: 16,
-    status: "provisional",
-  },
-  favicon32: {
-    src: "/brand/favicons/favicon-32.png",
-    width: 32,
-    height: 32,
-    status: "provisional",
-  },
-  appleTouchIcon: {
-    src: "/brand/app-icons/apple-touch-icon.png",
-    width: 180,
-    height: 180,
-    status: "provisional",
-  },
-  pwaIcon192: {
-    src: "/brand/app-icons/icon-192.png",
-    width: 192,
-    height: 192,
-    status: "provisional",
-  },
-  pwaIcon512: {
-    src: "/brand/app-icons/icon-512.png",
-    width: 512,
-    height: 512,
-    status: "provisional",
-  },
-  pwaIconMaskable: {
-    src: "/brand/app-icons/icon-maskable-512.png",
-    width: 512,
-    height: 512,
-    status: "provisional",
-  },
 } as const;
 
 export type BrandAssetId = keyof typeof BRAND_ASSETS;

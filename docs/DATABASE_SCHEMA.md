@@ -86,3 +86,23 @@ quotidiennes + PITR à activer en production ; export `supabase db dump` avant c
 ## Types TypeScript
 
 À générer après création du projet : `pnpm exec supabase gen types typescript --linked > src/types/database.ts`.
+
+## Vérifications restant à faire sur une vraie pile Supabase
+
+Les migrations sont conservées telles quelles. Les tests actuels (`pnpm test:db`) s'exécutent sur
+**PostgreSQL 16 avec un stub** reproduisant `auth.uid()`, `auth.jwt()`, les rôles `anon` /
+`authenticated` / `service_role` et `storage.objects`. Ils prouvent la logique SQL, **pas** le
+comportement de Supabase. À rejouer dès qu'un projet (ou `supabase start`, qui exige Docker) existe :
+
+| Domaine                     | Vérification attendue                                                                                                                                                                     |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Authentification réelle     | Inscription, connexion, jetons JWT réels ; `getClaims()` côté serveur ; rafraîchissement de session dans `proxy.ts`                                                                       |
+| RLS                         | Rejouer les 41 assertions avec de vrais jetons `anon` / `authenticated` via l'API REST (PostgREST), pas seulement SQL                                                                     |
+| Permissions (RBAC, D-017)   | Chaque rôle (5 proposés) ne voit et ne modifie que son périmètre ; `has_permission` non exposé à `anon` ; escalade impossible                                                             |
+| Stockage                    | Politiques réelles du bucket : refus d'écriture client, types MIME et taille (5 Mio) appliqués par Supabase Storage, chemins contraints ; décision public/privé du bucket `product-media` |
+| Transactions                | Création de commande atomique (lignes, totaux, réservation) avec rollback complet en cas d'erreur, via l'API réelle                                                                       |
+| Concurrence                 | Rejouer le test 25 réservations / stock 10 contre la base Supabase (pooler Supavisor, mode transaction)                                                                                   |
+| Réservations                | Expiration des réservations, idempotence, aucune vente au-delà du disponible                                                                                                              |
+| Libérations de stock        | Annulation, expiration et retour libèrent exactement la quantité réservée ; mouvements de stock journalisés                                                                               |
+| Sauvegardes et restauration | Sauvegarde du projet (selon l'offre retenue), **test de restauration** effectif sur un projet séparé, procédure documentée                                                                |
+| Types                       | Régénérer `src/types/database.ts` avec `supabase gen types` et comparer aux types écrits à la main                                                                                        |

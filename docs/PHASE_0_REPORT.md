@@ -3,6 +3,15 @@
 Projet : **CIS-TECH — The Next Experience** (proposition Drifty, non officielle).
 Date : 9 décembre 2026. Périmètre : fondations uniquement. Aucune page commerciale définitive.
 
+> **Mise à jour Phase 0.1 (9 décembre 2026).** La phase 0 a reçu une validation conditionnelle.
+> Ce rapport est conservé tel qu'il a été livré, à titre historique. Les corrections, les
+> décisions désormais résolues (D-001, D-002, D-004, D-005, D-007, D-009, D-012, D-017) et les
+> nouveaux résultats de tests figurent dans [`PHASE_0_1_REPORT.md`](PHASE_0_1_REPORT.md). Points
+> de ce rapport **remplacés** : logo uniquement PNG (→ système vectoriel), Inter (→ Manrope),
+> CSP avec `unsafe-inline` (→ nonce), D-015 exclusion de `brand/` du Basic Auth (→ annulée),
+> limitation de débit non branchée (→ branchée, store distribué prévu), palette provisoire
+> noir/blanc (→ palette Connected by Design).
+
 ## A. Résumé exécutif
 
 **État général : fondations prêtes, avec des réserves.** Le socle compile, passe le lint, le
@@ -194,7 +203,7 @@ D-006 TypeScript 6, D-008 favicons sur badge, D-010 pnpm, D-011 Playwright 1.63,
 clés Supabase, D-014 permissions en base, D-015 exclusion de `brand/` du Basic Auth,
 D-016 libphonenumber.
 
-Décisions ouvertes, qui demandent votre validation :
+Décisions ouvertes à la date de ce rapport (**toutes arbitrées depuis**, voir Phase 0.1) :
 
 | ID    | Sujet                                                               |
 | ----- | ------------------------------------------------------------------- |

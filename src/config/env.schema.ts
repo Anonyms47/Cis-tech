@@ -50,8 +50,17 @@ export const envSchema = z
     PREVIEW_BASIC_AUTH_USER: optionalNonEmpty,
     PREVIEW_BASIC_AUTH_PASSWORD: optionalNonEmpty,
 
-    // Numéro WhatsApp utilisé en démonstration : JAMAIS celui de CIS-TECH.
-    DEMO_WHATSAPP_NUMBER: optionalNonEmpty,
+    // Numéro WhatsApp utilisé en démonstration : JAMAIS celui de CIS-TECH (format E.164).
+    DEMO_WHATSAPP_NUMBER: optionalNonEmpty.pipe(
+      z
+        .string()
+        .regex(/^\+[1-9]\d{7,14}$/, "Format E.164 attendu (ex. +221…).")
+        .optional(),
+    ),
+
+    // Limitation de débit distribuée (D-012) — API REST « Redis over HTTP ». Serveur uniquement.
+    RATE_LIMIT_REDIS_REST_URL: optionalNonEmpty.pipe(z.url({ protocol: /^https$/ }).optional()),
+    RATE_LIMIT_REDIS_REST_TOKEN: optionalNonEmpty,
   })
   .superRefine((env, ctx) => {
     const issue = (path: string, message: string) =>
@@ -86,6 +95,25 @@ export const envSchema = z
       } else if (env.PREVIEW_BASIC_AUTH_PASSWORD.length < 16) {
         issue("PREVIEW_BASIC_AUTH_PASSWORD", "Mot de passe de préproduction trop court (16 min).");
       }
+    }
+
+    const hasStoreUrl = Boolean(env.RATE_LIMIT_REDIS_REST_URL);
+    const hasStoreToken = Boolean(env.RATE_LIMIT_REDIS_REST_TOKEN);
+    if (hasStoreUrl !== hasStoreToken) {
+      issue(
+        "RATE_LIMIT_REDIS_REST_TOKEN",
+        "RATE_LIMIT_REDIS_REST_URL et RATE_LIMIT_REDIS_REST_TOKEN vont ensemble.",
+      );
+    }
+    // Une limitation en mémoire est contournable en serverless : interdite là où elle protège
+    // des opérations réelles.
+    const needsDistributedStore =
+      env.APP_ENV === "production" || env.ENABLE_REAL_ORDERS || env.ENABLE_REAL_PAYMENTS;
+    if (needsDistributedStore && !(hasStoreUrl && hasStoreToken)) {
+      issue(
+        "RATE_LIMIT_REDIS_REST_URL",
+        "Un magasin de limitation de débit distribué est obligatoire en production et pour les opérations réelles.",
+      );
     }
 
     const hasUrl = Boolean(env.NEXT_PUBLIC_SUPABASE_URL);
@@ -135,6 +163,10 @@ export function isIndexingAllowed(env: Env): boolean {
 export function isLabEnabled(env: Env): boolean {
   if (env.APP_ENV === "production") return false;
   return env.APP_ENV === "development" || env.ENABLE_LAB;
+}
+
+export function isDistributedRateLimitConfigured(env: Env): boolean {
+  return Boolean(env.RATE_LIMIT_REDIS_REST_URL && env.RATE_LIMIT_REDIS_REST_TOKEN);
 }
 
 export function isSupabaseConfigured(env: Env): boolean {

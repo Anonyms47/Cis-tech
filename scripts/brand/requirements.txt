@@ -1,0 +1,8 @@
+# Dépendances Python FIGÉES des scripts de marque (scripts/brand/*.py).
+# Installation isolée :
+#   python3 -m venv .venv-brand && .venv-brand/bin/pip install -r scripts/brand/requirements.txt
+numpy==2.5.5
+pillow==13.0.0
+fonttools==4.69.1
+brotli==1.2.1
+uharfbuzz==0.57.0

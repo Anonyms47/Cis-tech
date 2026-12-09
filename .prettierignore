@@ -8,3 +8,6 @@ brand-source/
 supabase/.temp/
 next-env.d.ts
 *.png
+.venv-brand/
+docs/brand/verification/
+src/components/brand/brand-marks.generated.ts

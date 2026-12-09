@@ -20,7 +20,7 @@ const RULES = [
   { name: "URL avec identifiants", re: /\b[a-z]+:\/\/[^\s:@/]+:[^\s:@/]{8,}@[^\s]+/ },
   {
     name: "Variable sensible renseignée",
-    re: /^(?:SUPABASE_SECRET_KEY|SUPABASE_SERVICE_ROLE_KEY|PREVIEW_BASIC_AUTH_PASSWORD)=\S+/m,
+    re: /^(?:SUPABASE_SECRET_KEY|SUPABASE_SERVICE_ROLE_KEY|PREVIEW_BASIC_AUTH_PASSWORD|RATE_LIMIT_REDIS_REST_TOKEN)=\S+/m,
   },
 ];
 

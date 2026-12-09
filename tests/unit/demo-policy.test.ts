@@ -7,7 +7,7 @@ import {
   isRealOperationAllowed,
   resolveOrderWhatsAppNumber,
 } from "@/server/demo/policy";
-import { makeEnv } from "@tests/support/env";
+import { makeEnv, TEST_RATE_LIMIT_STORE as STORE } from "@tests/support/env";
 
 const OFFICIAL = "+221770000000"; // valeur fictive représentant un numéro d'entreprise
 
@@ -26,7 +26,7 @@ describe("politique du mode démonstration (serveur)", () => {
   });
 
   it("n'autorise une opération réelle que hors démo ET avec son drapeau explicite", () => {
-    const env = makeEnv({ DEMO_MODE: "false", ENABLE_REAL_ORDERS: "true" });
+    const env = makeEnv({ DEMO_MODE: "false", ENABLE_REAL_ORDERS: "true", ...STORE });
     expect(isRealOperationAllowed(env, "orders")).toBe(true);
     expect(isRealOperationAllowed(env, "payments")).toBe(false);
   });
@@ -52,7 +52,7 @@ describe("WhatsApp en démonstration", () => {
 
   it("hors démo, exige l'activation explicite des commandes réelles", () => {
     expect(resolveOrderWhatsAppNumber(makeEnv({ DEMO_MODE: "false" }), OFFICIAL)).toBeNull();
-    const live = makeEnv({ DEMO_MODE: "false", ENABLE_REAL_ORDERS: "true" });
+    const live = makeEnv({ DEMO_MODE: "false", ENABLE_REAL_ORDERS: "true", ...STORE });
     expect(resolveOrderWhatsAppNumber(live, OFFICIAL)).toBe(OFFICIAL);
   });
 

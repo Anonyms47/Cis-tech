@@ -4,9 +4,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { BRAND_ASSETS } from "@/components/brand/brand-assets.generated";
-import { resolveLogoAsset } from "@/components/brand/logo";
+import { BRAND_MARKS } from "@/components/brand/brand-marks.generated";
+import { MICRO_MARK_MAX_SIZE, resolveLogoMark } from "@/components/brand/logo";
 
 const root = new URL("../../", import.meta.url);
+const read = (path: string) => readFileSync(new URL(path, root), "utf8");
 
 /** Dimensions réelles lues dans l'en-tête IHDR du PNG. */
 function pngSize(path: URL): { width: number; height: number } {
@@ -15,12 +17,86 @@ function pngSize(path: URL): { width: number; height: number } {
   return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
 }
 
-describe("ressources de marque", () => {
-  it.each(Object.entries(BRAND_ASSETS))("%s existe avec les dimensions déclarées", (_id, asset) => {
-    const file = new URL(`public${asset.src}`, root);
-    expect(existsSync(file)).toBe(true);
-    expect(pngSize(file)).toEqual({ width: asset.width, height: asset.height });
+const MARK_FILES: Record<string, keyof typeof BRAND_MARKS> = {
+  "full-signature": "fullSignature",
+  "horizontal-lockup": "horizontalLockup",
+  "compact-signature": "compactSignature",
+  "brand-symbol": "brandSymbol",
+  "micro-mark": "microMark",
+};
+
+/** Un SVG servi publiquement ne doit contenir ni script, ni gestionnaire, ni ressource externe. */
+function expectInertSvg(svg: string) {
+  expect(svg.startsWith("<svg ")).toBe(true);
+  expect(svg).not.toMatch(
+    /<script|<foreignObject|<image|\son\w+=|javascript:|href=|@import|url\(http/i,
+  );
+}
+
+describe("système de marque vectoriel", () => {
+  it.each(Object.entries(MARK_FILES))("%s : fichiers Obsidian et blanc conformes", (slug, id) => {
+    const mark = BRAND_MARKS[id];
+    for (const [tone, color] of [
+      ["obsidian", "#08090B"],
+      ["white", "#FFFFFF"],
+    ] as const) {
+      const svg = read(`public/brand/marks/${slug}-${tone}.svg`);
+      expectInertSvg(svg);
+      expect(svg).toContain(`viewBox="${mark.viewBox}"`);
+      expect(svg).toContain(`fill="${color}"`);
+      expect(svg).toMatch(/<title>[^<]+<\/title>/);
+    }
   });
+
+  it("l'emblème est un octogone RÉGULIER (géométrie de l'original préservée)", () => {
+    const outline = BRAND_MARKS.brandSymbol.elements[0]?.d ?? "";
+    const first = outline.slice(0, outline.indexOf("Z"));
+    const points = [...first.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [
+      Number(m[1]),
+      Number(m[2]),
+    ]);
+    expect(points).toHaveLength(8);
+    for (const [x = 0, y = 0] of points) {
+      expect(Math.hypot(x - 100, y - 100)).toBeCloseTo(100, 1);
+    }
+    // Sommet en haut, comme sur le logo original.
+    expect(points[0]).toEqual([100, 0]);
+  });
+
+  it("le Motion Mark expose ses parties animables", () => {
+    const svg = read("public/brand/marks/motion-mark.svg");
+    expectInertSvg(svg);
+    for (const part of ["octagon", "bandTop", "bandBottom", "linkLeft", "linkRight", "letter"]) {
+      expect(svg).toContain(`data-part="${part}"`);
+    }
+  });
+
+  it("le favicon SVG est inerte et s'adapte au thème", () => {
+    const svg = read("public/brand/favicons/favicon.svg");
+    expectInertSvg(svg);
+    expect(svg).toContain("prefers-color-scheme:dark");
+  });
+
+  it("toutes les marques sont provisoires (aucune n'est présentée comme approuvée)", () => {
+    for (const mark of Object.values(BRAND_MARKS)) expect(mark.status).toBe("provisional");
+  });
+
+  it(`le symbole bascule sur le Micro Mark à ≤ ${MICRO_MARK_MAX_SIZE} px`, () => {
+    expect(resolveLogoMark("symbol", MICRO_MARK_MAX_SIZE)).toBe("microMark");
+    expect(resolveLogoMark("symbol", MICRO_MARK_MAX_SIZE + 1)).toBe("brandSymbol");
+    expect(resolveLogoMark("horizontal", 24)).toBe("horizontalLockup");
+  });
+});
+
+describe("ressources de marque", () => {
+  it.each(Object.entries(BRAND_ASSETS))(
+    "dérivé raster historique %s : dimensions déclarées",
+    (_id, asset) => {
+      const file = new URL(`public${asset.src}`, root);
+      expect(existsSync(file)).toBe(true);
+      expect(pngSize(file)).toEqual({ width: asset.width, height: asset.height });
+    },
+  );
 
   it("les originaux n'ont pas été modifiés (SHA-256)", () => {
     const base = new URL("brand-source/original-pack/", root);
@@ -35,17 +111,10 @@ describe("ressources de marque", () => {
     }
   });
 
-  it("le composant Logo ne sélectionne jamais une variante d'exploration ou de référence", () => {
-    for (const variant of ["full", "symbol", "badge"] as const) {
-      for (const surface of ["light", "dark"] as const) {
-        expect(resolveLogoAsset(variant, surface).status).toBe("provisional");
-      }
-    }
-  });
-
   it("aucune variante rejetée (03 hexagone, 06 compact) n'est publiée", () => {
-    const manifest = readFileSync(new URL("public/brand/manifest.json", root), "utf8");
-    expect(manifest).not.toMatch(/03-embleme-noir|06-logo-compact/);
+    for (const manifest of ["public/brand/manifest.json", "public/brand/marks/manifest.json"]) {
+      expect(read(manifest)).not.toMatch(/03-embleme-noir|06-logo-compact/);
+    }
   });
 
   it.each([

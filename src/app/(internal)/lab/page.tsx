@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { Logo } from "@/components/brand/logo";
-import { BRAND_ASSETS } from "@/components/brand/brand-assets.generated";
+import { BRAND_MARKS } from "@/components/brand/brand-marks.generated";
 import { Price } from "@/components/commerce/price";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
@@ -27,16 +27,19 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const SWATCHES = [
-  ["--brand-ink", "Encre (mesurée)"],
-  ["--brand-paper", "Papier (mesuré)"],
-  ["--neutral-100", "Neutre 100"],
-  ["--neutral-300", "Neutre 300"],
+  ["--brand-obsidian", "Obsidian"],
+  ["--brand-carbon", "Carbon"],
+  ["--brand-white", "Pure White"],
+  ["--brand-ice-silver", "Ice Silver"],
+  ["--brand-titanium", "Titanium"],
+  ["--brand-signal-blue", "Signal Blue"],
+  ["--brand-signal-blue-light", "Signal Blue clair (dérivé)"],
   ["--neutral-500", "Neutre 500"],
+  ["--neutral-600", "Neutre 600"],
   ["--neutral-700", "Neutre 700"],
   ["--feedback-success-600", "Succès"],
   ["--feedback-danger-600", "Erreur"],
   ["--feedback-warning-700", "Avertissement"],
-  ["--feedback-info-600", "Information"],
   ["--brand-exploration-navy", "Marine (exploration)"],
   ["--brand-exploration-cyan", "Cyan (exploration)"],
 ] as const;
@@ -95,46 +98,48 @@ export default function LabPage() {
           </dl>
         </LabSection>
 
-        <LabSection id="lab-logos" title="Logos validés techniquement">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="flex min-h-64 items-center justify-center rounded-lg border border-line bg-white p-8">
-              <Logo variant="full" height={140} surface="light" />
-            </div>
-            <div
-              data-surface="dark"
-              className="flex min-h-64 items-center justify-center rounded-lg p-8"
-            >
-              <Logo variant="full" height={140} surface="dark" />
-            </div>
-            <div className="flex items-center justify-around gap-6 rounded-lg border border-line bg-white p-6">
-              <Logo context="header-mobile" surface="light" />
-              <Logo variant="symbol" height={64} surface="light" />
-              <Logo context="loader" />
-            </div>
-            <div
-              data-surface="dark"
-              className="flex items-center justify-around gap-6 rounded-lg p-6"
-            >
-              <Logo context="header-mobile" surface="dark" />
-              <Logo variant="symbol" height={64} surface="dark" />
-              <Logo context="loader" surface="dark" />
-            </div>
+        <LabSection
+          id="lab-logos"
+          title="Système de marque (reconstruction vectorielle provisoire)"
+        >
+          <p className="max-w-[var(--container-prose)] text-sm text-fg-muted">
+            Toutes les déclinaisons dérivent d&apos;une géométrie unique et héritent de la couleur
+            de texte de leur surface. Non approuvées par CIS-TECH.
+          </p>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {(["light", "dark"] as const).map((tone) => (
+              <div
+                key={tone}
+                {...(tone === "dark" ? { "data-surface": "dark" } : {})}
+                className="flex flex-col items-center gap-8 rounded-lg border border-line p-8"
+                data-testid={`brand-${tone}`}
+              >
+                <Logo variant="full-signature" height={150} />
+                <Logo context="header-desktop" />
+                <div className="flex items-end gap-8">
+                  <Logo variant="compact" height={96} />
+                  <Logo context="loader" />
+                  <Logo variant="symbol" height={32} />
+                  <Logo variant="symbol" height={20} />
+                </div>
+              </div>
+            ))}
           </div>
           <ul className="grid gap-2 text-sm sm:grid-cols-2">
-            {Object.entries(BRAND_ASSETS).map(([id, asset]) => (
+            {Object.entries(BRAND_MARKS).map(([id, mark]) => (
               <li key={id} className="flex justify-between gap-4 border-b border-line py-1.5">
-                <code>{asset.src}</code>
-                <Badge tone={asset.status === "provisional" ? "neutral" : "warning"}>
-                  {asset.status}
-                </Badge>
+                <span>
+                  {mark.label} <code className="text-fg-subtle">{mark.viewBox}</code>
+                </span>
+                <Badge tone="neutral">{mark.status}</Badge>
               </li>
             ))}
           </ul>
         </LabSection>
 
-        <LabSection id="lab-type" title="Typographie provisoire">
+        <LabSection id="lab-type" title="Typographie">
           <p className="text-sm text-fg-muted">
-            Titres : Space Grotesk · Texte : Inter (SIL OFL 1.1)
+            Titres : Space Grotesk · Interface : Manrope (SIL OFL 1.1)
           </p>
           <div className="flex flex-col gap-3">
             {TYPE_SCALE.map((step) => (
@@ -223,7 +228,7 @@ export default function LabPage() {
           <p className="text-fg-muted">
             Les tokens sémantiques basculent via data-surface=&quot;dark&quot;.
           </p>
-          <Logo context="footer" surface="dark" />
+          <Logo context="footer" />
         </Container>
       </Section>
     </main>

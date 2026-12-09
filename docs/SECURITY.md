@@ -2,44 +2,102 @@
 
 Référentiel : OWASP Top 10 / ASVS (niveau 2 visé). Principe : **le serveur et la base décident**.
 
-## Contrôles réellement en place (phase 0)
+## Contrôles réellement en place (phase 0 + 0.1)
 
-| Risque                       | Contrôle                                                                                                                                | Vérification                              |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| Contrôle d'accès défaillant  | RLS sur toutes les tables, permissions en base, `requirePermission()` (getClaims + RPC)                                                 | 41 assertions SQL                         |
-| Escalade de privilèges       | Pas d'auto-modification de `staff_members` ; `is_demo` / `user_id` client protégés                                                      | Tests SQL                                 |
-| Manipulation des prix        | Aucune écriture client sur `orders` ; prix figés ; triggers d'immutabilité ; totaux contraints                                          | Tests SQL                                 |
-| Manipulation des quantités   | `quantity` 1–999, contrôles TS (`lineTotal`), réservation atomique                                                                      | Tests unitaires + SQL + concurrence       |
-| Accès aux commandes d'autrui | RLS `owns_customer` / `owns_order`                                                                                                      | Tests SQL                                 |
-| Fichiers malveillants        | Bucket : types MIME + 5 Mio ; écriture équipe uniquement ; chemins contraints                                                           | Test SQL (refus client)                   |
-| Injection SQL                | Client Supabase paramétré ; aucune concaténation SQL côté app ; `search_path=''`                                                        | Revue                                     |
-| XSS                          | Échappement React ; `react/no-danger` en erreur ; CSP                                                                                   | Lint + E2E en-têtes                       |
-| CSRF                         | Server Actions Next (contrôle d'origine intégré) ; cookies Supabase `SameSite=Lax`                                                      | Par conception                            |
-| Exposition de données        | `variant_costs` isolée ; disponibilité sans quantités ; `/api/health` booléens ; erreurs génériques                                     | Tests                                     |
-| Fuites de secrets            | Schéma env : clé secrète jamais `NEXT_PUBLIC_*` ; `server-only` ; ESLint `no-restricted-imports` ; `pnpm secrets:scan` ; gitleaks en CI | Tests + scan                              |
-| Dépendances vulnérables      | `pnpm audit` (CI, niveau high) ; Dependabot                                                                                             | 0 vulnérabilité au 09/12/2026             |
-| Abus d'API                   | Module de limitation de débit (règles provisoires)                                                                                      | Tests unitaires — **non branché** (D-012) |
-| Journalisation               | Logger JSON avec expurgation (mots de passe, jetons, e-mail, téléphone, adresse)                                                        | Tests                                     |
+| Risque                       | Contrôle                                                                                                                                                       | Vérification                                                 |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Contrôle d'accès défaillant  | RLS sur toutes les tables, permissions en base, `requirePermission()` (getClaims + RPC)                                                                        | 41 assertions SQL                                            |
+| Escalade de privilèges       | Pas d'auto-modification de `staff_members` ; `is_demo` / `user_id` client protégés                                                                             | Tests SQL                                                    |
+| Manipulation des prix        | Aucune écriture client sur `orders` ; prix figés ; triggers d'immutabilité ; totaux contraints                                                                 | Tests SQL                                                    |
+| Manipulation des quantités   | `quantity` 1–999, contrôles TS (`lineTotal`), réservation atomique                                                                                             | Tests unitaires + SQL + concurrence                          |
+| Accès aux commandes d'autrui | RLS `owns_customer` / `owns_order`                                                                                                                             | Tests SQL                                                    |
+| Fichiers malveillants        | Bucket : types MIME + 5 Mio ; écriture équipe uniquement ; chemins contraints                                                                                  | Test SQL (refus client)                                      |
+| Injection SQL                | Client Supabase paramétré ; aucune concaténation SQL côté app ; `search_path=''`                                                                               | Revue                                                        |
+| XSS                          | Échappement React ; `react/no-danger` en erreur ; **CSP à nonce** sans `unsafe-inline` pour les scripts ; SVG de marque inertes (ni script, ni lien, ni `on*`) | Lint + E2E (nonce sur chaque `<script>`) + tests unitaires   |
+| CSRF                         | Server Actions Next (contrôle d'origine intégré) ; cookies Supabase `SameSite=Lax`                                                                             | Par conception                                               |
+| Exposition de données        | `variant_costs` isolée ; disponibilité sans quantités ; `/api/health` réduit à `{status:"ok"}` en production ; erreurs génériques                              | Tests                                                        |
+| Préproduction privée         | Basic Auth sur **tous** les chemins (y compris `_next/static`, `brand/`, favicons, optimiseur d'images, API)                                                   | E2E + sondes curl (401 anonyme)                              |
+| Optimiseur d'images          | `images.localPatterns` limité à `/images/**` ; aucune source distante                                                                                          | Sondes curl (400 pour `brand/` et URL distante)              |
+| Fuites de secrets            | Schéma env : clé secrète jamais `NEXT_PUBLIC_*` ; `server-only` ; ESLint `no-restricted-imports` ; `pnpm secrets:scan` ; gitleaks en CI                        | Tests + scan                                                 |
+| Dépendances vulnérables      | `pnpm audit` (CI, niveau high) ; Dependabot                                                                                                                    | 0 vulnérabilité au 09/12/2026                                |
+| Abus d'API                   | Limitation de débit **branchée** (`enforceRateLimit`, action du `/lab`) ; store Redis REST distribué ; politique en cas de panne par règle                     | Tests unitaires (faux Redis) + E2E (refus après 20 requêtes) |
+| Journalisation               | Logger JSON avec expurgation (mots de passe, jetons, e-mail, téléphone, adresse)                                                                               | Tests                                                        |
 
-## En-têtes HTTP (`src/config/security-headers.ts`)
+## En-têtes HTTP
 
-CSP (`default-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`,
-`form-action 'self'`, `upgrade-insecure-requests`, Supabase seul domaine externe autorisé),
-HSTS 2 ans (hors dev), `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`,
-`Permissions-Policy` restrictive, `COOP same-origin`, `X-Robots-Tag` hors production indexable,
-`X-Powered-By` supprimé.
+Statiques (`src/config/security-headers.ts`, via `next.config.ts`) : HSTS 2 ans (hors dev),
+`X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`
+restrictive, `COOP same-origin`, `X-Robots-Tag` hors production indexable, `X-Powered-By` supprimé.
+
+## Content Security Policy à nonce (D-007, Phase 0.1)
+
+Générée **par requête** dans `src/proxy.ts` : nonce de 16 octets aléatoires (base64, format
+vérifié), transmis à Next par l'en-tête de requête `x-nonce` et la CSP, que Next applique à ses
+propres scripts.
+
+```
+script-src 'self' 'nonce-<aléatoire>' 'strict-dynamic'     (+ 'unsafe-eval' en dev uniquement)
+style-src 'self' 'unsafe-inline'
+default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';
+frame-ancestors 'none'; img-src 'self' data: blob: <supabase>; connect-src 'self' <supabase>;
+upgrade-insecure-requests (hors dev)
+```
+
+Compatibilité vérifiée : build de production, les 15 balises `<script>` de la page portent le
+nonce, nonce différent à chaque requête, aucune violation CSP en console dans les tests E2E.
+
+Coût : toutes les pages deviennent dynamiques (`await connection()` dans le layout racine,
+D-022), le nonce devant être unique. Mesure locale (build de production, 200 requêtes
+séquentielles, médiane du temps de première réponse) :
+
+| Page                                 | Avant (CSP statique)     | Après (nonce)            |
+| ------------------------------------ | ------------------------ | ------------------------ |
+| `/` (passée de statique à dynamique) | 3,0–3,3 ms (p95 5,1–5,6) | 5,3–5,6 ms (p95 8,1–8,5) |
+| `/lab` (déjà dynamique)              | 10,3–11,2 ms             | 9,4–9,6 ms               |
+
+Surcoût d'environ 2 ms par page en local, sans cache CDN des pages HTML. À réévaluer sur
+l'hébergement réel ; les pages catalogue pourront mettre les **données** en cache même si le
+HTML est rendu par requête.
+
+## Limitation de débit distribuée (D-012, Phase 0.1)
+
+- `src/lib/security/rate-limit.ts` : fenêtre fixe ; store mémoire (dev / test) ou
+  **Redis REST** (`INCR` + `PEXPIRE NX` + `PTTL` en un pipeline, compatible avec les services
+  Redis exposant l'API REST de type Upstash). Aucun service n'a été souscrit (aucune dépense).
+- `src/server/security/rate-limit.ts` (`server-only`) : clé = règle + empreinte SHA-256 tronquée
+  de l'IP (pas d'IP en clair dans le store ni dans les journaux).
+- Politique de panne par règle : commande et authentification **refusent** si le store est
+  indisponible ; contact, recherche et outil du laboratoire **laissent passer** (journalisé).
+- Le schéma d'environnement **exige** `RATE_LIMIT_REDIS_REST_URL` (https) et `_TOKEN` en
+  production et dès que `ENABLE_REAL_ORDERS` ou `ENABLE_REAL_PAYMENTS` est actif.
+
+## Invariants du mode démonstration (rappel et ajouts)
+
+Vérifiés au démarrage par le schéma Zod, côté serveur : `DEMO_MODE=true` interdit toute
+opération réelle ; `DEMO_WHATSAPP_NUMBER` doit être au format E.164 ; en démonstration, le seul
+destinataire WhatsApp possible est ce numéro de test (ou aucun : `resolveOrderWhatsAppNumber`).
+Le numéro réel de CIS-TECH **n'est enregistré nulle part** dans le code ni la configuration ;
+le schéma ne peut pas le reconnaître, c'est une règle d'exploitation (ne jamais le saisir ici) ; `ENABLE_LAB` interdit en production ; production indexable seulement
+hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMIT_REDIS_REST_TOKEN`.
 
 ## Risques résiduels
 
-1. **CSP `script-src 'unsafe-inline'`** (D-007) : nécessaire au rendu statique de Next sans nonce.
-   Option : CSP à nonce (rendu dynamique de toutes les pages) — arbitrage performance/sécurité en phase 1.
-2. **Limitation de débit** non active en production (mémoire non partagée en serverless).
-3. **Basic Auth** de préproduction : à doubler par la protection de déploiement Vercel.
-4. **Fichiers `public/brand/`** accessibles sans authentification en préproduction (nécessaire à
-   l'optimiseur d'images ; contenu non confidentiel). Ne rien placer de confidentiel dans `public/`.
-5. **ESLint 9** hors support (outil de dev).
-6. Rafraîchissement de session Supabase dans `proxy.ts` à ajouter avec l'authentification.
-7. Tests RLS réalisés sur un **stub** de Supabase : à rejouer sur un vrai projet.
+1. **`style-src 'unsafe-inline'`** conservé (styles injectés par Next et Motion). Risque faible
+   (pas d'exécution de script) ; à retirer si les bibliothèques le permettent.
+2. **Bucket `product-media` public** : une fois un vrai projet Supabase relié, les médias de
+   démonstration y seront lisibles **sans passer par la Basic Auth**. Ne téléverser que des
+   médias non confidentiels ; envisager un bucket privé avec URL signées pour la préproduction.
+3. **Manifeste PWA en 401 en préproduction** (les navigateurs le demandent sans identifiants) :
+   accepté, sans effet en production.
+4. **`x-forwarded-for`** : la clé de limitation de débit n'est fiable que derrière Vercel ou un
+   proxy de confiance qui réécrit l'en-tête (D-023). À revoir si l'hébergement change.
+5. **Fournisseur Redis non choisi** : en préproduction sans store, la limitation reste locale à
+   chaque instance.
+6. **Basic Auth** de préproduction : à doubler par la protection de déploiement de l'hébergeur.
+7. **ESLint 9** hors support (outil de dev).
+8. Rafraîchissement de session Supabase dans `proxy.ts` à ajouter avec l'authentification.
+9. Tests RLS, stockage et concurrence réalisés sur PostgreSQL 16 avec un **stub** de Supabase :
+   ce n'est **pas** une validation de Supabase (voir `docs/DATABASE_SCHEMA.md`).
 
 ## Exigences pour les phases suivantes
 

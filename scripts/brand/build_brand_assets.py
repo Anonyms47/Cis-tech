@@ -3,7 +3,9 @@
 CIS-TECH — Génération reproductible des déclinaisons techniques du logo.
 
 Entrée  : brand-source/original-pack/ (originaux en lecture seule, vérifiés par SHA-256)
-Sorties : public/brand/** et src/components/brand/brand-assets.generated.ts
+Sorties : public/brand/{logos,symbols}/, public/brand/manifest.json et
+          src/components/brand/brand-assets.generated.ts (dérivés raster HISTORIQUES).
+          Les marques vectorielles et les icônes viennent de build_brand_marks.py.
 
 Principes :
   * Aucune modification des originaux. Toute opération est non destructive.
@@ -254,30 +256,9 @@ def main() -> None:
     save(badge, "symbols/symbol-badge.png", id="symbolBadge",
          source="01-logo-principal-noir.png (emblème + réserves blanches)", status="provisional")
 
-    # Favicons (badge : lisible sur onglets clairs ET sombres)
-    favicon_frames = []
-    for size in (16, 32, 48):
-        frame = fit_square(badge, size, 1.0, (0, 0, 0, 0))
-        favicon_frames.append(frame)
-        if size in (16, 32):
-            save(frame, f"favicons/favicon-{size}.png", id=f"favicon{size}",
-                 source="symbol-badge", status="provisional")
-    ico_path = OUT / "favicons" / "favicon.ico"
-    favicon_frames[-1].save(ico_path, sizes=[(16, 16), (32, 32), (48, 48)],
-                            append_images=favicon_frames[:-1])
-    MANIFEST.append({"path": "/brand/favicons/favicon.ico", "width": 48, "height": 48,
-                     "bytes": ico_path.stat().st_size, "id": "faviconIco",
-                     "source": "symbol-badge", "status": "provisional"})
-
-    # Icônes d'application (fond opaque blanc : iOS remplit la transparence en noir)
-    save(fit_square(symbol_light, 180, 0.72, PAPER + (255,)), "app-icons/apple-touch-icon.png",
-         id="appleTouchIcon", source="symbol-on-light", status="provisional")
-    for size in (192, 512):
-        save(fit_square(symbol_light, size, 0.72, PAPER + (255,)), f"app-icons/icon-{size}.png",
-             id=f"pwaIcon{size}", source="symbol-on-light", status="provisional")
-    # Maskable : zone de sécurité = cercle de 80 % ; l'emblème occupe 56 % du côté.
-    save(fit_square(symbol_light, 512, 0.56, PAPER + (255,)), "app-icons/icon-maskable-512.png",
-         id="pwaIconMaskable", source="symbol-on-light", status="provisional")
+    # Favicons et icônes d'application : générés depuis la géométrie vectorielle
+    # (scripts/brand/build_brand_marks.py, Phase 0.1). Ce script ne produit plus que les
+    # dérivés raster HISTORIQUES des PNG fournis, conservés pour comparaison.
 
     write_typescript_manifest()
     (OUT / "manifest.json").write_text(json.dumps(MANIFEST, indent=2, ensure_ascii=False) + "\n")

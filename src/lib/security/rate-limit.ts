@@ -1,20 +1,31 @@
 /**
- * Limitation de débit à fenêtre fixe.
+ * Limitation de débit à fenêtre fixe (décision D-012).
  *
- * ⚠️ L'implémentation en mémoire ne convient qu'au développement et aux tests :
- * en environnement serverless, chaque instance a sa propre mémoire. En production,
- * fournir un `RateLimitStore` partagé (décision ouverte D-012 : base Supabase,
- * Redis managé ou pare-feu de l'hébergeur).
+ * Deux magasins interchangeables :
+ *  - `MemoryRateLimitStore` : développement et tests UNIQUEMENT (en serverless, chaque
+ *    instance a sa propre mémoire : la limite serait contournable) ;
+ *  - `RedisRestRateLimitStore` : magasin DISTRIBUÉ via l'API REST « Redis over HTTP »
+ *    (protocole Upstash, également servi par des passerelles auto-hébergées comme
+ *    serverless-redis-http). Fonctionne en Edge et en serverless, sans dépendance npm.
+ *
+ * Le choix du fournisseur (et toute dépense) reste soumis à autorisation : voir docs/SECURITY.md.
  */
 export interface RateLimitRule {
   limit: number;
   windowMs: number;
+  /**
+   * Comportement si le magasin est indisponible : "deny" protège les endpoints coûteux ou
+   * abusables (paiement, authentification) ; "allow" privilégie la disponibilité.
+   */
+  onStoreError: "allow" | "deny";
 }
 
 export interface RateLimitResult {
   allowed: boolean;
   remaining: number;
   resetAt: number;
+  /** Vrai si la décision a été prise sans pouvoir joindre le magasin. */
+  degraded: boolean;
 }
 
 export interface RateLimitStore {
@@ -51,19 +62,90 @@ export class MemoryRateLimitStore implements RateLimitStore {
   }
 }
 
+type FetchLike = (input: string, init: RequestInit) => Promise<Response>;
+
+export interface RedisRestOptions {
+  url: string;
+  token: string;
+  /** Préfixe des clés (isole les environnements partageant une base). */
+  prefix: string;
+  timeoutMs?: number;
+  fetch?: FetchLike;
+}
+
+/**
+ * Magasin distribué. Une seule requête HTTP (pipeline) par appel :
+ *   INCR clé · PEXPIRE clé fenêtre NX · PTTL clé
+ * INCR est atomique côté Redis : aucune course entre instances.
+ */
+export class RedisRestRateLimitStore implements RateLimitStore {
+  private readonly fetcher: FetchLike;
+  constructor(private readonly options: RedisRestOptions) {
+    this.fetcher = options.fetch ?? ((input, init) => fetch(input, init));
+  }
+
+  async increment(key: string, windowMs: number, now: number) {
+    const fullKey = `${this.options.prefix}:${key}`;
+    const response = await this.fetcher(`${this.options.url.replace(/\/$/, "")}/pipeline`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${this.options.token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([
+        ["INCR", fullKey],
+        ["PEXPIRE", fullKey, String(windowMs), "NX"],
+        ["PTTL", fullKey],
+      ]),
+      cache: "no-store",
+      signal: AbortSignal.timeout(this.options.timeoutMs ?? 1500),
+    });
+    if (!response.ok)
+      throw new Error(`Magasin de limitation indisponible (HTTP ${response.status}).`);
+    const payload: unknown = await response.json();
+    const results = Array.isArray(payload)
+      ? payload.map((entry: unknown) =>
+          entry && typeof entry === "object" && "result" in entry ? entry.result : undefined,
+        )
+      : [];
+    const count = Number(results[0]);
+    const ttl = Number(results[2]);
+    if (!Number.isInteger(count) || count < 1) throw new Error("Réponse Redis inattendue.");
+    return { count, resetAt: now + (Number.isFinite(ttl) && ttl > 0 ? ttl : windowMs) };
+  }
+}
+
 export async function checkRateLimit(
   store: RateLimitStore,
   key: string,
   rule: RateLimitRule,
   now: number = Date.now(),
 ): Promise<RateLimitResult> {
-  const { count, resetAt } = await store.increment(key, rule.windowMs, now);
-  return { allowed: count <= rule.limit, remaining: Math.max(0, rule.limit - count), resetAt };
+  try {
+    const { count, resetAt } = await store.increment(key, rule.windowMs, now);
+    return {
+      allowed: count <= rule.limit,
+      remaining: Math.max(0, rule.limit - count),
+      resetAt,
+      degraded: false,
+    };
+  } catch {
+    return {
+      allowed: rule.onStoreError === "allow",
+      remaining: 0,
+      resetAt: now + rule.windowMs,
+      degraded: true,
+    };
+  }
 }
 
-/** Règles prévues pour les futurs endpoints sensibles (valeurs provisoires). */
+/** Règles des endpoints sensibles (valeurs provisoires, à ajuster sur trafic réel). */
 export const RATE_LIMIT_RULES = {
-  checkout: { limit: 5, windowMs: 60_000 },
-  authentication: { limit: 10, windowMs: 15 * 60_000 },
-  contact: { limit: 3, windowMs: 10 * 60_000 },
+  checkout: { limit: 5, windowMs: 60_000, onStoreError: "deny" },
+  authentication: { limit: 10, windowMs: 15 * 60_000, onStoreError: "deny" },
+  contact: { limit: 3, windowMs: 10 * 60_000, onStoreError: "allow" },
+  search: { limit: 60, windowMs: 60_000, onStoreError: "allow" },
+  labTool: { limit: 20, windowMs: 60_000, onStoreError: "allow" },
 } as const satisfies Record<string, RateLimitRule>;
+
+export type RateLimitRuleName = keyof typeof RATE_LIMIT_RULES;

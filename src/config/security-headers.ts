@@ -1,16 +1,35 @@
 /**
- * En-têtes de sécurité HTTP. Module PUR, consommé par `next.config.ts` et testé unitairement.
+ * En-têtes de sécurité HTTP. Module PUR (aucune dépendance serveur), testé unitairement.
  *
- * CSP — décision D-007 (docs/DECISIONS.md) : politique statique compatible avec le rendu
- * statique / ISR de Next.js. `script-src` autorise 'unsafe-inline' car les scripts
- * d'hydratation de Next.js sont inline sans nonce. Le passage à une CSP à nonce
- * (rendu dynamique) est une décision ouverte pour la phase 1.
+ * CSP — décision D-007 (Phase 0.1) : politique À NONCE générée à chaque requête par
+ * `src/proxy.ts`. `script-src` n'autorise plus 'unsafe-inline' : seuls les scripts portant
+ * le nonce de la requête (Next.js l'applique automatiquement à ses propres scripts) et ceux
+ * qu'ils chargent ('strict-dynamic') s'exécutent. Contrepartie : rendu dynamique de toutes
+ * les pages (mesures dans docs/SECURITY.md).
+ *
+ * `style-src` conserve 'unsafe-inline' : React et Motion produisent des attributs `style`
+ * (CSP ne permet pas de nonce sur un attribut). Risque résiduel documenté.
+ *
+ * Les autres en-têtes sont statiques et servis par `next.config.ts`.
  */
 
 export interface SecurityHeaderOptions {
   isDev: boolean;
   supabaseUrl?: string | undefined;
   allowIndexing: boolean;
+}
+
+export interface CspOptions {
+  isDev: boolean;
+  supabaseUrl?: string | undefined;
+  /** Nonce de la requête (base64, ≥ 128 bits d'aléa). */
+  nonce: string;
+}
+
+/** Nonce cryptographiquement aléatoire (128 bits), compatible Edge et Node.js. */
+export function createNonce(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return btoa(String.fromCharCode(...bytes));
 }
 
 export interface HeaderEntry {
@@ -24,7 +43,8 @@ function supabaseOrigins(supabaseUrl: string | undefined): { http: string[]; ws:
   return { http: [origin], ws: [origin.replace(/^http/, "ws")] };
 }
 
-export function buildContentSecurityPolicy({ isDev, supabaseUrl }: SecurityHeaderOptions): string {
+export function buildContentSecurityPolicy({ isDev, supabaseUrl, nonce }: CspOptions): string {
+  if (!/^[A-Za-z0-9+/]{22}==$/.test(nonce)) throw new Error("Nonce CSP invalide.");
   const supabase = supabaseOrigins(supabaseUrl);
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
@@ -33,7 +53,13 @@ export function buildContentSecurityPolicy({ isDev, supabaseUrl }: SecurityHeade
     "frame-ancestors": ["'none'"],
     "form-action": ["'self'"],
     // 'unsafe-eval' est nécessaire au rafraîchissement à chaud en développement uniquement.
-    "script-src": ["'self'", "'unsafe-inline'", ...(isDev ? ["'unsafe-eval'"] : [])],
+    // 'self' n'est conservé que pour les navigateurs CSP 2 (ignoré avec 'strict-dynamic').
+    "script-src": [
+      "'self'",
+      `'nonce-${nonce}'`,
+      "'strict-dynamic'",
+      ...(isDev ? ["'unsafe-eval'"] : []),
+    ],
     "style-src": ["'self'", "'unsafe-inline'"],
     "img-src": ["'self'", "data:", "blob:", ...supabase.http],
     "font-src": ["'self'"],
@@ -48,9 +74,9 @@ export function buildContentSecurityPolicy({ isDev, supabaseUrl }: SecurityHeade
   return policy.join("; ");
 }
 
+/** En-têtes statiques (la CSP, dépendante de la requête, est ajoutée par le proxy). */
 export function buildSecurityHeaders(options: SecurityHeaderOptions): HeaderEntry[] {
   const headers: HeaderEntry[] = [
-    { key: "Content-Security-Policy", value: buildContentSecurityPolicy(options) },
     { key: "X-Content-Type-Options", value: "nosniff" },
     { key: "X-Frame-Options", value: "DENY" },
     { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
