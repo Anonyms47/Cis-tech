@@ -35,8 +35,17 @@ select tests.assert_fails(
   '42501', 'montants de commande figés');
 select tests.assert((select order_number ~ '^CT-\d{4}-\d{6}$' from public.orders limit 1), 'numéro de commande lisible');
 
--- Historique des statuts.
-update public.orders set status = 'confirmed' where id = '20000000-0000-4000-8000-00000000000b';
+-- Historique des statuts : les états ne changent que par order_transition (0013).
+select tests.assert_fails($$update public.orders set status = 'confirmed' where id = '20000000-0000-4000-8000-00000000000b'$$,
+  '42501', 'statut historique non modifiable directement');
+select tests.assert_fails($$update public.orders set commercial_status = 'confirmed' where id = '20000000-0000-4000-8000-00000000000b'$$,
+  '42501', 'axe commercial non modifiable hors order_transition');
+begin;
+select tests.login(null, 'service_role');
+set local role service_role;
+select public.order_transition('20000000-0000-4000-8000-00000000000b', 'commercial', 'confirmed',
+  (select version from public.orders where id = '20000000-0000-4000-8000-00000000000b'), null);
+commit;
 select tests.assert(
   (select count(*) = 2 from public.order_status_history where order_id = '20000000-0000-4000-8000-00000000000b'),
   'historique des statuts alimenté automatiquement');
@@ -49,14 +58,20 @@ select tests.assert(
   public.apply_stock_movement((select id from public.product_variants where sku = 'DEMO-EAR-001'), 5, 'purchase_receipt') = 15,
   'réception de stock journalisée (10 + 5 = 15)');
 select tests.assert_fails(
-  $$select public.apply_stock_movement((select id from public.product_variants where sku = 'DEMO-EAR-001'), -100, 'damage')$$,
+  $$select public.apply_stock_movement((select id from public.product_variants where sku = 'DEMO-EAR-001'), -100, 'damage', 'casse constatée')$$,
   '23514', 'stock négatif impossible');
+select tests.assert_fails(
+  $$select public.apply_stock_movement((select id from public.product_variants where sku = 'DEMO-EAR-001'), -1, 'damage')$$,
+  '22023', 'correction de stock sans motif refusée');
+select tests.assert_fails(
+  $$select public.apply_stock_movement((select id from public.product_variants where sku = 'DEMO-EAR-001'), -1, 'shipment', 'contournement')$$,
+  '22023', 'mouvement du moteur de commande interdit en ajustement manuel');
 select tests.assert(private.reserve_stock((select id from public.product_variants where sku = 'DEMO-EAR-001'), 15),
   'réservation du disponible complet');
 select tests.assert(not private.reserve_stock((select id from public.product_variants where sku = 'DEMO-EAR-001'), 1),
   'réservation au-delà du disponible refusée (anti-survente)');
 select tests.assert_fails(
-  $$select public.apply_stock_movement((select id from public.product_variants where sku = 'DEMO-EAR-001'), -1, 'damage')$$,
+  $$select public.apply_stock_movement((select id from public.product_variants where sku = 'DEMO-EAR-001'), -1, 'damage', 'casse constatée')$$,
   '23514', 'impossible de retirer du stock déjà réservé');
 select tests.assert_fails(
   $$select private.release_stock((select id from public.product_variants where sku = 'DEMO-EAR-001'), 16)$$,
@@ -65,7 +80,10 @@ select tests.assert_fails(
   $$select private.reserve_stock((select id from public.product_variants where sku = 'DEMO-EAR-001'), 0)$$,
   '22023', 'quantité nulle refusée');
 commit;
-select tests.assert((select count(*) = 1 from public.stock_movements), 'un seul mouvement journalisé (l''échec est annulé)');
+-- Réception + réservation journalisées ; les tentatives refusées ne laissent aucune trace.
+select tests.assert((select count(*) = 2 from public.stock_movements m join public.product_variants v on v.id = m.variant_id where v.sku = 'DEMO-EAR-001'),
+  'réception et réservation journalisées (échecs annulés)');
+select tests.assert_fails($$update public.stock_movements set note = 'x'$$, '42501', 'journal de stock en ajout seul');
 
 -- Audit.
 select tests.assert(

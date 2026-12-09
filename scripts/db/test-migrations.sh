@@ -69,3 +69,39 @@ echo "  25 réservations concurrentes sur un stock de 10 : $SUCCESS acceptées, 
 [ "$SUCCESS" = "10" ] && [ "$RESERVED" = "10" ] || { echo "ÉCHEC : survente possible"; exit 1; }
 
 echo "Toutes les vérifications de base de données ont réussi."
+
+echo "Moteur de commande — confirmations concurrentes :"
+VAR2=$("${PSQL[@]}" -tA -c "
+  insert into public.products (slug, name, status, published_at, is_demo) values ('concurrence-moteur', '[TEST] Concurrence moteur', 'active', now(), true);
+  insert into public.product_variants (product_id, sku, price_xof)
+    select id, 'TEST-CONC-002', 1000 from public.products where slug = 'concurrence-moteur' returning id;" | head -1)
+"${PSQL[@]}" -c "insert into public.inventory_levels (variant_id, on_hand, is_demo) values ('$VAR2', 10, true)" >/dev/null
+PAYLOAD="{\"lines\":[{\"variant_id\":\"$VAR2\",\"quantity\":1}],\"contact\":{\"name\":\"[DÉMO] Concurrence\",\"phone\":\"+221770000098\"}}"
+ORDERS=()
+for i in $(seq 1 25); do
+  ORDERS+=("$("${PSQL[@]}" -tA -c "select private.place_order('$PAYLOAD'::jsonb, 'conc-order-$(printf '%012d' "$i")', repeat('a', 64), true) ->> 'order_id'")")
+done
+rm -f "$WORK"/conf.*
+for i in "${!ORDERS[@]}"; do
+  ("${PSQL[@]}" -tA -c "select set_config('request.jwt.claims', '{\"role\":\"service_role\"}', false); set role service_role;
+     select public.order_transition('${ORDERS[$i]}', 'commercial', 'confirmed', 1) ->> 'commercial';" > "$WORK/conf.$i" 2>&1) &
+done
+wait
+CONFIRMED=$(cat "$WORK"/conf.* | grep -c '^confirmed$' || true)
+REFUSED=$(cat "$WORK"/conf.* | grep -c 'stock insuffisant' || true)
+LEVEL=$("${PSQL[@]}" -tA -c "select on_hand || '/' || reserved || '/' || available from public.inventory_levels where variant_id = '$VAR2'")
+echo "  25 confirmations concurrentes sur un stock de 10 : $CONFIRMED confirmées, $REFUSED refusées, stock $LEVEL (physique/réservé/disponible)"
+[ "$CONFIRMED" = "10" ] && [ "$REFUSED" = "15" ] && [ "$LEVEL" = "10/10/0" ] || { echo "ÉCHEC : survente ou réservation incohérente"; cat "$WORK"/conf.* | sort | uniq -c; exit 1; }
+
+echo "Moteur de commande — même commande envoyée 10 fois en parallèle (double clic / réseau) :"
+rm -f "$WORK"/dup.*
+for i in $(seq 1 10); do
+  ("${PSQL[@]}" -tA -c "select private.place_order('$PAYLOAD'::jsonb, 'conc-double-clic-000001', repeat('b', 64), true) ->> 'order_id'" > "$WORK/dup.$i" 2>&1) &
+done
+wait
+DISTINCT=$(cat "$WORK"/dup.* | grep -E '^[0-9a-f-]{36}$' | sort -u | wc -l)
+ERRORS=$(cat "$WORK"/dup.* | grep -vcE '^[0-9a-f-]{36}$' || true)
+COUNT=$("${PSQL[@]}" -tA -c "select count(*) from public.orders where idempotency_key = 'conc-double-clic-000001'")
+echo "  commandes créées : $COUNT ; identifiants distincts renvoyés : $DISTINCT ; réponses en erreur : $ERRORS"
+[ "$COUNT" = "1" ] && [ "$DISTINCT" = "1" ] && [ "$ERRORS" = "0" ] || { echo "ÉCHEC : doublon ou rejeu en erreur"; cat "$WORK"/dup.*; exit 1; }
+echo "Toutes les vérifications du moteur de commande ont réussi."
