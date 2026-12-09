@@ -37,3 +37,6 @@ __pycache__/
 .vscode/*
 !.vscode/extensions.json
 .venv-brand/
+
+# Base de développement locale (pnpm db:dev)
+.local/

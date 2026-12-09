@@ -44,3 +44,9 @@ Environnement de vérification : Ubuntu 24.04, Node.js 22.23.5, pnpm 10.28.0.
   4.69.1, brotli 1.2.1, uharfbuzz 0.57.0) : contours de police, mise en forme du slogan,
   génération des SVG et icônes (D-025).
 - Limitation de débit distribuée : **aucune dépendance** ajoutée ; client REST écrit sur `fetch`.
+
+## Ajouts — exécution du dossier maître
+
+| Dépendance | Version | Rôle                              | Justification                                                                                                                                                                                                                                                                              |
+| ---------- | ------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `postgres` | 3.4.10  | Pilote PostgreSQL serveur (D-026) | Aucune dépendance transitive ; transactions avec `set local role` + claims JWT pour appliquer la RLS ; compatible pooler Supabase en mode transaction (`prepare: false`). Branche 3 mature ; versions publiées depuis moins de 7 jours écartées par prudence (chaîne d'approvisionnement). |

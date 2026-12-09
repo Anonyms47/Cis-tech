@@ -24,7 +24,7 @@ cleanup() {
 trap cleanup EXIT
 
 "${RUN_AS[@]}" "$PG_BIN/initdb" -D "$WORK/data" -U postgres --auth=trust -E UTF8 --locale=C.UTF-8 >/dev/null
-"${RUN_AS[@]}" "$PG_BIN/pg_ctl" -D "$WORK/data" -o "-p $PORT -k $WORK -c listen_addresses=''" -l "$WORK/pg.log" -w start >/dev/null
+"${RUN_AS[@]}" "$PG_BIN/pg_ctl" -D "$WORK/data" -o "-p $PORT -k $WORK -c listen_addresses=127.0.0.1" -l "$WORK/pg.log" -w start >/dev/null
 echo "PostgreSQL $("$PG_BIN/postgres" --version | awk '{print $3}') démarré (éphémère)."
 
 PSQL=("${RUN_AS[@]}" "$PG_BIN/psql" -h "$WORK" -p "$PORT" -U postgres -d postgres -v ON_ERROR_STOP=1 -q -X)
@@ -108,3 +108,9 @@ COUNT=$("${PSQL[@]}" -tA -c "select count(*) from public.orders where idempotenc
 echo "  commandes créées : $COUNT ; identifiants distincts renvoyés : $DISTINCT ; réponses en erreur : $ERRORS"
 [ "$COUNT" = "1" ] && [ "$DISTINCT" = "1" ] && [ "$ERRORS" = "0" ] || { echo "ÉCHEC : doublon ou rejeu en erreur"; cat "$WORK"/dup.*; exit 1; }
 echo "Toutes les vérifications du moteur de commande ont réussi."
+
+echo "Intégration TypeScript ↔ PostgreSQL (rôle app_server, RLS) :"
+"${PSQL[@]}" -f "$ROOT/scripts/db/dev-fixtures.sql" >/dev/null
+chmod 755 "$WORK"
+TEST_DATABASE_URL="postgres://app_server@127.0.0.1:$PORT/postgres" \
+  pnpm --dir "$ROOT" exec vitest run --project integration

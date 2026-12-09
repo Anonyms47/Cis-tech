@@ -1,0 +1,101 @@
+import type { Xof } from "@/lib/commerce/money";
+
+export const CATALOG_PAGE_SIZE = 24;
+
+export const SORT_OPTIONS = [
+  { value: "selection", label: "Sélection" },
+  { value: "pertinence", label: "Pertinence" },
+  { value: "prix-croissant", label: "Prix croissant" },
+  { value: "prix-decroissant", label: "Prix décroissant" },
+  { value: "nouveautes", label: "Ajouts récents" },
+  { value: "nom", label: "Nom (A → Z)" },
+] as const;
+export type SortValue = (typeof SORT_OPTIONS)[number]["value"];
+
+export interface CatalogQuery {
+  q?: string | undefined;
+  universe?: string | undefined;
+  category?: string | undefined;
+  minPrice?: number | undefined;
+  maxPrice?: number | undefined;
+  sort?: SortValue | undefined;
+  page?: number | undefined;
+}
+
+/**
+ * Disponibilité PUBLIQUE : un état, jamais une quantité.
+ * `unknown` : la source n'en publie pas. `simulated` : niveau issu des données de démonstration.
+ */
+export interface Availability {
+  state: "in_stock" | "low_stock" | "out_of_stock" | "unknown";
+  simulated: boolean;
+}
+
+export interface ProductImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface ProductCard {
+  id: string;
+  slug: string;
+  name: string;
+  categoryName: string | null;
+  categorySlug: string | null;
+  universeSlug: string | null;
+  priceMin: Xof;
+  priceMax: Xof;
+  variantCount: number;
+  defaultVariantId: string;
+  image: ProductImage | null;
+  availability: Availability;
+}
+
+export interface ProductVariant {
+  id: string;
+  sku: string;
+  name: string;
+  options: Record<string, string>;
+  price: Xof;
+  compareAt: Xof | undefined;
+  isDefault: boolean;
+  availability: Availability;
+}
+
+export interface ProductDetail extends ProductCard {
+  description: string | null;
+  /** null = non communiquée par CIS-TECH (jamais présumée). */
+  warrantyMonths: number | null;
+  variants: ProductVariant[];
+  images: (ProductImage & { variantId: string | null })[];
+  compatibility: {
+    device: string;
+    status: "confirmed" | "incompatible" | "unknown";
+    evidence: string;
+  }[];
+  source: { url: string; observedAt: Date } | null;
+}
+
+export interface CategoryNode {
+  slug: string;
+  name: string;
+  productCount: number;
+  children: CategoryNode[];
+}
+
+export interface CollectionSummary {
+  slug: string;
+  name: string;
+  description: string | null;
+  productCount: number;
+  image: ProductImage | null;
+}
+
+export interface ProductListing {
+  items: ProductCard[];
+  total: number;
+  page: number;
+  pageCount: number;
+}

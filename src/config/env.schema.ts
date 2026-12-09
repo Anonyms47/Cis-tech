@@ -58,6 +58,23 @@ export const envSchema = z
         .optional(),
     ),
 
+    // Base de données (D-026) — connexion serveur ; le rôle `app_server` endosse anon /
+    // authenticated / service_role par transaction : la RLS s'applique. Serveur uniquement.
+    DATABASE_URL: optionalNonEmpty.pipe(z.url({ protocol: /^postgres(ql)?$/ }).optional()),
+    /** Signature HMAC des jetons de suivi de commande (≥ 32 caractères aléatoires). */
+    ORDER_TOKEN_SECRET: optionalNonEmpty.pipe(
+      z.string().min(32, "32 caractères minimum.").optional(),
+    ),
+    /** Signature des cookies de session de l'adaptateur de démonstration (≥ 32 caractères). */
+    SESSION_SECRET: optionalNonEmpty.pipe(z.string().min(32, "32 caractères minimum.").optional()),
+    /**
+     * Mot de passe commun des comptes d'équipe FICTIFS (D-028). Développement / démonstration
+     * uniquement : interdit en production, inutilisé dès que Supabase Auth est configuré.
+     */
+    DEMO_STAFF_PASSWORD: optionalNonEmpty.pipe(
+      z.string().min(12, "12 caractères minimum.").optional(),
+    ),
+
     // Limitation de débit distribuée (D-012) — API REST « Redis over HTTP ». Serveur uniquement.
     RATE_LIMIT_REDIS_REST_URL: optionalNonEmpty.pipe(z.url({ protocol: /^https$/ }).optional()),
     RATE_LIMIT_REDIS_REST_TOKEN: optionalNonEmpty,
@@ -116,6 +133,31 @@ export const envSchema = z
       );
     }
 
+    if (env.DATABASE_URL && !env.ORDER_TOKEN_SECRET) {
+      issue(
+        "ORDER_TOKEN_SECRET",
+        "ORDER_TOKEN_SECRET est obligatoire dès que DATABASE_URL est défini.",
+      );
+    }
+    if (env.DEMO_STAFF_PASSWORD) {
+      if (env.APP_ENV === "production" || !env.DEMO_MODE) {
+        issue(
+          "DEMO_STAFF_PASSWORD",
+          "Les comptes d'équipe fictifs sont réservés à la démonstration.",
+        );
+      }
+      if (!env.SESSION_SECRET) {
+        issue("SESSION_SECRET", "SESSION_SECRET est obligatoire avec DEMO_STAFF_PASSWORD.");
+      }
+    }
+    if (
+      env.ORDER_TOKEN_SECRET &&
+      env.SESSION_SECRET &&
+      env.ORDER_TOKEN_SECRET === env.SESSION_SECRET
+    ) {
+      issue("SESSION_SECRET", "SESSION_SECRET et ORDER_TOKEN_SECRET doivent être distincts.");
+    }
+
     const hasUrl = Boolean(env.NEXT_PUBLIC_SUPABASE_URL);
     const hasKey = Boolean(env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
     if (hasUrl !== hasKey) {
@@ -167,6 +209,16 @@ export function isLabEnabled(env: Env): boolean {
 
 export function isDistributedRateLimitConfigured(env: Env): boolean {
   return Boolean(env.RATE_LIMIT_REDIS_REST_URL && env.RATE_LIMIT_REDIS_REST_TOKEN);
+}
+
+/** Comptes d'équipe fictifs (D-028) : démonstration hors production, sans Supabase Auth. */
+export function isDemoStaffAuthEnabled(env: Env): boolean {
+  return (
+    env.APP_ENV !== "production" &&
+    env.DEMO_MODE &&
+    Boolean(env.DEMO_STAFF_PASSWORD && env.SESSION_SECRET) &&
+    !isSupabaseConfigured(env)
+  );
 }
 
 export function isSupabaseConfigured(env: Env): boolean {

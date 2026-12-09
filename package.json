@@ -30,7 +30,9 @@
     "brand:verify": "node scripts/brand/verify-marks.mjs",
     "catalog:extract": "node scripts/catalog/extract-official.mjs",
     "catalog:normalize": "node scripts/catalog/normalize-official.mjs",
-    "catalog:sql": "node scripts/catalog/build-catalog-sql.mjs"
+    "catalog:sql": "node scripts/catalog/build-catalog-sql.mjs",
+    "db:dev": "bash scripts/db/dev-db.sh",
+    "env:dev": "node scripts/dev/setup-env.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.3.2",
@@ -42,6 +44,7 @@
     "lucide-react": "1.89.0",
     "motion": "15.0.2",
     "next": "16.5.1",
+    "postgres": "3.4.10",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "0.0.1",

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   isIndexingAllowed,
+  isDemoStaffAuthEnabled,
   isDistributedRateLimitConfigured,
   isLabEnabled,
   isSupabaseConfigured,
@@ -151,5 +152,47 @@ describe("schéma d'environnement", () => {
     expect(parseEnv({ DEMO_WHATSAPP_NUMBER: "+221700000000" }).DEMO_WHATSAPP_NUMBER).toBe(
       "+221700000000",
     );
+  });
+
+  describe("base de données et comptes d'équipe fictifs (D-026, D-028)", () => {
+    const secretA = "a".repeat(32);
+    const secretB = "b".repeat(32);
+    const db = "postgres://app_server@127.0.0.1:54330/cistech";
+
+    it("exige un secret de jeton de suivi dès qu'une base est configurée", () => {
+      expect(() => parseEnv({ DATABASE_URL: db })).toThrow(/ORDER_TOKEN_SECRET est obligatoire/);
+      expect(() => parseEnv({ DATABASE_URL: db, ORDER_TOKEN_SECRET: secretA })).not.toThrow();
+      expect(() =>
+        parseEnv({ DATABASE_URL: "mysql://x@y/z", ORDER_TOKEN_SECRET: secretA }),
+      ).toThrow();
+    });
+
+    it("refuse des secrets courts ou identiques", () => {
+      expect(() => parseEnv({ ORDER_TOKEN_SECRET: "court" })).toThrow(/32 caractères/);
+      expect(() => parseEnv({ ORDER_TOKEN_SECRET: secretA, SESSION_SECRET: secretA })).toThrow(
+        /distincts/,
+      );
+    });
+
+    it("réserve les comptes fictifs à la démonstration hors production", () => {
+      const staff = { DEMO_STAFF_PASSWORD: "mot-de-passe-long", SESSION_SECRET: secretB };
+      expect(isDemoStaffAuthEnabled(parseEnv(staff))).toBe(true);
+      expect(() => parseEnv({ DEMO_STAFF_PASSWORD: "mot-de-passe-long" })).toThrow(
+        /SESSION_SECRET est obligatoire/,
+      );
+      expect(() => parseEnv({ ...staff, DEMO_MODE: "false" })).toThrow(
+        /réservés à la démonstration/,
+      );
+      expect(() => parseEnv({ ...staff, APP_ENV: "production", ...STORE })).toThrow(
+        /réservés à la démonstration/,
+      );
+      // Dès que Supabase Auth est configuré, l'adaptateur fictif est désactivé.
+      const withSupabase = parseEnv({
+        ...staff,
+        NEXT_PUBLIC_SUPABASE_URL: "https://exemple.supabase.co",
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_x",
+      });
+      expect(isDemoStaffAuthEnabled(withSupabase)).toBe(false);
+    });
   });
 });

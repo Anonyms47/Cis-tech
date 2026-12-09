@@ -32,6 +32,28 @@ export default defineConfig({
           include: ["tests/unit/**/*.test.ts"],
         },
       },
+      // Intégration TypeScript ↔ PostgreSQL : exécutés par `pnpm test:db` sur une base
+      // éphémère (TEST_DATABASE_URL), jamais contre la base de développement.
+      ...(process.env.TEST_DATABASE_URL
+        ? [
+            {
+              extends: true as const,
+              test: {
+                name: "integration",
+                environment: "node" as const,
+                include: ["tests/integration/**/*.test.ts"],
+                fileParallelism: false,
+                env: {
+                  TZ: "UTC",
+                  DATABASE_URL: process.env.TEST_DATABASE_URL,
+                  ORDER_TOKEN_SECRET: "integration-test-order-token-secret-0001",
+                  SESSION_SECRET: "integration-test-session-secret-000000002",
+                  DEMO_STAFF_PASSWORD: "integration-staff-pass",
+                },
+              },
+            },
+          ]
+        : []),
       {
         extends: true,
         test: {
