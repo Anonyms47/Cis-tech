@@ -1,0 +1,102 @@
+{
+  "snapshot": "2026-12-09T23-03-12-405Z",
+  "observedAt": "2026-12-09T23:03:12.405Z",
+  "sourceRecords": 40,
+  "issues": [
+    {
+      "sourceId": "3",
+      "name": "AirPods Max",
+      "issue": "aucune_image_du_domaine_officiel"
+    },
+    {
+      "sourceId": "26",
+      "name": "Lampe LED Selfie Magnétique",
+      "issue": "identifiant_source_en_double",
+      "detail": "dédoublonnage par identifiant + slug"
+    },
+    {
+      "sourceId": "13",
+      "name": "Coque AirPods Basics",
+      "issue": "aucune_image_du_domaine_officiel"
+    },
+    {
+      "sourceId": "17",
+      "name": "Support Ordinateur",
+      "issue": "espaces_superflus_dans_le_nom"
+    },
+    {
+      "sourceId": "26",
+      "name": "Chargeur iPhone USB-C",
+      "issue": "identifiant_source_en_double",
+      "detail": "dédoublonnage par identifiant + slug"
+    },
+    {
+      "sourceId": "29",
+      "name": "Coque iPhone Transparente — Porshe",
+      "issue": "espaces_superflus_dans_le_nom"
+    },
+    {
+      "sourceId": "30",
+      "name": "Coque iPhone Be You — Rose",
+      "issue": "identifiant_source_en_double",
+      "detail": "dédoublonnage par identifiant + slug"
+    },
+    {
+      "sourceId": "30",
+      "name": "Coque iPhone Be You — Argentée",
+      "issue": "identifiant_source_en_double",
+      "detail": "dédoublonnage par identifiant + slug"
+    },
+    {
+      "sourceId": "31",
+      "name": "Casque P9",
+      "issue": "aucune_image_du_domaine_officiel"
+    },
+    {
+      "sourceId": "38",
+      "name": "Casque JBL Tune M-65",
+      "issue": "espaces_superflus_dans_le_nom"
+    },
+    {
+      "sourceId": "39",
+      "name": "Mini Ventilateur Climatisé",
+      "issue": "aucune_image_du_domaine_officiel"
+    },
+    {
+      "sourceId": "40",
+      "name": "Apple Pencil",
+      "issue": "aucune_image_du_domaine_officiel"
+    },
+    {
+      "sourceId": "41",
+      "name": "Câble USB-C 240W Charge Rapide & Support",
+      "issue": "aucune_image_du_domaine_officiel"
+    },
+    {
+      "issue": "image_partagee_entre_produits",
+      "file": "1f8c8ebdaa86ee48.png",
+      "products": [
+        "7 Power Bank 10000mAh",
+        "6 Power Bank 20000mAh"
+      ]
+    }
+  ],
+  "images": {
+    "official": 62,
+    "thirdParty": 25,
+    "downloaded": 62,
+    "failed": 0
+  },
+  "uniqueProducts": 40,
+  "uniqueSlugs": 40,
+  "collections": 10,
+  "orphanCategories": [],
+  "priceRangeXOF": [
+    1000,
+    50000
+  ],
+  "store": {
+    "name": "CIS-TECH",
+    "tagline": "La Technologie à portée de main"
+  }
+}

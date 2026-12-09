@@ -1,0 +1,644 @@
+[
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/index.html",
+    "status": 200,
+    "type": "document"
+  },
+  {
+    "page": "index.html",
+    "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap",
+    "status": 200,
+    "type": "stylesheet"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/style.css",
+    "status": 200,
+    "type": "stylesheet"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/config.js",
+    "status": 200,
+    "type": "script"
+  },
+  {
+    "page": "index.html",
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4e6yC4E.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "index.html",
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4deyC4E.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "index.html",
+    "url": "https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXooxW4.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/app.js",
+    "status": 200,
+    "type": "script"
+  },
+  {
+    "page": "index.html",
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4TC1C4E.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/p9%20noir.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/logo.jpeg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/image%20acceuil.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/airpods%20pro2%20face.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/WhatsApp%20Image%202026-02-03%20at%2023.57.08.jpeg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/ventouse%20tel.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/led%20verticale.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://i.pinimg.com/1200x/6f/0d/66/6f0d6654c60ec29794aec8a44e220595.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/clavier%20noir.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/apple%20watch.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4QK1C4E.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/trepieds%201m70.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/pro4.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/mini%20ventillo.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/powerbank%2020000.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/coque%20porche.jpeg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/pod%203%20face.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://i.pinimg.com/736x/10/12/94/101294e799f955194ebb229ddd0ef639.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "index.html",
+    "url": "https://www.cis-tech.store/Images/led%20horizontal%20.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/produits.html",
+    "status": 200,
+    "type": "document"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap",
+    "status": 200,
+    "type": "stylesheet"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/app.js",
+    "status": 200,
+    "type": "script"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/config.js",
+    "status": 200,
+    "type": "script"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/style.css",
+    "status": 200,
+    "type": "stylesheet"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4e6yC4E.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4deyC4E.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXooxW4.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4TC1C4E.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/logo.jpeg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/airpods%20pro2%20face.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/pro4.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/pod%203%20face.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/powerbank%2020000.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://i.pinimg.com/1200x/6f/0d/66/6f0d6654c60ec29794aec8a44e220595.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/led%20verticale.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/led%20horizontal%20.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/Lampe%20LED%20Selfie%20MagSafe%20noir.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/ventouse%20tel.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/coque%20dont%20touch.jpeg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/airpods%20pro3.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/support%20telephone.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/mini%20ventillo.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/trepieds%201m70.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/micro%20cravate.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/support%20pc.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/trepied%20portable%20&%20stabilisateur.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/clavier%20noir.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/coque%20pink%20heart.jpeg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://i.pinimg.com/1200x/43/f1/f1/43f1f1658e470f0dd4c10983989357bb.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/chargeur%20lightning.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://i.pinimg.com/736x/10/12/94/101294e799f955194ebb229ddd0ef639.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/chargeur%20ubc.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/coque%20porche.jpeg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://i.pinimg.com/1200x/04/56/09/045609645ff8e98ea46e791342ad7085.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/airpod%202.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/coque%20range%20rover.jpeg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/coque%20be%20you%20rose.jpeg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/powerbank%20magsafe.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/chargeur%20voiture.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://i.pinimg.com/736x/1d/bc/c6/1dbcc64bc93c33019955fa33db4c0874.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/trepieds%20led.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://i.pinimg.com/1200x/f9/4c/9a/f94c9a5547f2179e5037a034e644a8b6.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/apple%20watch.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/casque%20jbl%20noir.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/casque%20jbl%20m65%20kaki.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/coque%20be%20you%20gris.jpeg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://www.cis-tech.store/Images/casque%20sony%20noir.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "produits.html",
+    "url": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRkkMzOcHMS4RK3gU6dSkDFRhRtwK7zrH0B3sA7zpF9kj-ehg0GrnCA519RhGU",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/collections.html",
+    "status": 200,
+    "type": "document"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/style.css",
+    "status": 200,
+    "type": "stylesheet"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap",
+    "status": 200,
+    "type": "stylesheet"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/config.js",
+    "status": 200,
+    "type": "script"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4e6yC4E.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4deyC4E.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4TC1C4E.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXooxW4.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/app.js",
+    "status": 200,
+    "type": "script"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/Images/mini%20ventillo.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/Images/clavier%20noir.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/Images/coque%20porche.jpeg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/Images/airpods%20pro2%20face.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/Images/logo.jpeg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/Images/WhatsApp%20Image%202026-02-03%20at%2023.57.08.jpeg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/Images/led%20verticale.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/Images/ventouse%20tel.jpg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/Images/apple%20watch.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/Images/p9%20noir.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "collections.html",
+    "url": "https://www.cis-tech.store/Images/trepieds%201m70.png",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "apropos.html",
+    "url": "https://www.cis-tech.store/apropos.html",
+    "status": 200,
+    "type": "document"
+  },
+  {
+    "page": "apropos.html",
+    "url": "https://www.cis-tech.store/style.css",
+    "status": 200,
+    "type": "stylesheet"
+  },
+  {
+    "page": "apropos.html",
+    "url": "https://www.cis-tech.store/config.js",
+    "status": 200,
+    "type": "script"
+  },
+  {
+    "page": "apropos.html",
+    "url": "https://www.cis-tech.store/app.js",
+    "status": 200,
+    "type": "script"
+  },
+  {
+    "page": "apropos.html",
+    "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap",
+    "status": 200,
+    "type": "stylesheet"
+  },
+  {
+    "page": "apropos.html",
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4e6yC4E.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "apropos.html",
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4deyC4E.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "apropos.html",
+    "url": "https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXooxW4.ttf",
+    "status": 200,
+    "type": "font"
+  },
+  {
+    "page": "apropos.html",
+    "url": "https://www.cis-tech.store/Images/logo.jpeg",
+    "status": 200,
+    "type": "image"
+  },
+  {
+    "page": "apropos.html",
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4TC1C4E.ttf",
+    "status": 200,
+    "type": "font"
+  }
+]

@@ -1,0 +1,974 @@
+{
+  "STORE_CONFIG": {
+    "name": "CIS-TECH",
+    "tagline": "La Technologie à portée de main",
+    "whatsapp": "221764448100",
+    "logo": "Images/logo.jpeg",
+    "heroImage": "Images/image acceuil.jpg"
+  },
+  "COLLECTIONS": [
+    {
+      "name": "AirPods ",
+      "category": "airpods",
+      "image": "Images/airpods pro2 face.jpg"
+    },
+    {
+      "name": "Casques",
+      "category": "casques",
+      "image": "Images/p9 noir.png"
+    },
+    {
+      "name": "Batterie externe et Chargeurs",
+      "category": "batterie externe et chargeurs",
+      "image": "Images/WhatsApp Image 2026-02-03 at 23.57.08.jpeg"
+    },
+    {
+      "name": "Lampe selfie",
+      "category": "led",
+      "image": "Images/led verticale.png"
+    },
+    {
+      "name": "Accessoires",
+      "category": "accessoire",
+      "image": "Images/ventouse tel.jpg"
+    },
+    {
+      "name": "Coques",
+      "category": "coque",
+      "image": "Images/coque porche.jpeg"
+    },
+    {
+      "name": "Accessoires Ipad",
+      "category": "ipads",
+      "image": "Images/clavier noir.png"
+    },
+    {
+      "name": "Ventilos Portatifs",
+      "category": "ventilos",
+      "image": "Images/mini ventillo.png"
+    },
+    {
+      "name": "Montres Connectées",
+      "category": "montres",
+      "image": "Images/apple watch.png"
+    },
+    {
+      "name": "Trépieds",
+      "category": "trepieds",
+      "image": "Images/trepieds 1m70.png"
+    }
+  ],
+  "PRODUCTS": [
+    {
+      "id": 1,
+      "name": "AirPods 4ème génération",
+      "price": 6000,
+      "category": "airpods",
+      "image": "Images/pro4.jpg",
+      "description": [
+        "Écouteurs sans fil nouvelle génération.",
+        "• Son spatial & audio adaptatif",
+        "• Ajustement confortable & léger",
+        "• Autonomie exceptionnelle",
+        "• Résistance à la transpiration",
+        "• Charge rapide & étui compact",
+        "Qualité premium à prix accessible !",
+        "Etuis AirPods de votre choix offert ."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "AirPods Pro 2",
+      "price": 6000,
+      "category": "airpods",
+      "image": "Images/airpods pro2 face.jpg",
+      "description": [
+        "AirPods Pro 2ème génération.",
+        "• Suppression de bruit active avancée",
+        "• Son spatial immersif",
+        "• Contrôles tactiles intuitifs",
+        "• Étui avec charge MagSafe",
+        "L'expérience audio ultime !",
+        "Etuis AirPods de votre choix offert ."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "AirPods Max",
+      "price": 6000,
+      "category": "casques",
+      "image": "https://i.pinimg.com/1200x/6f/0d/66/6f0d6654c60ec29794aec8a44e220595.jpg",
+      "variants": [
+        {
+          "label": "Noir",
+          "image": "https://i.pinimg.com/1200x/6f/0d/66/6f0d6654c60ec29794aec8a44e220595.jpg",
+          "color": "#2c2c2e"
+        },
+        {
+          "label": "Gris",
+          "image": "https://i.pinimg.com/736x/16/b4/b6/16b4b66d3ebf09ee60041f809c623fb3.jpg",
+          "color": "#a0a0a5"
+        },
+        {
+          "label": "Bleu",
+          "image": "https://i.pinimg.com/1200x/df/af/96/dfaf96fe58ced7ffc2745f95c4a276ed.jpg",
+          "color": "#1a237e"
+        },
+        {
+          "label": "Rose",
+          "image": "https://i.pinimg.com/736x/76/4a/d2/764ad27fb698f662742b93156faa93a5.jpg",
+          "color": "#e8a0b0"
+        }
+      ],
+      "description": [
+        "Casque premium sans fil.",
+        "• Basses puissantes & son immersif",
+        "• Jusqu'à 30h d'autonomie",
+        "• Confort optimal toute la journée",
+        "• Annulation de bruit adaptative",
+        "• Disponible en 4 couleurs au choix",
+        "Le summum du son Apple."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "AirPods 3",
+      "price": 5000,
+      "category": "airpods",
+      "image": "Images/pod 3 face.jpg",
+      "description": [
+        "AirPods 3.",
+        "• Son haute définition",
+        "• Micro intégré ultra clair",
+        "• Basses riches & profondes",
+        "• Design iconique Apple",
+        "Le classique indémodable.",
+        "Etuis AirPods de votre choix offert ."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Casque Bose",
+      "price": 8000,
+      "category": "casques",
+      "image": "https://i.pinimg.com/736x/10/12/94/101294e799f955194ebb229ddd0ef639.jpg",
+      "variants": [
+        {
+          "label": "Noir",
+          "image": "Images/casque bose noir.png",
+          "color": "#111111"
+        },
+        {
+          "label": "Blanc",
+          "image": "Images/casque bose blanc.png",
+          "color": "#a0a0a5"
+        },
+        {
+          "label": "Rose",
+          "image": "Images/casque bose rose.png",
+          "color": "#e8a0b0"
+        },
+        {
+          "label": "Bleu",
+          "image": "https://i.pinimg.com/736x/10/12/94/101294e799f955194ebb229ddd0ef639.jpg",
+          "color": "#1a237e"
+        }
+      ],
+      "description": [
+        "Casque Bose premium.",
+        "• Annulation de bruit de classe mondiale",
+        "• Son riche & équilibré",
+        "• Jusqu'à 24h d'autonomie",
+        "• Micro HD pour appels crystal clear",
+        "• Design élégant & confortable",
+        "La référence en audio sans fil."
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Power Bank 10000mAh",
+      "price": 5000,
+      "category": "batterie externe et chargeurs",
+      "image": "Images/powerbank 20000.png",
+      "description": [
+        "Power Bank 10000mAh — Charge rapide 20W.",
+        "• 2 ports USB + 1 port USB-C",
+        "• Recharge plusieurs appareils simultanément",
+        "• Indicateur de niveau de batterie LED",
+        "• Ultra compact & léger",
+        "Plus jamais en panne de batterie !"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Power Bank 20000mAh",
+      "price": 7000,
+      "category": "batterie externe et chargeurs",
+      "image": "Images/powerbank 20000.png",
+      "description": [
+        "Power Bank 20000mAh — Charge rapide 20W.",
+        "• 2 ports USB + 1 port USB-C",
+        "• Recharge plusieurs appareils simultanément",
+        "• Indicateur de niveau de batterie LED",
+        "• Ultra compact & léger",
+        "Plus jamais en panne de batterie !"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Lampe LED Selfie",
+      "price": 3500,
+      "category": "led",
+      "image": "Images/led horizontal .png",
+      "description": [
+        "L’essentiel pour un bon éclairage.",
+        "• 3 modes de lumière:blanc chaud, jaune, blanc, froid",
+        "• Intensité réglable selon tes besoins",
+        "• Idéale selfies, TikTok, lives & vidéos",
+        "Ton studio d'éclairage partout avec toi !"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Mini Lumière LED RGB avec Pince — Éclairage Portable",
+      "price": 5000,
+      "category": "led",
+      "image": "Images/led verticale.png",
+      "description": [
+        "Lumière LED compacte avec 7 couleurs disponibles : rose, violet, bleu clair, bleu foncé, rouge, beige et blanc. Parfaite pour photos, vidéos, selfies et streaming.",
+        "• Pince universelle robuste",
+        "• Rotule ajustable 360°",
+        "• Design compact & léger",
+        "• Effets lumineux - mode flash",
+        "• Plusieurs couleurs disponibles",
+        "L'éclairage créatif où que vous soyez !"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Lampe LED Selfie Magnétique",
+      "price": 7000,
+      "category": "led",
+      "image": "Images/Lampe LED Selfie MagSafe noir.png",
+      "variants": [
+        {
+          "label": "Blanc",
+          "image": "Images/Lampe LED Selfie MagSafe blanche.png",
+          "color": "#f5f5f0"
+        },
+        {
+          "label": "Noir",
+          "image": "Images/Lampe LED Selfie MagSafe noir.png",
+          "color": "#1c1c1e"
+        }
+      ],
+      "description": [
+        "Lampe LED Selfie Magnétique — S'attache instantanément à votre iPhone.",
+        "• 3 modes de lumière : blanc chaud, jaune & blanc froid",
+        "• Intensité réglable selon vos besoins",
+        "• Fixation magnétique  ultra rapide",
+        "• Idéale selfies, TikTok, lives & vidéos",
+        "• Disponible en blanc ou noir",
+        "Ton studio d'éclairage, toujours avec toi !"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Air Pods Pro 3",
+      "price": 7000,
+      "category": "airpods",
+      "image": "Images/airpods pro3.png",
+      "description": [
+        "Une expérience audio premium avec réduction de bruit avancée et confort optimal.",
+        "• Réduction de bruit active pour une immersion totale",
+        "• Mode transparence pour rester connecté à votre environnement",
+        "• Autonomie longue durée avec boîtier de charge rapide",
+        "• Qualité sonore haute définition avec basses puissantes",
+        "Etuis AirPods de votre choix offert ."
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Coque AirPods Pink Hearts",
+      "price": 2000,
+      "category": "accessoire",
+      "image": "Images/coque pink heart.jpeg",
+      "models": [
+        "AirPods 3",
+        "AirPods 4",
+        "AirPods Pro 2",
+        "AirPods Pro 3"
+      ],
+      "description": [
+        "Pour ajouter une touche de douceur et d'amour à ton quotidien.",
+        "• Design pailleté avec jolis motifs cœurs roses",
+        "• Silicone transparent souple anti-choc & anti-rayures",
+        "• Mousqueton inclus pour l'accrocher partout facilement",
+        "• Accès total au port de charge",
+        "Craque pour ton nouveau style !"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Coque AirPods Don't Touch My Pods",
+      "price": 2000,
+      "category": "accessoire",
+      "image": "Images/coque dont touch.jpeg",
+      "models": [
+        "AirPods 3",
+        "AirPods 4",
+        "AirPods Pro 2",
+        "AirPods Pro 3"
+      ],
+      "description": [
+        "Pour ceux qui aiment garder leurs affaires pour eux avec style.",
+        "• Design stylé et affirmé 'Don't Touch My Pods'",
+        "• Silicone noir mat anti-choc & anti-rayures",
+        "• Mousqueton résistant inclus pour un transport sécurisé",
+        "• Accès total au port de charge",
+        "Protège ton son avec attitude !"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Coque AirPods Basics",
+      "price": 1500,
+      "category": "accessoire",
+      "image": "https://i.pinimg.com/1200x/04/56/09/045609645ff8e98ea46e791342ad7085.jpg",
+      "models": [
+        "AirPods 3",
+        "AirPods 4",
+        "AirPods Pro 2",
+        "AirPods Pro 3"
+      ],
+      "variants": [
+        {
+          "label": "Noir",
+          "image": "https://i.pinimg.com/1200x/08/59/6a/08596afcbb32f7f177c9ac07353d700e.jpg",
+          "color": "#1a1a1a"
+        },
+        {
+          "label": "Rose",
+          "image": "https://i.pinimg.com/736x/a2/27/d0/a227d0ece58465a570feba7a901a0d68.jpg",
+          "color": "#f48fb1"
+        },
+        {
+          "label": "Violet",
+          "image": "https://i.pinimg.com/1200x/56/b1/2b/56b12bffdf942dde6b965b050d666153.jpg",
+          "color": "#9c27b0"
+        },
+        {
+          "label": "Bleu foncé",
+          "image": "https://i.pinimg.com/1200x/04/56/09/045609645ff8e98ea46e791342ad7085.jpg",
+          "color": "#1a237e"
+        },
+        {
+          "label": "Blanc",
+          "image": "https://i.pinimg.com/1200x/8b/36/46/8b36465511cffe018d0be25543d8294e.jpg",
+          "color": "#f5f5f5"
+        },
+        {
+          "label": "Gris lavande",
+          "image": "https://i.pinimg.com/1200x/19/94/6e/19946e508de2ce42909dc9908eb1728d.jpg",
+          "color": "#b0a8c8"
+        },
+        {
+          "label": "Bleu clair",
+          "image": "https://i.pinimg.com/1200x/f4/2c/af/f42cafb29e4103fcc4f7572a2c854bef.jpg",
+          "color": "#90caf9"
+        }
+      ],
+      "description": [
+        "Protège tes AirPods avec style et élégance.",
+        "• Compatible avec AirPods 2, AirPods 3, AirPods 4, AirPods Pro 2 et AirPods Pro 3",
+        "• Silicone souple anti-choc et anti-rayures",
+        "• Accès au port de charge",
+        "• Grip antidérapant pour une meilleure prise en main",
+        "• 7 couleurs disponibles au choix",
+        "• Prix : 1 500 FCFA",
+        "Choisis ton modèle et ta couleur préférée !"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Ventouse Double Face",
+      "price": 1000,
+      "category": "accessoire",
+      "image": "Images/ventouse tel.jpg",
+      "variants": [
+        {
+          "label": "Jaune",
+          "image": "Images/ventouse jaune.png",
+          "color": "#FFD600"
+        },
+        {
+          "label": "Orange",
+          "image": "Images/ventouse orange.png",
+          "color": "#FF6B00"
+        },
+        {
+          "label": "Bleu ciel",
+          "image": "Images/ventouse bleu clair.png",
+          "color": "#87CEEB"
+        },
+        {
+          "label": "Bleu foncé",
+          "image": "Images/ventouse bleu marine.png",
+          "color": "#1A3A6B"
+        },
+        {
+          "label": "Lac vert",
+          "image": "Images/ventouse lac vert.png",
+          "color": "#3CB6A8"
+        },
+        {
+          "label": "Vert",
+          "image": "Images/ventouse vert.png",
+          "color": "#2E8B57"
+        },
+        {
+          "label": "Rose clair",
+          "image": "Images/rose clair.png",
+          "color": "#FFB6C1"
+        },
+        {
+          "label": "Rouge",
+          "image": "Images/ventouse rouge.png",
+          "color": "#D32F2F"
+        },
+        {
+          "label": "Rose foncé",
+          "image": "Images/ventouse rose foncé.png",
+          "color": "#C2185B"
+        },
+        {
+          "label": "Transparent",
+          "image": "Images/ventouse transparent.png",
+          "color": "#E8F4F8",
+          "border": "#aaa"
+        },
+        {
+          "label": "Gris clair",
+          "image": "Images/ventouse gris clair.png",
+          "color": "#BDBDBD"
+        },
+        {
+          "label": "Purple",
+          "image": "Images/ventouse purple.png",
+          "color": "#7B1FA2"
+        },
+        {
+          "label": "Noir",
+          "image": "Images/ventouse noir.png",
+          "color": "#111111"
+        },
+        {
+          "label": "Blanc",
+          "image": "Images/ventouse blanc.png",
+          "color": "#F5F5F5",
+          "border": "#ccc"
+        }
+      ],
+      "description": [
+        "Ventouse CIS-TECH — Support téléphone ultra-adhérent.",
+        "• Compatible tous smartphones & coques",
+        "• Fixation puissante sans abîmer l'écran",
+        "• Idéale voiture, bureau, cuisine & salle de bain",
+        "• Légère, compacte & réutilisable",
+        "• Disponible en 16 couleurs au choix",
+        "Le petit accessoire indispensable au quotidien !"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Support Téléphone Voiture",
+      "price": 3500,
+      "category": "accessoire",
+      "image": "Images/support telephone.png",
+      "description": [
+        "Support téléphone universel pour voiture.",
+        "• Compatible tous smartphones (jusqu'à 7 pouces)",
+        "• Fixation ventouse ultra-stable sur pare-brise & tableau de bord",
+        "• Rotation 360° pour orientation portrait ou paysage",
+        "• Installation & retrait en 1 seconde",
+        "• Bras articulé ajustable",
+        "Navigue en toute sécurité, les mains libres !"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Micro Cravate Sans Fil",
+      "price": 7000,
+      "category": "accessoire",
+      "image": "Images/micro cravate.jpg",
+      "description": [
+        "Micro cravate sans fil — Son cristallin pour tes contenus.",
+        "• Connexion sans fil stable jusqu'à 10 mètres",
+        "• Compatible iPhone, Android & appareils photo",
+        "• Clip discret & léger, s'attache en 2 secondes",
+        "• Son HD sans bruit de fond",
+        "• Idéal interviews, TikTok, YouTube & présentations",
+        "Ta voix, amplifiée. Ton contenu, professionnel !"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Support Ordinateur ",
+      "price": 5000,
+      "category": "accessoire",
+      "image": "Images/support pc.png",
+      "description": [
+        "Support ordinateur en métal robuste & élégant.",
+        "• Hauteur réglable pour une posture parfaite",
+        "• Compatible tous laptops jusqu'à 17 pouces",
+        "• Matière aluminium premium ultra solide",
+        "• Design épuré & pliable pour le transport",
+        "• Ventilation optimale pour éviter la surchauffe",
+        "Travaille mieux, partout."
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Mini Ventilateur",
+      "price": 5000,
+      "category": "ventilos",
+      "image": "Images/mini ventillo.png",
+      "variants": [
+        {
+          "label": "Noir",
+          "image": "Images/ventillo noir.png",
+          "color": "#1a1a1a"
+        }
+      ],
+      "description": [
+        "Ventilateur portable compact & silencieux.",
+        "• Ultra léger, parfait pour les déplacements",
+        "• Rechargeable via USB-C",
+        "• 3 vitesses réglables",
+        "• Autonomie longue durée",
+        "• Disponible en Noir et Rose",
+        "La fraîcheur partout avec toi !"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Trépied Téléphone 1700mm",
+      "price": 6000,
+      "category": "trepieds",
+      "image": "Images/trepieds 1m70.png",
+      "description": [
+        "Trépied réglable jusqu'à 1700mm — idéal pour la photo & la vidéo.",
+        "• Hauteur ajustable jusqu'à 170 cm",
+        "• Tête rotative 360° & inclinable",
+        "• Fixation téléphone universelle incluse",
+        "• Pieds antidérapants ultra stables",
+        "• Léger & pliable, facile à transporter",
+        "Le compagnon parfait pour tes contenus !"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Trepieds Portable & Stabilisateur",
+      "price": 5000,
+      "category": "trepieds",
+      "image": "Images/trepied portable & stabilisateur.png",
+      "description": [
+        "Trépied portable & stabilisateur universel.",
+        "• Compatible smartphones & appareils photo",
+        "• Hauteur réglable & pliable ultra compact",
+        "• Tête rotative 360° pour tous les angles",
+        "• Fixation universelle antidérapante",
+        "• Léger, stable & facile à transporter",
+        "Le compagnon idéal pour tes photos & vidéos !",
+        "Livraison gratuite à Dakar"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "AirPods 2",
+      "price": 5000,
+      "category": "airpods",
+      "image": "Images/airpod 2.png",
+      "description": [
+        "AirPods 2.",
+        "• Son haute définition",
+        "• Micro intégré ultra clair",
+        "• Basses riches & profondes",
+        "• Design iconique Apple",
+        "Le classique indémodable."
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Chargeur iPhone Lightning",
+      "price": 5000,
+      "category": "batterie externe et chargeurs",
+      "image": "Images/chargeur lightning.png",
+      "description": [
+        "Chargeur iPhone Lightning Compatible tous modèles.",
+        "• Compatible iPhone 5 jusqu'à iPhone 14",
+        "• Charge rapide & stable",
+        "• Câble renforcé anti-arrachement",
+        "• Longueur idéale pour une utilisation quotidienne",
+        "• Léger & facile à transporter",
+        "La recharge fiable pour votre iPhone !"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Chargeur iPhone USB-C",
+      "price": 5000,
+      "category": "batterie externe et chargeurs",
+      "image": "Images/chargeur ubc.png",
+      "description": [
+        "Chargeur iPhone USB-C  Pour les derniers modèles Apple.",
+        "• Compatible iPhone 15 et modèles récents",
+        "• Charge rapide jusqu'à 20W",
+        "• Câble tressé ultra-résistant",
+        "• Connecteur USB-C robuste & précis",
+        "• Design épuré & compact",
+        "La puissance de la charge rapide Apple !"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Set Complet Magic Keyboard, Souris & Apple Pencil",
+      "price": 50000,
+      "category": "ipads",
+      "image": "Images/clavier noir.png",
+      "variants": [
+        {
+          "label": "Noir",
+          "image": "Images/clavier noir.png",
+          "color": "#111111"
+        },
+        {
+          "label": "Blanc",
+          "image": "Images/clavier blanc.png",
+          "color": "#F5F5F5",
+          "border": "#ccc"
+        }
+      ],
+      "description": [
+        "Set complet Apple : Clavier, Souris et Apple Pencil.",
+        "• Magic Keyboard : Frappe fluide, stable et réactive",
+        "• Souris sans fil : Précision et navigation tactile intuitive",
+        "• Apple Pencil : Créativité et précision au millimètre",
+        "• Design minimaliste et connectivité Bluetooth fluide",
+        "• Batterie rechargeable intégrée pour chaque accessoire",
+        "• Compatible Mac, iPad et iPhone",
+        "Le pack ultime pour optimiser votre productivité Apple !"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Coque iPhone Noire — Range Rover",
+      "price": 2000,
+      "category": "coque",
+      "image": "Images/coque range rover.jpeg",
+      "description": [
+        "Coque noire élégante Range Rover.",
+        "• Protection complète contre les chocs",
+        "• Design sobre avec touche colorée",
+        "• Accès facile aux boutons et ports",
+        "• Compatible iPhone XR jusqu'à iPhone 17 Pro Max (précise ton modèle en commande)",
+        "Le style discret qui fait la différence !"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Coque iPhone Transparente — Porshe ",
+      "price": 2000,
+      "category": "coque",
+      "image": "Images/coque porche.jpeg",
+      "description": [
+        "Coque transparente porshe.",
+        "• Garde ton téléphone et ta carte au même endroit",
+        "• Transparence qui laisse voir la couleur d'origine",
+        "• Protection anti-choc renforcée aux angles",
+        "• Compatible iPhone XR jusqu'à iPhone 17 Pro Max (précise ton modèle en commande)",
+        "Pratique et discret au quotidien !"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Coque iPhone Be You — Rose",
+      "price": 2000,
+      "category": "coque",
+      "image": "Images/coque be you rose.jpeg",
+      "description": [
+        "Coque Rose avec motif kiss be you .",
+        "• Design romantique et féminin",
+        "• Finition douce au toucher",
+        "• Protection complète des angles et coins",
+        "• Compatible iPhone XR jusqu'à iPhone 17 Pro Max (précise ton modèle en commande)",
+        "Un peu de douceur sur ton téléphone !"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Coque iPhone Be You — Argentée",
+      "price": 2000,
+      "category": "coque",
+      "image": "Images/coque be you gris.jpeg",
+      "description": [
+        "Coque argentée avec motif kiss be you .",
+        "• Finition métallisée élégante",
+        "• Motif kiss délicat et tendance",
+        "• Protection complète des angles et coins",
+        "• Compatible iPhone XR jusqu'à iPhone 17 Pro Max (précise ton modèle en commande)",
+        "L'élégance qui brille discrètement !"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Casque P9",
+      "price": 5000,
+      "category": "casques",
+      "image": "https://i.pinimg.com/736x/1d/bc/c6/1dbcc64bc93c33019955fa33db4c0874.jpg",
+      "variants": [
+        {
+          "label": "Noir",
+          "image": "https://i.pinimg.com/736x/81/6d/6e/816d6ecd3bfbe3cf1580c14abaf1da8d.jpg",
+          "color": "#111111"
+        },
+        {
+          "label": "Blanc",
+          "image": "https://i.pinimg.com/1200x/d4/3d/4d/d43d4d0b644f706f996b06416d6857fc.jpg",
+          "color": "#a0a0a5"
+        },
+        {
+          "label": "Bleu",
+          "image": "https://i.pinimg.com/736x/10/64/b1/1064b1f8bb413bcb0acb76e8427a1562.jpg",
+          "color": "#1a237e"
+        },
+        {
+          "label": "Rose",
+          "image": "https://i.pinimg.com/736x/1d/bc/c6/1dbcc64bc93c33019955fa33db4c0874.jpg",
+          "color": "#e8a0b0"
+        }
+      ],
+      "description": [
+        "Casque premium sans fil.",
+        "• Basses puissantes & son immersif",
+        "• Jusqu'à 20h d'autonomie",
+        "• Confort optimal toute la journée",
+        "• Annulation de bruit adaptative",
+        "• Disponible en 4 couleurs au choix",
+        "Livraison Gratuite à Dakar."
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Power Bank MagSafe",
+      "price": 8000,
+      "category": "batterie externe et chargeurs",
+      "image": "Images/powerbank magsafe.png",
+      "description": [
+        "Power Bank MagSafe — Charge rapide 20W.",
+        "• Recharge sans fil.",
+        "• Recharge rapide et sécuriser.",
+        "• Ultra compact & léger",
+        "Plus jamais en panne de batterie !"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Chargeur Rapide pour Voiture",
+      "price": 5000,
+      "category": "batterie externe et chargeurs",
+      "image": "Images/chargeur voiture.png",
+      "description": [
+        "Chargeur Rapide pour Voiture.",
+        "• 2 ports : USB + 1 port USB-C",
+        "• Recharge plusieurs appareils simultanément",
+        "• Indicateur de niveau de batterie LED",
+        "• Recharge rapide.",
+        "Plus jamais en panne de batterie en voiture !"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Trépieds avec led (1m70)",
+      "price": 7000,
+      "category": "trepieds",
+      "image": "Images/trepieds led.png",
+      "description": [
+        "Trépied réglable jusqu'à 1700mm — idéal pour la photo & la vidéo.",
+        "• Hauteur ajustable jusqu'à 170 cm",
+        "• Tête rotative 360° & inclinable avec des leds intégrées",
+        "• Fixation téléphone universelle incluse",
+        "• Pieds antidérapants ultra stables",
+        "• Léger & pliable, facile à transporter",
+        "Le compagnon parfait pour tes contenus !"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Apple Watch",
+      "price": 10000,
+      "category": "montres",
+      "image": "Images/apple watch.png",
+      "description": [
+        "Montre connectée polyvalente — l'alliée idéale de ton quotidien & de tes séances de sport.",
+        "• Écran Retina éclatant & toujours actif",
+        "• Suivi précis du rythme cardiaque & de la santé",
+        "• GPS & altimètre intégrés pour toutes tes activités",
+        "• Boîtier résistant & étanche à l'eau",
+        "• Design léger, personnalisable avec bracelets interchangeables",
+        "Le compagnon parfait pour suivre ton rythme au quotidien !"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Casque JBL Tune 760 BT",
+      "price": 7000,
+      "category": "casques",
+      "image": "Images/casque jbl noir.png",
+      "variants": [
+        {
+          "label": "Noir",
+          "image": "Images/casque jbl noir.png",
+          "color": "#111111"
+        },
+        {
+          "label": "Blanc",
+          "image": "Images/casque jbl blanc.png",
+          "color": "#a0a0a5"
+        }
+      ],
+      "description": [
+        "Profitez d'une expérience audio immersive avec ce casque JBL Tune 760 BT sans fil.",
+        "• Son puissant et basses profondes",
+        "• Connexion sans fil Bluetooth",
+        "• Autonomie longue durée",
+        "• Design moderne et confortable",
+        "• Commandes intégrées pour une utilisation facile",
+        "• Disponible en 3 couleurs : Noir, Blanc et Kaki",
+        "Livraison Partout à Dakar."
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Casque Sony",
+      "price": 8000,
+      "category": "casques",
+      "image": "Images/casque sony noir.png",
+      "variants": [
+        {
+          "label": "Noir",
+          "image": "Images/casque sony noir.png",
+          "color": "#111111"
+        },
+        {
+          "label": "Blanc",
+          "image": "Images/casque sony blanc.png",
+          "color": "#a0a0a5"
+        }
+      ],
+      "description": [
+        "Découvrez un son de qualité avec ce casque Sony sans fil, conçu pour votre confort au quotidien.",
+        "• Son clair et équilibré",
+        "• Basses dynamiques pour une meilleure immersion",
+        "• Connexion sans fil Bluetooth",
+        "• Design élégant et ergonomique",
+        "• Arceau confortable pour une utilisation prolongée",
+        "• Disponible en 2 couleurs : Noir et Blanc",
+        "Livraison gratuite à Dakar."
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Casque JBL Tune M-65 ",
+      "price": 8000,
+      "category": "casques",
+      "image": "Images/casque jbl m65 kaki.png",
+      "variants": [
+        {
+          "label": "Noir",
+          "image": "Images/casque jbl m65 noir.png",
+          "color": "#111111"
+        },
+        {
+          "label": "Blanc",
+          "image": "Images/casque jbl m65 blanc.png",
+          "color": "#a0a0a5"
+        },
+        {
+          "label": "Kaki",
+          "image": "Images/casque jbl m65 kaki.png",
+          "color": "#798933"
+        }
+      ],
+      "description": [
+        "Profitez d'une expérience audio immersive avec ce casque JBL Tune M-65 sans fil.",
+        "• Son puissant et basses profondes",
+        "• Connexion sans fil Bluetooth",
+        "• Autonomie longue durée",
+        "• Design moderne et confortable",
+        "• Commandes intégrées pour une utilisation facile",
+        "• Disponible en 3 couleurs : Noir, Blanc et Bleu",
+        "Livraison Partout à Dakar."
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Mini Ventilateur Climatisé",
+      "price": 8000,
+      "category": "ventilos",
+      "image": "https://i.pinimg.com/1200x/f9/4c/9a/f94c9a5547f2179e5037a034e644a8b6.jpg",
+      "description": [
+        "Restez au frais partout avec ce mini ventilateur portable K-801 rechargeable et compact.",
+        "• Jusqu'à 100 vitesses réglables avec écran digital d'affichage de batterie",
+        "• Format nomade pratique avec dragonne et câble de recharge inclus",
+        "• Flux d'air puissant et silencieux au quotidien",
+        "• Design moderne et ergonomique",
+        "Livraison Partout à Dakar."
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Apple Pencil",
+      "price": 10000,
+      "category": "ipads",
+      "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRkkMzOcHMS4RK3gU6dSkDFRhRtwK7zrH0B3sA7zpF9kj-ehg0GrnCA519RhGU",
+      "variants": [
+        {
+          "label": "Blanc",
+          "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRkkMzOcHMS4RK3gU6dSkDFRhRtwK7zrH0B3sA7zpF9kj-ehg0GrnCA519RhGU",
+          "color": "#f3f4f6"
+        }
+      ],
+      "description": [
+        "Gagnez en précision pour vos notes, schémas et dessins avec ce stylet tactile ergonomique.",
+        "• Écriture fluide et réactive sur écran tactile",
+        "• Prise en main légère et confortable pour de longues sessions",
+        "• Idéal pour les études, le travail et la création numérique",
+        "• Livré avec son coffret de rangement",
+        "Livraison Partout à Dakar."
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Câble USB-C 240W Charge Rapide & Support",
+      "price": 6000,
+      "category": "batterie externe et chargeurs",
+      "image": "https://i.pinimg.com/1200x/43/f1/f1/43f1f1658e470f0dd4c10983989357bb.jpg",
+      "variants": [
+        {
+          "label": "Noir",
+          "image": "https://i.pinimg.com/1200x/43/f1/f1/43f1f1658e470f0dd4c10983989357bb.jpg",
+          "color": "#1f2937"
+        }
+      ],
+      "description": [
+        "Rechargez vos appareils à haute vitesse tout en gardant votre téléphone bien positionné grâce à ce câble USB-C 240W.",
+        "• Puissance de charge rapide jusqu'à 240W",
+        "• Support pliable intégré pratique pour regarder des vidéos ou travailler",
+        "• Câble tressé résistant et connecteurs durables",
+        "• Compatible smartphone, tablette et ordinateur portable USB-C",
+        "Livraison Partout à Dakar."
+      ]
+    }
+  ]
+}

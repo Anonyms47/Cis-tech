@@ -1,0 +1,54 @@
+{
+  "status": "reported_in_prior_discussions_pending_reverification",
+  "official_site": "https://www.cis-tech.store/",
+  "pages": [
+    "https://www.cis-tech.store/index.html",
+    "https://www.cis-tech.store/produits.html",
+    "https://www.cis-tech.store/collections.html",
+    "https://www.cis-tech.store/apropos.html"
+  ],
+  "name": "CIS-TECH",
+  "commercial_slogan": "La Tech, à ton rythme",
+  "signature_proposed": "La Technologie à portée de main",
+  "location": "Dakar, Sénégal",
+  "currency": "XOF",
+  "locale": "fr-SN",
+  "timezone": "Africa/Dakar",
+  "public_contacts": [
+    "+221764448100",
+    "+221776252837",
+    "+22176131803"
+  ],
+  "whatsapp_verified": false,
+  "reported_claims": [
+    "Livraison rapide et gratuite à Dakar",
+    "Paiement à la livraison",
+    "Commandes via WhatsApp",
+    "Produits annoncés testés et vérifiés"
+  ],
+  "collections": [
+    {
+      "source": "AirPods & casque",
+      "slug": "audio"
+    },
+    {
+      "source": "Batterie externe et Chargeurs",
+      "slug": "energie"
+    },
+    {
+      "source": "Lampe selfie",
+      "slug": "eclairage"
+    },
+    {
+      "source": "Accessoires",
+      "slug": "accessoires"
+    },
+    {
+      "source": "Coques",
+      "slug": "coques"
+    }
+  ],
+  "products": [],
+  "catalogue_status": "pending_extraction",
+  "note": "Aucune fiche produit individuellement vérifiée dans ce dossier. Ne pas interpréter products vide comme catalogue vide. Vérifier les informations publiques, date et source avant import. Numéros jamais utilisables en démo."
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catalogue public CIS-TECH",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "sourceId",
+      "name",
+      "slug",
+      "sourceUrl",
+      "sourceVerifiedAt",
+      "category",
+      "priceXOF",
+      "description",
+      "images",
+      "specifications",
+      "variants",
+      "compatibility",
+      "availability",
+      "warranty",
+      "verificationStatus",
+      "fieldProvenance"
+    ],
+    "properties": {
+      "sourceId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "slug": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sourceUrl": {
+        "type": "string",
+        "format": "uri"
+      },
+      "sourceVerifiedAt": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "category": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "priceXOF": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "images": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "alt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "usagePermission": {
+              "enum": [
+                "unknown",
+                "authorized",
+                "restricted"
+              ]
+            }
+          }
+        }
+      },
+      "specifications": {
+        "type": "object"
+      },
+      "variants": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "compatibility": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "availability": {
+        "enum": [
+          "unknown",
+          "displayed_available",
+          "displayed_unavailable"
+        ]
+      },
+      "warranty": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "verificationStatus": {
+        "enum": [
+          "observed",
+          "verified",
+          "pending",
+          "conflict"
+        ]
+      },
+      "fieldProvenance": {
+        "type": "object"
+      }
+    },
+    "additionalProperties": false
+  }
+}

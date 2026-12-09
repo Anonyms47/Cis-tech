@@ -1,0 +1,16 @@
+# 11 — CIS Automation
+
+## Architecture (AU-01)
+Automatiser le déterministe par code, IA pour compréhension/rédaction seulement. Événements métier transactionnels + outbox (commit atomique avec opération), queue persistante Supabase Queues si disponible ou table jobs Postgres verrouillée, scheduler Supabase Cron si autorisé ou runner local ; ne pas créer de service distant sans accord. Consommateur idempotent, clés par événement/action/version, verrou/lease, retry exponentiel borné, dead-letter, visibilité, replay sécurisé, timeout, déduplication, anti-boucle, politique de rétention. Les fonctions commerciales critiques (prix, stock, paiement) restent transactionnelles synchrones ; tâches de rapport/notification asynchrones. État queued/running/succeeded/failed/skipped/cancelled/unknown externe, traces, tentative, date, erreur masquée, prochaine exécution. Au moins une livraison de job ≠ exactement une action externe ; pour état d'envoi ambigu, rapprochement ou humain avant retry.
+
+## Catalogue workflows (AU-02)
+- Demande créée : réf et snapshot, validation, alerte commercial, accusé préparé ; confirmation : réservation atomique, document, message préparé ; préparation : bon de préparation ; expédition : transfert stock, bon livraison, notification ; livraison : sortie transit, vente selon politique, rapprochement à vérifier ; clôture selon conditions. Annulation avant expédition libère réservation ; échec crée tâche/reprogrammation ; retour contrôlé réintègre ; paiement vérifié génère reçu. Jamais doubler mouvements.
+- Stock sous seuil : alerte dédupliquée, brouillon achat optionnel ; rupture désactive achat si connue ; réception met à jour disponibilité ; retour en stock notifie abonnés autorisés ; réservation expirée libérée si admissible ; stock dormant signalé.
+- Catalogue : SKU/slug, optimisation, miniatures, brouillons, suggestions IA et SEO à valider ; import asynchrone contrôlé.
+- Marketing : début/fin promo déjà approuvée, publication campagne programmée, actualisation sections/collections, bilan, recommandation co-achats, relance panier consentie, alerte marge ; pas de nouvelle remise automatique.
+- Finance : recalcul agrégats, alertes rapprochement/anomalie, rapport périodique, document selon conditions, pas de remboursement automatique.
+- SAV/IA : classer demande, prioriser, assigner selon règle, lacunes knowledge, handoff, jamais auto-valider connaissance ou litige.
+- Santé : surveillance jobs, erreurs, quota IA, sauvegardes et expiration de credentials sans afficher secrets.
+
+## Éditeur et supervision (AU-03)
+Catalogue de règles prédéfinies plutôt qu'un builder arbitraire. Déclencheur / conditions / actions, seuils, horaires, rôle destinataire, activation, aperçu dry-run, version et journal ; droits de configuration. Centre de tâches et alertes critiques/importantes/informatives/synthèses, regroupement répétitions, historique et échec relançable, bouton pause/kill switch, prochaine exécution. Fuseau Africa/Dakar, UTC stockage, horaires et fréquence configurables. Actions financières, achats fournisseurs, promotions nouvelles, suppression sensible, permissions, remboursement, dépenses externes : validation humaine. Une démo exécute jobs locaux et messages mock clairement identifiés ; aucun envoi externe. Tests de concurrence, replay, crash entre commit/envoi, panne, quotas et reprise.

@@ -1,0 +1,408 @@
+{
+  "https://www.cis-tech.store/Images/pro4.jpg": {
+    "status": 200,
+    "file": "262f007427c9fa41.jpg",
+    "sha256": "262f007427c9fa419f9018d27562adfbacbe1ca17ec9c026101064df941c441d",
+    "bytes": 11881,
+    "type": "image/jpeg"
+  },
+  "https://www.cis-tech.store/Images/airpods%20pro2%20face.jpg": {
+    "status": 200,
+    "file": "1a1c071d5d159076.jpg",
+    "sha256": "1a1c071d5d1590764d346ec7493d50f3d2b02a93d43d76bd7bdc5dcb208fb1e8",
+    "bytes": 27262,
+    "type": "image/jpeg"
+  },
+  "https://www.cis-tech.store/Images/pod%203%20face.jpg": {
+    "status": 200,
+    "file": "38d5c26580f21c34.jpg",
+    "sha256": "38d5c26580f21c347ae5f9448a382b1dc9c13c062ac278bb964ebe1ed9b7905c",
+    "bytes": 98522,
+    "type": "image/jpeg"
+  },
+  "https://www.cis-tech.store/Images/casque%20bose%20noir.png": {
+    "status": 200,
+    "file": "77558042def24aa6.png",
+    "sha256": "77558042def24aa6b89e84d2aff098a7c7c2732b81811374f6d7842fa50a2552",
+    "bytes": 141157,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/casque%20bose%20blanc.png": {
+    "status": 200,
+    "file": "32fd8d89cf87c7bf.png",
+    "sha256": "32fd8d89cf87c7bf3defedb4f52791dec48f51539052bcb78e5709f6ad8f69fb",
+    "bytes": 127971,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/casque%20bose%20rose.png": {
+    "status": 200,
+    "file": "c9e06f60411de140.png",
+    "sha256": "c9e06f60411de140a5e5065ac274a9980be51247342f486fb401c9c73ad88547",
+    "bytes": 332976,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/powerbank%2020000.png": {
+    "status": 200,
+    "file": "1f8c8ebdaa86ee48.png",
+    "sha256": "1f8c8ebdaa86ee485f1bcec423ed00f5827b1ed822e4daea48be772f71a2adbc",
+    "bytes": 156560,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/led%20horizontal%20.png": {
+    "status": 200,
+    "file": "dba35ba720dde3a6.png",
+    "sha256": "dba35ba720dde3a6d3e048a3bf6083af2e38f9a932faeeab142edb78754e0382",
+    "bytes": 172158,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/led%20verticale.png": {
+    "status": 200,
+    "file": "9c37ffebe3b2d743.png",
+    "sha256": "9c37ffebe3b2d743ec559c801f3a84766b79edf2ff72e24b2f74f66116dfec1a",
+    "bytes": 103760,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/Lampe%20LED%20Selfie%20MagSafe%20noir.png": {
+    "status": 200,
+    "file": "4dda24ac8664ea38.png",
+    "sha256": "4dda24ac8664ea38eeb264797dc0844ed282fc4f3405cda00ed6bef8c37287ef",
+    "bytes": 340255,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/Lampe%20LED%20Selfie%20MagSafe%20blanche.png": {
+    "status": 200,
+    "file": "b4800e7bff651fc6.png",
+    "sha256": "b4800e7bff651fc6a7c4e0362d585b42d0429b1fc76ef01f1113a9aaeb31c03c",
+    "bytes": 284086,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/airpods%20pro3.png": {
+    "status": 200,
+    "file": "faef6a710abe936d.png",
+    "sha256": "faef6a710abe936d17094ec71d0a0aa48c74e013e1a4c28ebf485ba8331870b6",
+    "bytes": 97950,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/coque%20pink%20heart.jpeg": {
+    "status": 200,
+    "file": "86bbf3e1a10c5afe.jpg",
+    "sha256": "86bbf3e1a10c5afeb20f3458d9894d59341f209763d7bc75ae3249f77b860800",
+    "bytes": 93253,
+    "type": "image/jpeg"
+  },
+  "https://www.cis-tech.store/Images/coque%20dont%20touch.jpeg": {
+    "status": 200,
+    "file": "6c654be779b1849f.jpg",
+    "sha256": "6c654be779b1849f40e78bef745b7360f511cfa2de49f325e6deae0cc703c0ab",
+    "bytes": 110430,
+    "type": "image/jpeg"
+  },
+  "https://www.cis-tech.store/Images/ventouse%20tel.jpg": {
+    "status": 200,
+    "file": "43872b5c3ccaefe6.jpg",
+    "sha256": "43872b5c3ccaefe6e8a89426baaa49db2fb758943626aef8df64db142743e659",
+    "bytes": 110733,
+    "type": "image/jpeg"
+  },
+  "https://www.cis-tech.store/Images/ventouse%20jaune.png": {
+    "status": 200,
+    "file": "3215a382a238d7cb.png",
+    "sha256": "3215a382a238d7cb6c1b21bb9fa13f3266e1761d9b4eca7b34a25488b6b0e54a",
+    "bytes": 487918,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/ventouse%20orange.png": {
+    "status": 200,
+    "file": "c4c06be3887c645f.png",
+    "sha256": "c4c06be3887c645f888777407292973199422922c266cff891cac16945a345d5",
+    "bytes": 584085,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/ventouse%20bleu%20clair.png": {
+    "status": 200,
+    "file": "107e05bdce3018f6.png",
+    "sha256": "107e05bdce3018f6cc5d40292ef2dc557998606dffb5573c8d7cd15e0c192d96",
+    "bytes": 618113,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/ventouse%20bleu%20marine.png": {
+    "status": 200,
+    "file": "bcc60d121f466ec2.png",
+    "sha256": "bcc60d121f466ec23de76b0e4550ba77ef50172f78842616ead9784d0cb099e0",
+    "bytes": 505530,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/ventouse%20lac%20vert.png": {
+    "status": 200,
+    "file": "3b599838324c86c6.png",
+    "sha256": "3b599838324c86c673cad7b8d8559cc7ad1b3337753299829bf0ca2576977e40",
+    "bytes": 516329,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/ventouse%20vert.png": {
+    "status": 200,
+    "file": "7b39cc92d1d09435.png",
+    "sha256": "7b39cc92d1d0943545d3b877968d8ea739117a6182206383963cc8521905e067",
+    "bytes": 383343,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/rose%20clair.png": {
+    "status": 200,
+    "file": "22ac86d9bdd708fc.png",
+    "sha256": "22ac86d9bdd708fc7ad6a31eee63e8fe49180142aa85ca4cc6d5aafd4454e76a",
+    "bytes": 446096,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/ventouse%20rouge.png": {
+    "status": 200,
+    "file": "7275f62a7e9bb93c.png",
+    "sha256": "7275f62a7e9bb93c0daaf00f32ca04d94f6e023c276f42a1ce76e4ae9e2c0600",
+    "bytes": 500688,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/ventouse%20rose%20fonc%C3%A9.png": {
+    "status": 200,
+    "file": "c5b0a6ffa7e90c6e.png",
+    "sha256": "c5b0a6ffa7e90c6e497404a72a18b8cb05473e84cdb42623c6922e443e8322bd",
+    "bytes": 405500,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/ventouse%20transparent.png": {
+    "status": 200,
+    "file": "2c9100259e428b06.png",
+    "sha256": "2c9100259e428b06706a78c02c86192cb66f0dbdf21c8305fcb5663e4a215b14",
+    "bytes": 241120,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/ventouse%20gris%20clair.png": {
+    "status": 200,
+    "file": "dc8e8494c5436621.png",
+    "sha256": "dc8e8494c543662102be9578315679f3c226f590f168a7cb1925454a5e0acb76",
+    "bytes": 316461,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/ventouse%20purple.png": {
+    "status": 200,
+    "file": "56c998db853cb859.png",
+    "sha256": "56c998db853cb859eeea4df73168f7709fa81c66c1cf0c0c497e20fed232305b",
+    "bytes": 468611,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/ventouse%20noir.png": {
+    "status": 200,
+    "file": "3456a923a9bd8ac1.png",
+    "sha256": "3456a923a9bd8ac1bd75e53e729959f45919868bbea36624f1fa74056e6e5df6",
+    "bytes": 527633,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/ventouse%20blanc.png": {
+    "status": 200,
+    "file": "55ae3185ba27a3cc.png",
+    "sha256": "55ae3185ba27a3cc4e8a402d3c444399a02ea486b7d6bf75c99ed3c2c4d52ef1",
+    "bytes": 580218,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/support%20telephone.png": {
+    "status": 200,
+    "file": "48bf6f7a45acf804.png",
+    "sha256": "48bf6f7a45acf804cc27c7f154e50dc5f2167f9482087e0c2e85be0d6b5bcdb7",
+    "bytes": 250601,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/micro%20cravate.jpg": {
+    "status": 200,
+    "file": "dc261d11470a8bd0.jpg",
+    "sha256": "dc261d11470a8bd03949ab25d4ce5b2b300a5874d19f9399c692fd57baa6bf9a",
+    "bytes": 134107,
+    "type": "image/jpeg"
+  },
+  "https://www.cis-tech.store/Images/support%20pc.png": {
+    "status": 200,
+    "file": "84bb94c1a27706bf.png",
+    "sha256": "84bb94c1a27706bf5d4cd4518b59a49a4f4b48166825d707e718ac7303fa6381",
+    "bytes": 159302,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/mini%20ventillo.png": {
+    "status": 200,
+    "file": "e176eaebf7d82bdd.png",
+    "sha256": "e176eaebf7d82bdd7df33cf1218ba0ece60b63b1d96f10a800fab12d784c0f5b",
+    "bytes": 298426,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/ventillo%20noir.png": {
+    "status": 200,
+    "file": "c69d29a164e1a151.png",
+    "sha256": "c69d29a164e1a151b68545538a6c062c4bb71faf1dd375c0bc522038a7d4d7fd",
+    "bytes": 106357,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/trepieds%201m70.png": {
+    "status": 200,
+    "file": "bc2b61e80d6109ec.png",
+    "sha256": "bc2b61e80d6109ec543bbaea09e1f8ee04a8ac26a4eca1b8a7ab375133a76702",
+    "bytes": 74785,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/trepied%20portable%20&%20stabilisateur.png": {
+    "status": 200,
+    "file": "b7216ca027dc80e2.png",
+    "sha256": "b7216ca027dc80e2b8e8df72af39931fad9550bbb67146d8b6ecfb1064192d68",
+    "bytes": 296125,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/airpod%202.png": {
+    "status": 200,
+    "file": "237c87956528fcc6.png",
+    "sha256": "237c87956528fcc6c38833a654da7465a760e5c76675779a74fbebf43e145f1f",
+    "bytes": 79070,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/chargeur%20lightning.png": {
+    "status": 200,
+    "file": "6e9bcde62f057e60.png",
+    "sha256": "6e9bcde62f057e60a05fefd734c46a3b58387d833608c6ec172fe9577b4ed635",
+    "bytes": 116381,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/chargeur%20ubc.png": {
+    "status": 200,
+    "file": "a8cea7eb83dc986e.png",
+    "sha256": "a8cea7eb83dc986e7b47f1b4d0416d15a55af374ca2ce374037915be38034e6c",
+    "bytes": 105860,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/clavier%20noir.png": {
+    "status": 200,
+    "file": "66d96ed6dbf0dbe0.png",
+    "sha256": "66d96ed6dbf0dbe05821b2af4e8c356ee3f638253d7150bead8a82919fd72f05",
+    "bytes": 121869,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/clavier%20blanc.png": {
+    "status": 200,
+    "file": "2450bdc623fe832f.png",
+    "sha256": "2450bdc623fe832f31270976df6e811ced4b65e19eafc28064447ba6f5a159e0",
+    "bytes": 106826,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/coque%20range%20rover.jpeg": {
+    "status": 200,
+    "file": "99976eb7275373df.jpg",
+    "sha256": "99976eb7275373df8209e570b6f0ae5662c1b09cb4469a2cff097bb7957c4e33",
+    "bytes": 72135,
+    "type": "image/jpeg"
+  },
+  "https://www.cis-tech.store/Images/coque%20porche.jpeg": {
+    "status": 200,
+    "file": "958dcfc2d527edc9.jpg",
+    "sha256": "958dcfc2d527edc9e1b942ea1bafc3414e20cd2cbd5dc184188fdcfdf828491b",
+    "bytes": 185186,
+    "type": "image/jpeg"
+  },
+  "https://www.cis-tech.store/Images/coque%20be%20you%20rose.jpeg": {
+    "status": 200,
+    "file": "c1874507bb9a9c7d.jpg",
+    "sha256": "c1874507bb9a9c7decb5737e179745df6a1c0391ebdc53df495577f116c2dfcd",
+    "bytes": 211997,
+    "type": "image/jpeg"
+  },
+  "https://www.cis-tech.store/Images/coque%20be%20you%20gris.jpeg": {
+    "status": 200,
+    "file": "58a25cc1e57b63a4.jpg",
+    "sha256": "58a25cc1e57b63a498120ed9cf3117a5b210e8a669e44359087d37e4c944ca21",
+    "bytes": 206808,
+    "type": "image/jpeg"
+  },
+  "https://www.cis-tech.store/Images/powerbank%20magsafe.png": {
+    "status": 200,
+    "file": "7ae73c6434f5ebb2.png",
+    "sha256": "7ae73c6434f5ebb2d37e9ad5b98acf417cb3af04f186192ab3369625ebd4c843",
+    "bytes": 264154,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/chargeur%20voiture.png": {
+    "status": 200,
+    "file": "88dea826f22e65b4.png",
+    "sha256": "88dea826f22e65b4f3d8fc8851bf5394064f62e1c89f19af1c2bdcb7a179f719",
+    "bytes": 322366,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/trepieds%20led.png": {
+    "status": 200,
+    "file": "291104603198d39d.png",
+    "sha256": "291104603198d39d1f4ca7f6c1ad65169ae8cd6da7c5bf1d03e4ca6a634d739d",
+    "bytes": 108172,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/apple%20watch.png": {
+    "status": 200,
+    "file": "33b24a396361a975.png",
+    "sha256": "33b24a396361a975ac68b2dc7d6e74332eb31d2379825b2996601e551b1a667b",
+    "bytes": 176891,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/casque%20jbl%20noir.png": {
+    "status": 200,
+    "file": "015d0c3902867ebc.png",
+    "sha256": "015d0c3902867ebca3a813f969afc1c55474c2ba94574fb8f922f4ac4c34510a",
+    "bytes": 133282,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/casque%20jbl%20blanc.png": {
+    "status": 200,
+    "file": "ed68e2ce944fbcb1.png",
+    "sha256": "ed68e2ce944fbcb18646889e306f65a01eb3f13d64f3e0eb25b37f1ce60dbf57",
+    "bytes": 152140,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/casque%20sony%20noir.png": {
+    "status": 200,
+    "file": "aa921d0f6020f751.png",
+    "sha256": "aa921d0f6020f7515113b8c8909cda118c62af046dabb125c1aa68c58dbc31ad",
+    "bytes": 169415,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/casque%20sony%20blanc.png": {
+    "status": 200,
+    "file": "2cf79053d9c73200.png",
+    "sha256": "2cf79053d9c7320025c85f086edb3da5ed711a2becf33c47f40992e451100711",
+    "bytes": 164288,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/casque%20jbl%20m65%20kaki.png": {
+    "status": 200,
+    "file": "6ea538f6ce29ed43.png",
+    "sha256": "6ea538f6ce29ed437a43f7d6fc1faafaac3f202d86cdf5166ce74b57d0458e55",
+    "bytes": 153827,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/casque%20jbl%20m65%20noir.png": {
+    "status": 200,
+    "file": "f6065091e4b52b7f.png",
+    "sha256": "f6065091e4b52b7fd3cd0c0c68a8bf0349b0f7535722fbc7dcb32b0aaceaa220",
+    "bytes": 169358,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/casque%20jbl%20m65%20blanc.png": {
+    "status": 200,
+    "file": "37f1fb9485e11fde.png",
+    "sha256": "37f1fb9485e11fdece1234c58c9ae2b5b27fd72991347304e274aca9da7d2d54",
+    "bytes": 120913,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/p9%20noir.png": {
+    "status": 200,
+    "file": "b20ac04884393c3f.png",
+    "sha256": "b20ac04884393c3f6975c57937b2090b73fac4808ceedcd50bb92721d87a632a",
+    "bytes": 140549,
+    "type": "image/png"
+  },
+  "https://www.cis-tech.store/Images/WhatsApp%20Image%202026-02-03%20at%2023.57.08.jpeg": {
+    "status": 200,
+    "file": "489cf9dbdcd76710.jpg",
+    "sha256": "489cf9dbdcd767108d74130f79f9a1436775faa9f6c81bf3c6e5cbbf35202c01",
+    "bytes": 45714,
+    "type": "image/jpeg"
+  }
+}

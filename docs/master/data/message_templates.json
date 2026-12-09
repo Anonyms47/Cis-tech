@@ -1,0 +1,605 @@
+{
+  "version": "1.0",
+  "notes": "Modèles éditables proposés, réécrits légèrement pour exactitude. Omettre lignes optionnelles absentes et ne jamais envoyer vers numéro réel en démo. Les totaux inconnus sont affichés à confirmer, pas comme zéro. Déclencher uniquement sur événements avérés. Les liens de suivi sont sécurisés ; minimiser les données personnelles.",
+  "templates": [
+    {
+      "id": "IN-01",
+      "group": "client_to_store",
+      "title": "Contact général",
+      "body": "Bonjour CIS-TECH 👋\n\nJe découvre votre boutique et j’aimerais obtenir quelques renseignements. Pouvez-vous m’aider ?",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "IN-02",
+      "group": "client_to_store",
+      "title": "Renseignement produit",
+      "body": "Bonjour CIS-TECH 👋\n\nJe suis intéressé(e) par cet article :\n*Produit :* [nom_produit]\n*Référence :* [reference_produit]\n*Prix affiché :* [prix] F CFA\n\nJ’aimerais avoir davantage d’informations.\n[lien_produit]",
+      "required_variables": [
+        "nom_produit",
+        "reference_produit",
+        "prix"
+      ],
+      "optional_variables": [
+        "lien_produit"
+      ],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "IN-03",
+      "group": "client_to_store",
+      "title": "Disponibilité",
+      "body": "Bonjour CIS-TECH,\n\nJ’aimerais vérifier la disponibilité de [nom_produit].\nVariante : [variante]\nQuantité souhaitée : [quantite]\nEst-il disponible ? Merci !",
+      "required_variables": [
+        "nom_produit",
+        "quantite"
+      ],
+      "optional_variables": [
+        "variante"
+      ],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "IN-04",
+      "group": "client_to_store",
+      "title": "Compatibilité",
+      "body": "Bonjour CIS-TECH 👋\n\nMon appareil : [marque_et_modele]\nProduit : [nom_produit]\nRéférence : [reference_produit]\nPouvez-vous me confirmer sa compatibilité ?\n[lien_produit]",
+      "required_variables": [
+        "marque_et_modele",
+        "nom_produit",
+        "reference_produit"
+      ],
+      "optional_variables": [
+        "lien_produit"
+      ],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "IN-05",
+      "group": "client_to_store",
+      "title": "Achat direct",
+      "body": "Bonjour CIS-TECH 👋\n\nJe souhaite commander [nom_produit].\nVariante : [variante]\nQuantité : [quantite]\nPrix unitaire : [prix_unitaire] F CFA\n*Sous-total : [sous_total] F CFA*\nQuartier : [quartier]\nMerci de confirmer disponibilité et livraison.",
+      "required_variables": [
+        "nom_produit",
+        "quantite",
+        "prix_unitaire",
+        "sous_total"
+      ],
+      "optional_variables": [
+        "variante",
+        "quartier"
+      ],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "IN-06",
+      "group": "client_to_store",
+      "title": "Commande panier",
+      "body": "Bonjour CIS-TECH 👋\n\nJe souhaite finaliser ma demande de commande.\n\n*━━━ MA COMMANDE ━━━*\nRéférence : [reference_commande]\n[liste_des_articles]\n\n*━━━ RÉCAPITULATIF ━━━*\nSous-total : [sous_total] F CFA\nRéduction : [reduction] F CFA\nLivraison : [frais_livraison]\n*Total : [total] F CFA*\n\n*━━━ LIVRAISON ━━━*\nNom : [nom_client]\nQuartier : [quartier]\nPoint de repère : [point_repere]\nPaiement : [mode_paiement]\n\nMerci de me confirmer ma commande.",
+      "required_variables": [
+        "reference_commande",
+        "liste_des_articles",
+        "sous_total",
+        "frais_livraison",
+        "total",
+        "mode_paiement"
+      ],
+      "optional_variables": [
+        "reduction",
+        "nom_client",
+        "quartier",
+        "point_repere"
+      ],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "IN-07",
+      "group": "client_to_store",
+      "title": "CIS Finder",
+      "body": "Bonjour CIS-TECH 👋\n\nJ’ai utilisé votre conseiller d’achat.\nBesoin : [besoin]\nAppareil : [appareil]\nBudget maximum : [budget] F CFA\nPriorité : [priorite]\nProduits : [selection_produits]\nQue me conseillez-vous ?",
+      "required_variables": [
+        "besoin",
+        "budget"
+      ],
+      "optional_variables": [
+        "appareil",
+        "priorite",
+        "selection_produits"
+      ],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "IN-08",
+      "group": "client_to_store",
+      "title": "Comparaison",
+      "body": "Bonjour CIS-TECH,\n\nJ’hésite entre :\n[produits_comparaison]\nMon utilisation principale : [utilisation]\nPouvez-vous m’aider à choisir ?",
+      "required_variables": [
+        "produits_comparaison"
+      ],
+      "optional_variables": [
+        "utilisation"
+      ],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "IN-09",
+      "group": "client_to_store",
+      "title": "Livraison",
+      "body": "Bonjour CIS-TECH,\n\nCommune : [commune]\nQuartier : [quartier]\nPouvez-vous préciser les frais éventuels et le délai estimé ? Merci !",
+      "required_variables": [],
+      "optional_variables": [
+        "commune",
+        "quartier"
+      ],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "IN-10",
+      "group": "client_to_store",
+      "title": "Suivi",
+      "body": "Bonjour CIS-TECH,\n\nJe souhaite obtenir des informations sur ma commande [reference_commande]. Pouvez-vous me renseigner sur son avancement ? Merci.",
+      "required_variables": [
+        "reference_commande"
+      ],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "IN-11",
+      "group": "client_to_store",
+      "title": "SAV",
+      "body": "Bonjour CIS-TECH,\n\nJe rencontre un problème avec un article.\nCommande : [reference_commande]\nProduit : [nom_produit]\nDate d’achat : [date_achat]\nProblème : [description_probleme]\nJ’aimerais bénéficier de votre assistance. Merci.",
+      "required_variables": [
+        "reference_commande",
+        "nom_produit",
+        "description_probleme"
+      ],
+      "optional_variables": [
+        "date_achat"
+      ],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "OUT-01",
+      "group": "store_to_client",
+      "title": "Accueil",
+      "body": "Bienvenue chez CIS-TECH 👋\n\nLa technologie à portée de main ! Que tu recherches un accessoire, un conseil ou des informations sur ta commande, notre équipe est là pour t’accompagner. Comment pouvons-nous t’aider aujourd’hui ?\n\n*Team CIS-TECH*\nLa Tech, à ton rythme.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "OUT-02",
+      "group": "store_to_client",
+      "title": "Absence",
+      "body": "Bonjour et merci d’avoir contacté CIS-TECH ! Notre équipe n’est pas disponible pour le moment. Nous te répondrons dès notre prochaine disponibilité. Catalogue : [lien_boutique]\n\n*Team CIS-TECH*",
+      "required_variables": [
+        "lien_boutique"
+      ],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "OUT-03",
+      "group": "store_to_client",
+      "title": "Demande reçue",
+      "body": "Hello [prenom] 👋\n\nNous avons bien reçu ta demande de commande !\nRéférence : [reference_commande]\nMontant : [montant] F CFA\nNotre équipe vérifie disponibilité et modalités de livraison. Nous te confirmerons la commande après vérification. Merci !",
+      "required_variables": [
+        "prenom",
+        "reference_commande",
+        "montant"
+      ],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "OUT-04",
+      "group": "store_to_client",
+      "title": "Confirmée",
+      "body": "Bonne nouvelle, [prenom] ! ✅\n\nTa commande CIS-TECH est confirmée.\nRéférence : [reference_commande]\n[liste_articles]\n*Total à payer : [total] F CFA*\nLivraison : [quartier]\nDélai estimé : [delai_livraison]\nPaiement : [mode_paiement]\nSuivi : [lien_suivi]\nMerci pour ta confiance.\n*Team CIS-TECH*",
+      "required_variables": [
+        "prenom",
+        "reference_commande",
+        "liste_articles",
+        "total",
+        "mode_paiement",
+        "lien_suivi"
+      ],
+      "optional_variables": [
+        "quartier",
+        "delai_livraison"
+      ],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "OUT-05",
+      "group": "store_to_client",
+      "title": "Préparation",
+      "body": "Hello [prenom] !\n\nTa commande [reference_commande] est actuellement en préparation 📦. Notre équipe s’occupe de tes articles avant leur remise au livreur.\n*Team CIS-TECH*",
+      "required_variables": [
+        "prenom",
+        "reference_commande"
+      ],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "OUT-06",
+      "group": "store_to_client",
+      "title": "En livraison",
+      "body": "Hello [prenom] !\n\nTa commande CIS-TECH est en route 🚚\nRéférence : [reference_commande]\nZone : [quartier]\nMontant restant à payer : [montant_restant] F CFA\nLe livreur pourra te contacter.\nSuivi : [lien_suivi]\nÀ très vite !",
+      "required_variables": [
+        "prenom",
+        "reference_commande",
+        "montant_restant",
+        "lien_suivi"
+      ],
+      "optional_variables": [
+        "quartier"
+      ],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "OUT-07",
+      "group": "store_to_client",
+      "title": "Livrée",
+      "body": "Merci [prenom] !\n\nTa commande [reference_commande] a été enregistrée comme livrée. Nous espérons que tes accessoires accompagneront ton quotidien. Notre équipe reste disponible en cas de difficulté.\n*La Tech, à ton rythme.*",
+      "required_variables": [
+        "prenom",
+        "reference_commande"
+      ],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "OUT-08",
+      "group": "store_to_client",
+      "title": "Retard",
+      "body": "Bonjour [prenom],\n\nUn retard affecte la livraison de ta commande [reference_commande]. Nous sommes désolés pour ce contretemps.\n[nouveau_delai_ou_information]\nMerci pour ta compréhension.\n*Team CIS-TECH*",
+      "required_variables": [
+        "prenom",
+        "reference_commande",
+        "nouveau_delai_ou_information"
+      ],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "OUT-09",
+      "group": "store_to_client",
+      "title": "Échec livraison",
+      "body": "Bonjour [prenom],\n\nLa livraison de ta commande [reference_commande] n’a pas pu être finalisée. Peux-tu confirmer tes disponibilités et ton point de repère pour une nouvelle tentative ? Merci.\n*Team CIS-TECH*",
+      "required_variables": [
+        "prenom",
+        "reference_commande"
+      ],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "OUT-10",
+      "group": "store_to_client",
+      "title": "Indisponible",
+      "body": "Bonjour [prenom],\n\nMerci pour ton intérêt pour [nom_produit]. Cet article n’est pas disponible actuellement. Nous pouvons proposer une alternative ou t’informer de son retour si tu le souhaites.\n*Team CIS-TECH*",
+      "required_variables": [
+        "prenom",
+        "nom_produit"
+      ],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "OUT-11",
+      "group": "store_to_client",
+      "title": "Retour stock",
+      "body": "Bonne nouvelle, [prenom] ! ⚡\n\nL’article pour lequel tu as demandé une alerte est de nouveau disponible.\nProduit : [nom_produit]\nPrix actuel : [prix] F CFA\n[lien_produit]\n*Team CIS-TECH*",
+      "required_variables": [
+        "prenom",
+        "nom_produit",
+        "prix"
+      ],
+      "optional_variables": [
+        "lien_produit"
+      ],
+      "external_send_allowed_in_demo": false,
+      "consent_required": true
+    },
+    {
+      "id": "OUT-12",
+      "group": "store_to_client",
+      "title": "Annulée",
+      "body": "Bonjour [prenom],\n\nTa commande [reference_commande] a été annulée.\nMotif : [motif_annulation]\n[informations_remboursement]\nNous restons disponibles pour toute précision.\n*Team CIS-TECH*",
+      "required_variables": [
+        "prenom",
+        "reference_commande",
+        "motif_annulation"
+      ],
+      "optional_variables": [
+        "informations_remboursement"
+      ],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "OUT-13",
+      "group": "store_to_client",
+      "title": "Réclamation",
+      "body": "Bonjour [prenom],\n\nNous avons reçu ta demande d’assistance concernant [nom_produit].\nRéférence : [reference_ticket]\nNotre équipe va examiner la situation afin de proposer une solution adaptée. Merci.\n*Service client CIS-TECH*",
+      "required_variables": [
+        "prenom",
+        "nom_produit",
+        "reference_ticket"
+      ],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "OUT-14",
+      "group": "store_to_client",
+      "title": "Avis",
+      "body": "Hello [prenom] 👋\n\nComment se passe ton expérience avec [nom_produit] ? Ton avis nous aide à améliorer nos produits et notre service. Si tu souhaites le partager : [lien_avis]\nMerci de faire partie de l’aventure CIS-TECH.\n*La Tech, à ton rythme.*",
+      "required_variables": [
+        "prenom",
+        "nom_produit",
+        "lien_avis"
+      ],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": true
+    },
+    {
+      "id": "MKT-01",
+      "group": "marketing",
+      "title": "Nouveautés",
+      "body": "NEW DROP ⚡\nDe nouveaux accessoires viennent de rejoindre l’univers CIS-TECH. Découvre les derniers arrivages : [lien_nouveautes]\n*CIS-TECH — La Tech, à ton rythme.*",
+      "required_variables": [
+        "lien_nouveautes"
+      ],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": true
+    },
+    {
+      "id": "MKT-02",
+      "group": "marketing",
+      "title": "Promotion",
+      "body": "CIS DEALS ⚡\nDécouvre notre sélection spéciale :\n[nom_campagne]\n[conditions_offre]\n[date_fin_si_applicable]\n[lien_campagne]\n*La Tech, à ton rythme.*",
+      "required_variables": [
+        "nom_campagne",
+        "conditions_offre",
+        "lien_campagne"
+      ],
+      "optional_variables": [
+        "date_fin_si_applicable"
+      ],
+      "external_send_allowed_in_demo": false,
+      "consent_required": true
+    },
+    {
+      "id": "MKT-03",
+      "group": "marketing",
+      "title": "Panier non finalisé",
+      "body": "Hello [prenom] 👋\nTu avais sélectionné quelques accessoires sur CIS-TECH. Si tu souhaites reprendre tes achats : [lien_panier]\nBesoin d’un conseil ? Notre équipe reste disponible.",
+      "required_variables": [
+        "prenom",
+        "lien_panier"
+      ],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": true
+    },
+    {
+      "id": "UI-01",
+      "group": "interface",
+      "title": "Ajout panier",
+      "body": "Ajouté à ton panier !",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-02",
+      "group": "interface",
+      "title": "Suppression",
+      "body": "Article retiré. Annuler ?",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-03",
+      "group": "interface",
+      "title": "Favori",
+      "body": "Ajouté à tes favoris.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-04",
+      "group": "interface",
+      "title": "Panier vide",
+      "body": "Ton prochain indispensable t’attend.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-05",
+      "group": "interface",
+      "title": "Recherche vide",
+      "body": "Aucun résultat. Essayons autrement.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-06",
+      "group": "interface",
+      "title": "Rupture",
+      "body": "Indisponible pour le moment.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-07",
+      "group": "interface",
+      "title": "Alerte stock",
+      "body": "C’est noté ! Nous te préviendrons de son retour.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-08",
+      "group": "interface",
+      "title": "Compatible",
+      "body": "Compatible avec ton appareil.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-09",
+      "group": "interface",
+      "title": "Compatibilité inconnue",
+      "body": "Vérifions ensemble la compatibilité.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-10",
+      "group": "interface",
+      "title": "Réseau",
+      "body": "Connexion interrompue. Ton panier est conservé.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-11",
+      "group": "interface",
+      "title": "Prix changé",
+      "body": "Le prix de cet article a changé. Vérifie ton panier.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-12",
+      "group": "interface",
+      "title": "Stock changé",
+      "body": "La quantité disponible a changé.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-13",
+      "group": "interface",
+      "title": "Demande reçue",
+      "body": "Ta demande de commande a bien été reçue.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-14",
+      "group": "interface",
+      "title": "Paiement en attente",
+      "body": "Nous attendons la confirmation du paiement.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-15",
+      "group": "interface",
+      "title": "Copie",
+      "body": "Lien copié !",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-16",
+      "group": "interface",
+      "title": "Erreur",
+      "body": "Une erreur est survenue. Réessaie dans un instant.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-17",
+      "group": "interface",
+      "title": "WA indisponible",
+      "body": "Tu peux copier ton message et l’envoyer manuellement.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-18",
+      "group": "interface",
+      "title": "404",
+      "body": "Oups, cette page s’est déconnectée.",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    },
+    {
+      "id": "UI-19",
+      "group": "interface",
+      "title": "Déconnexion",
+      "body": "Tu es maintenant déconnecté(e).",
+      "required_variables": [],
+      "optional_variables": [],
+      "external_send_allowed_in_demo": false,
+      "consent_required": false
+    }
+  ]
+}

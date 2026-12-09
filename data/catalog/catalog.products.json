@@ -1,0 +1,3435 @@
+[
+  {
+    "sourceId": "1",
+    "name": "AirPods 4ème génération",
+    "slug": "airpods-4eme-generation",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "airpods",
+    "priceXOF": 6000,
+    "description": "Écouteurs sans fil nouvelle génération.\n• Son spatial & audio adaptatif\n• Ajustement confortable & léger\n• Autonomie exceptionnelle\n• Résistance à la transpiration\n• Charge rapide & étui compact\nQualité premium à prix accessible !\nEtuis AirPods de votre choix offert .",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/pro4.jpg",
+        "alt": "AirPods 4ème génération",
+        "usagePermission": "unknown",
+        "localFile": "262f007427c9fa41.jpg"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[0].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[0].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[0].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[0].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[0].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[0].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[0].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "2",
+    "name": "AirPods Pro 2",
+    "slug": "airpods-pro-2",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "airpods",
+    "priceXOF": 6000,
+    "description": "AirPods Pro 2ème génération.\n• Suppression de bruit active avancée\n• Son spatial immersif\n• Contrôles tactiles intuitifs\n• Étui avec charge MagSafe\nL'expérience audio ultime !\nEtuis AirPods de votre choix offert .",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/airpods%20pro2%20face.jpg",
+        "alt": "AirPods Pro 2",
+        "usagePermission": "unknown",
+        "localFile": "1a1c071d5d159076.jpg"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[1].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[1].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[1].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[1].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[1].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[1].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[1].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "3",
+    "name": "AirPods Max",
+    "slug": "airpods-max",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "casques",
+    "priceXOF": 6000,
+    "description": "Casque premium sans fil.\n• Basses puissantes & son immersif\n• Jusqu'à 30h d'autonomie\n• Confort optimal toute la journée\n• Annulation de bruit adaptative\n• Disponible en 4 couleurs au choix\nLe summum du son Apple.",
+    "images": [
+      {
+        "url": "https://i.pinimg.com/1200x/6f/0d/66/6f0d6654c60ec29794aec8a44e220595.jpg",
+        "alt": "AirPods Max",
+        "usagePermission": "restricted"
+      },
+      {
+        "url": "https://i.pinimg.com/736x/16/b4/b6/16b4b66d3ebf09ee60041f809c623fb3.jpg",
+        "alt": "AirPods Max — Gris",
+        "usagePermission": "restricted"
+      },
+      {
+        "url": "https://i.pinimg.com/1200x/df/af/96/dfaf96fe58ced7ffc2745f95c4a276ed.jpg",
+        "alt": "AirPods Max — Bleu",
+        "usagePermission": "restricted"
+      },
+      {
+        "url": "https://i.pinimg.com/736x/76/4a/d2/764ad27fb698f662742b93156faa93a5.jpg",
+        "alt": "AirPods Max — Rose",
+        "usagePermission": "restricted"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "couleur",
+        "label": "Noir",
+        "swatch": "#2c2c2e",
+        "imageUrl": "https://i.pinimg.com/1200x/6f/0d/66/6f0d6654c60ec29794aec8a44e220595.jpg"
+      },
+      {
+        "axis": "couleur",
+        "label": "Gris",
+        "swatch": "#a0a0a5",
+        "imageUrl": "https://i.pinimg.com/736x/16/b4/b6/16b4b66d3ebf09ee60041f809c623fb3.jpg"
+      },
+      {
+        "axis": "couleur",
+        "label": "Bleu",
+        "swatch": "#1a237e",
+        "imageUrl": "https://i.pinimg.com/1200x/df/af/96/dfaf96fe58ced7ffc2745f95c4a276ed.jpg"
+      },
+      {
+        "axis": "couleur",
+        "label": "Rose",
+        "swatch": "#e8a0b0",
+        "imageUrl": "https://i.pinimg.com/736x/76/4a/d2/764ad27fb698f662742b93156faa93a5.jpg"
+      }
+    ],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[2].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[2].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[2].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[2].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[2].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[2].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[2].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "4",
+    "name": "AirPods 3",
+    "slug": "airpods-3",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "airpods",
+    "priceXOF": 5000,
+    "description": "AirPods 3.\n• Son haute définition\n• Micro intégré ultra clair\n• Basses riches & profondes\n• Design iconique Apple\nLe classique indémodable.\nEtuis AirPods de votre choix offert .",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/pod%203%20face.jpg",
+        "alt": "AirPods 3",
+        "usagePermission": "unknown",
+        "localFile": "38d5c26580f21c34.jpg"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[3].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[3].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[3].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[3].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[3].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[3].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[3].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "5",
+    "name": "Casque Bose",
+    "slug": "casque-bose",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "casques",
+    "priceXOF": 8000,
+    "description": "Casque Bose premium.\n• Annulation de bruit de classe mondiale\n• Son riche & équilibré\n• Jusqu'à 24h d'autonomie\n• Micro HD pour appels crystal clear\n• Design élégant & confortable\nLa référence en audio sans fil.",
+    "images": [
+      {
+        "url": "https://i.pinimg.com/736x/10/12/94/101294e799f955194ebb229ddd0ef639.jpg",
+        "alt": "Casque Bose",
+        "usagePermission": "restricted"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/casque%20bose%20noir.png",
+        "alt": "Casque Bose — Noir",
+        "usagePermission": "unknown",
+        "localFile": "77558042def24aa6.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/casque%20bose%20blanc.png",
+        "alt": "Casque Bose — Blanc",
+        "usagePermission": "unknown",
+        "localFile": "32fd8d89cf87c7bf.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/casque%20bose%20rose.png",
+        "alt": "Casque Bose — Rose",
+        "usagePermission": "unknown",
+        "localFile": "c9e06f60411de140.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "couleur",
+        "label": "Noir",
+        "swatch": "#111111",
+        "imageUrl": "https://www.cis-tech.store/Images/casque%20bose%20noir.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Blanc",
+        "swatch": "#a0a0a5",
+        "imageUrl": "https://www.cis-tech.store/Images/casque%20bose%20blanc.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Rose",
+        "swatch": "#e8a0b0",
+        "imageUrl": "https://www.cis-tech.store/Images/casque%20bose%20rose.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Bleu",
+        "swatch": "#1a237e",
+        "imageUrl": "https://i.pinimg.com/736x/10/12/94/101294e799f955194ebb229ddd0ef639.jpg"
+      }
+    ],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[4].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[4].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[4].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[4].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[4].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[4].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[4].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "7",
+    "name": "Power Bank 10000mAh",
+    "slug": "power-bank-10000mah",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "batterie externe et chargeurs",
+    "priceXOF": 5000,
+    "description": "Power Bank 10000mAh — Charge rapide 20W.\n• 2 ports USB + 1 port USB-C\n• Recharge plusieurs appareils simultanément\n• Indicateur de niveau de batterie LED\n• Ultra compact & léger\nPlus jamais en panne de batterie !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/powerbank%2020000.png",
+        "alt": "Power Bank 10000mAh",
+        "usagePermission": "unknown",
+        "localFile": "1f8c8ebdaa86ee48.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[5].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[5].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[5].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[5].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[5].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[5].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[5].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "6",
+    "name": "Power Bank 20000mAh",
+    "slug": "power-bank-20000mah",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "batterie externe et chargeurs",
+    "priceXOF": 7000,
+    "description": "Power Bank 20000mAh — Charge rapide 20W.\n• 2 ports USB + 1 port USB-C\n• Recharge plusieurs appareils simultanément\n• Indicateur de niveau de batterie LED\n• Ultra compact & léger\nPlus jamais en panne de batterie !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/powerbank%2020000.png",
+        "alt": "Power Bank 20000mAh",
+        "usagePermission": "unknown",
+        "localFile": "1f8c8ebdaa86ee48.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[6].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[6].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[6].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[6].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[6].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[6].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[6].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "8",
+    "name": "Lampe LED Selfie",
+    "slug": "lampe-led-selfie",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "led",
+    "priceXOF": 3500,
+    "description": "L’essentiel pour un bon éclairage.\n• 3 modes de lumière:blanc chaud, jaune, blanc, froid\n• Intensité réglable selon tes besoins\n• Idéale selfies, TikTok, lives & vidéos\nTon studio d'éclairage partout avec toi !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/led%20horizontal%20.png",
+        "alt": "Lampe LED Selfie",
+        "usagePermission": "unknown",
+        "localFile": "dba35ba720dde3a6.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[7].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[7].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[7].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[7].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[7].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[7].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[7].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "9",
+    "name": "Mini Lumière LED RGB avec Pince — Éclairage Portable",
+    "slug": "mini-lumiere-led-rgb-avec-pince-eclairage-portable",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "led",
+    "priceXOF": 5000,
+    "description": "Lumière LED compacte avec 7 couleurs disponibles : rose, violet, bleu clair, bleu foncé, rouge, beige et blanc. Parfaite pour photos, vidéos, selfies et streaming.\n• Pince universelle robuste\n• Rotule ajustable 360°\n• Design compact & léger\n• Effets lumineux - mode flash\n• Plusieurs couleurs disponibles\nL'éclairage créatif où que vous soyez !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/led%20verticale.png",
+        "alt": "Mini Lumière LED RGB avec Pince — Éclairage Portable",
+        "usagePermission": "unknown",
+        "localFile": "9c37ffebe3b2d743.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[8].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[8].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[8].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[8].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[8].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[8].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[8].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "26",
+    "name": "Lampe LED Selfie Magnétique",
+    "slug": "lampe-led-selfie-magnetique",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "led",
+    "priceXOF": 7000,
+    "description": "Lampe LED Selfie Magnétique — S'attache instantanément à votre iPhone.\n• 3 modes de lumière : blanc chaud, jaune & blanc froid\n• Intensité réglable selon vos besoins\n• Fixation magnétique  ultra rapide\n• Idéale selfies, TikTok, lives & vidéos\n• Disponible en blanc ou noir\nTon studio d'éclairage, toujours avec toi !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/Lampe%20LED%20Selfie%20MagSafe%20noir.png",
+        "alt": "Lampe LED Selfie Magnétique",
+        "usagePermission": "unknown",
+        "localFile": "4dda24ac8664ea38.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/Lampe%20LED%20Selfie%20MagSafe%20blanche.png",
+        "alt": "Lampe LED Selfie Magnétique — Blanc",
+        "usagePermission": "unknown",
+        "localFile": "b4800e7bff651fc6.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "couleur",
+        "label": "Blanc",
+        "swatch": "#f5f5f0",
+        "imageUrl": "https://www.cis-tech.store/Images/Lampe%20LED%20Selfie%20MagSafe%20blanche.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Noir",
+        "swatch": "#1c1c1e",
+        "imageUrl": "https://www.cis-tech.store/Images/Lampe%20LED%20Selfie%20MagSafe%20noir.png"
+      }
+    ],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[9].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[9].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[9].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[9].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[9].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[9].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[9].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "10",
+    "name": "Air Pods Pro 3",
+    "slug": "air-pods-pro-3",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "airpods",
+    "priceXOF": 7000,
+    "description": "Une expérience audio premium avec réduction de bruit avancée et confort optimal.\n• Réduction de bruit active pour une immersion totale\n• Mode transparence pour rester connecté à votre environnement\n• Autonomie longue durée avec boîtier de charge rapide\n• Qualité sonore haute définition avec basses puissantes\nEtuis AirPods de votre choix offert .",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/airpods%20pro3.png",
+        "alt": "Air Pods Pro 3",
+        "usagePermission": "unknown",
+        "localFile": "faef6a710abe936d.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[10].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[10].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[10].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[10].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[10].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[10].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[10].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "11",
+    "name": "Coque AirPods Pink Hearts",
+    "slug": "coque-airpods-pink-hearts",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "accessoire",
+    "priceXOF": 2000,
+    "description": "Pour ajouter une touche de douceur et d'amour à ton quotidien.\n• Design pailleté avec jolis motifs cœurs roses\n• Silicone transparent souple anti-choc & anti-rayures\n• Mousqueton inclus pour l'accrocher partout facilement\n• Accès total au port de charge\nCraque pour ton nouveau style !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/coque%20pink%20heart.jpeg",
+        "alt": "Coque AirPods Pink Hearts",
+        "usagePermission": "unknown",
+        "localFile": "86bbf3e1a10c5afe.jpg"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "modele",
+        "label": "AirPods 3"
+      },
+      {
+        "axis": "modele",
+        "label": "AirPods 4"
+      },
+      {
+        "axis": "modele",
+        "label": "AirPods Pro 2"
+      },
+      {
+        "axis": "modele",
+        "label": "AirPods Pro 3"
+      }
+    ],
+    "compatibility": [
+      {
+        "device": "AirPods 3",
+        "status": "declared_by_source"
+      },
+      {
+        "device": "AirPods 4",
+        "status": "declared_by_source"
+      },
+      {
+        "device": "AirPods Pro 2",
+        "status": "declared_by_source"
+      },
+      {
+        "device": "AirPods Pro 3",
+        "status": "declared_by_source"
+      }
+    ],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[11].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[11].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[11].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[11].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[11].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[11].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[11].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "12",
+    "name": "Coque AirPods Don't Touch My Pods",
+    "slug": "coque-airpods-don-t-touch-my-pods",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "accessoire",
+    "priceXOF": 2000,
+    "description": "Pour ceux qui aiment garder leurs affaires pour eux avec style.\n• Design stylé et affirmé 'Don't Touch My Pods'\n• Silicone noir mat anti-choc & anti-rayures\n• Mousqueton résistant inclus pour un transport sécurisé\n• Accès total au port de charge\nProtège ton son avec attitude !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/coque%20dont%20touch.jpeg",
+        "alt": "Coque AirPods Don't Touch My Pods",
+        "usagePermission": "unknown",
+        "localFile": "6c654be779b1849f.jpg"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "modele",
+        "label": "AirPods 3"
+      },
+      {
+        "axis": "modele",
+        "label": "AirPods 4"
+      },
+      {
+        "axis": "modele",
+        "label": "AirPods Pro 2"
+      },
+      {
+        "axis": "modele",
+        "label": "AirPods Pro 3"
+      }
+    ],
+    "compatibility": [
+      {
+        "device": "AirPods 3",
+        "status": "declared_by_source"
+      },
+      {
+        "device": "AirPods 4",
+        "status": "declared_by_source"
+      },
+      {
+        "device": "AirPods Pro 2",
+        "status": "declared_by_source"
+      },
+      {
+        "device": "AirPods Pro 3",
+        "status": "declared_by_source"
+      }
+    ],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[12].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[12].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[12].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[12].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[12].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[12].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[12].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "13",
+    "name": "Coque AirPods Basics",
+    "slug": "coque-airpods-basics",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "accessoire",
+    "priceXOF": 1500,
+    "description": "Protège tes AirPods avec style et élégance.\n• Compatible avec AirPods 2, AirPods 3, AirPods 4, AirPods Pro 2 et AirPods Pro 3\n• Silicone souple anti-choc et anti-rayures\n• Accès au port de charge\n• Grip antidérapant pour une meilleure prise en main\n• 7 couleurs disponibles au choix\n• Prix : 1 500 FCFA\nChoisis ton modèle et ta couleur préférée !",
+    "images": [
+      {
+        "url": "https://i.pinimg.com/1200x/04/56/09/045609645ff8e98ea46e791342ad7085.jpg",
+        "alt": "Coque AirPods Basics",
+        "usagePermission": "restricted"
+      },
+      {
+        "url": "https://i.pinimg.com/1200x/08/59/6a/08596afcbb32f7f177c9ac07353d700e.jpg",
+        "alt": "Coque AirPods Basics — Noir",
+        "usagePermission": "restricted"
+      },
+      {
+        "url": "https://i.pinimg.com/736x/a2/27/d0/a227d0ece58465a570feba7a901a0d68.jpg",
+        "alt": "Coque AirPods Basics — Rose",
+        "usagePermission": "restricted"
+      },
+      {
+        "url": "https://i.pinimg.com/1200x/56/b1/2b/56b12bffdf942dde6b965b050d666153.jpg",
+        "alt": "Coque AirPods Basics — Violet",
+        "usagePermission": "restricted"
+      },
+      {
+        "url": "https://i.pinimg.com/1200x/8b/36/46/8b36465511cffe018d0be25543d8294e.jpg",
+        "alt": "Coque AirPods Basics — Blanc",
+        "usagePermission": "restricted"
+      },
+      {
+        "url": "https://i.pinimg.com/1200x/19/94/6e/19946e508de2ce42909dc9908eb1728d.jpg",
+        "alt": "Coque AirPods Basics — Gris lavande",
+        "usagePermission": "restricted"
+      },
+      {
+        "url": "https://i.pinimg.com/1200x/f4/2c/af/f42cafb29e4103fcc4f7572a2c854bef.jpg",
+        "alt": "Coque AirPods Basics — Bleu clair",
+        "usagePermission": "restricted"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "couleur",
+        "label": "Noir",
+        "swatch": "#1a1a1a",
+        "imageUrl": "https://i.pinimg.com/1200x/08/59/6a/08596afcbb32f7f177c9ac07353d700e.jpg"
+      },
+      {
+        "axis": "couleur",
+        "label": "Rose",
+        "swatch": "#f48fb1",
+        "imageUrl": "https://i.pinimg.com/736x/a2/27/d0/a227d0ece58465a570feba7a901a0d68.jpg"
+      },
+      {
+        "axis": "couleur",
+        "label": "Violet",
+        "swatch": "#9c27b0",
+        "imageUrl": "https://i.pinimg.com/1200x/56/b1/2b/56b12bffdf942dde6b965b050d666153.jpg"
+      },
+      {
+        "axis": "couleur",
+        "label": "Bleu foncé",
+        "swatch": "#1a237e",
+        "imageUrl": "https://i.pinimg.com/1200x/04/56/09/045609645ff8e98ea46e791342ad7085.jpg"
+      },
+      {
+        "axis": "couleur",
+        "label": "Blanc",
+        "swatch": "#f5f5f5",
+        "imageUrl": "https://i.pinimg.com/1200x/8b/36/46/8b36465511cffe018d0be25543d8294e.jpg"
+      },
+      {
+        "axis": "couleur",
+        "label": "Gris lavande",
+        "swatch": "#b0a8c8",
+        "imageUrl": "https://i.pinimg.com/1200x/19/94/6e/19946e508de2ce42909dc9908eb1728d.jpg"
+      },
+      {
+        "axis": "couleur",
+        "label": "Bleu clair",
+        "swatch": "#90caf9",
+        "imageUrl": "https://i.pinimg.com/1200x/f4/2c/af/f42cafb29e4103fcc4f7572a2c854bef.jpg"
+      },
+      {
+        "axis": "modele",
+        "label": "AirPods 3"
+      },
+      {
+        "axis": "modele",
+        "label": "AirPods 4"
+      },
+      {
+        "axis": "modele",
+        "label": "AirPods Pro 2"
+      },
+      {
+        "axis": "modele",
+        "label": "AirPods Pro 3"
+      }
+    ],
+    "compatibility": [
+      {
+        "device": "AirPods 3",
+        "status": "declared_by_source"
+      },
+      {
+        "device": "AirPods 4",
+        "status": "declared_by_source"
+      },
+      {
+        "device": "AirPods Pro 2",
+        "status": "declared_by_source"
+      },
+      {
+        "device": "AirPods Pro 3",
+        "status": "declared_by_source"
+      }
+    ],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[13].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[13].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[13].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[13].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[13].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[13].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[13].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "14",
+    "name": "Ventouse Double Face",
+    "slug": "ventouse-double-face",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "accessoire",
+    "priceXOF": 1000,
+    "description": "Ventouse CIS-TECH — Support téléphone ultra-adhérent.\n• Compatible tous smartphones & coques\n• Fixation puissante sans abîmer l'écran\n• Idéale voiture, bureau, cuisine & salle de bain\n• Légère, compacte & réutilisable\n• Disponible en 16 couleurs au choix\nLe petit accessoire indispensable au quotidien !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/ventouse%20tel.jpg",
+        "alt": "Ventouse Double Face",
+        "usagePermission": "unknown",
+        "localFile": "43872b5c3ccaefe6.jpg"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/ventouse%20jaune.png",
+        "alt": "Ventouse Double Face — Jaune",
+        "usagePermission": "unknown",
+        "localFile": "3215a382a238d7cb.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/ventouse%20orange.png",
+        "alt": "Ventouse Double Face — Orange",
+        "usagePermission": "unknown",
+        "localFile": "c4c06be3887c645f.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/ventouse%20bleu%20clair.png",
+        "alt": "Ventouse Double Face — Bleu ciel",
+        "usagePermission": "unknown",
+        "localFile": "107e05bdce3018f6.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/ventouse%20bleu%20marine.png",
+        "alt": "Ventouse Double Face — Bleu foncé",
+        "usagePermission": "unknown",
+        "localFile": "bcc60d121f466ec2.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/ventouse%20lac%20vert.png",
+        "alt": "Ventouse Double Face — Lac vert",
+        "usagePermission": "unknown",
+        "localFile": "3b599838324c86c6.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/ventouse%20vert.png",
+        "alt": "Ventouse Double Face — Vert",
+        "usagePermission": "unknown",
+        "localFile": "7b39cc92d1d09435.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/rose%20clair.png",
+        "alt": "Ventouse Double Face — Rose clair",
+        "usagePermission": "unknown",
+        "localFile": "22ac86d9bdd708fc.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/ventouse%20rouge.png",
+        "alt": "Ventouse Double Face — Rouge",
+        "usagePermission": "unknown",
+        "localFile": "7275f62a7e9bb93c.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/ventouse%20rose%20fonc%C3%A9.png",
+        "alt": "Ventouse Double Face — Rose foncé",
+        "usagePermission": "unknown",
+        "localFile": "c5b0a6ffa7e90c6e.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/ventouse%20transparent.png",
+        "alt": "Ventouse Double Face — Transparent",
+        "usagePermission": "unknown",
+        "localFile": "2c9100259e428b06.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/ventouse%20gris%20clair.png",
+        "alt": "Ventouse Double Face — Gris clair",
+        "usagePermission": "unknown",
+        "localFile": "dc8e8494c5436621.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/ventouse%20purple.png",
+        "alt": "Ventouse Double Face — Purple",
+        "usagePermission": "unknown",
+        "localFile": "56c998db853cb859.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/ventouse%20noir.png",
+        "alt": "Ventouse Double Face — Noir",
+        "usagePermission": "unknown",
+        "localFile": "3456a923a9bd8ac1.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/ventouse%20blanc.png",
+        "alt": "Ventouse Double Face — Blanc",
+        "usagePermission": "unknown",
+        "localFile": "55ae3185ba27a3cc.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "couleur",
+        "label": "Jaune",
+        "swatch": "#FFD600",
+        "imageUrl": "https://www.cis-tech.store/Images/ventouse%20jaune.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Orange",
+        "swatch": "#FF6B00",
+        "imageUrl": "https://www.cis-tech.store/Images/ventouse%20orange.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Bleu ciel",
+        "swatch": "#87CEEB",
+        "imageUrl": "https://www.cis-tech.store/Images/ventouse%20bleu%20clair.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Bleu foncé",
+        "swatch": "#1A3A6B",
+        "imageUrl": "https://www.cis-tech.store/Images/ventouse%20bleu%20marine.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Lac vert",
+        "swatch": "#3CB6A8",
+        "imageUrl": "https://www.cis-tech.store/Images/ventouse%20lac%20vert.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Vert",
+        "swatch": "#2E8B57",
+        "imageUrl": "https://www.cis-tech.store/Images/ventouse%20vert.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Rose clair",
+        "swatch": "#FFB6C1",
+        "imageUrl": "https://www.cis-tech.store/Images/rose%20clair.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Rouge",
+        "swatch": "#D32F2F",
+        "imageUrl": "https://www.cis-tech.store/Images/ventouse%20rouge.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Rose foncé",
+        "swatch": "#C2185B",
+        "imageUrl": "https://www.cis-tech.store/Images/ventouse%20rose%20fonc%C3%A9.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Transparent",
+        "swatch": "#E8F4F8",
+        "imageUrl": "https://www.cis-tech.store/Images/ventouse%20transparent.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Gris clair",
+        "swatch": "#BDBDBD",
+        "imageUrl": "https://www.cis-tech.store/Images/ventouse%20gris%20clair.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Purple",
+        "swatch": "#7B1FA2",
+        "imageUrl": "https://www.cis-tech.store/Images/ventouse%20purple.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Noir",
+        "swatch": "#111111",
+        "imageUrl": "https://www.cis-tech.store/Images/ventouse%20noir.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Blanc",
+        "swatch": "#F5F5F5",
+        "imageUrl": "https://www.cis-tech.store/Images/ventouse%20blanc.png"
+      }
+    ],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[14].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[14].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[14].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[14].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[14].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[14].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[14].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "15",
+    "name": "Support Téléphone Voiture",
+    "slug": "support-telephone-voiture",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "accessoire",
+    "priceXOF": 3500,
+    "description": "Support téléphone universel pour voiture.\n• Compatible tous smartphones (jusqu'à 7 pouces)\n• Fixation ventouse ultra-stable sur pare-brise & tableau de bord\n• Rotation 360° pour orientation portrait ou paysage\n• Installation & retrait en 1 seconde\n• Bras articulé ajustable\nNavigue en toute sécurité, les mains libres !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/support%20telephone.png",
+        "alt": "Support Téléphone Voiture",
+        "usagePermission": "unknown",
+        "localFile": "48bf6f7a45acf804.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[15].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[15].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[15].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[15].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[15].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[15].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[15].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "16",
+    "name": "Micro Cravate Sans Fil",
+    "slug": "micro-cravate-sans-fil",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "accessoire",
+    "priceXOF": 7000,
+    "description": "Micro cravate sans fil — Son cristallin pour tes contenus.\n• Connexion sans fil stable jusqu'à 10 mètres\n• Compatible iPhone, Android & appareils photo\n• Clip discret & léger, s'attache en 2 secondes\n• Son HD sans bruit de fond\n• Idéal interviews, TikTok, YouTube & présentations\nTa voix, amplifiée. Ton contenu, professionnel !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/micro%20cravate.jpg",
+        "alt": "Micro Cravate Sans Fil",
+        "usagePermission": "unknown",
+        "localFile": "dc261d11470a8bd0.jpg"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[16].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[16].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[16].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[16].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[16].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[16].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[16].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "17",
+    "name": "Support Ordinateur",
+    "slug": "support-ordinateur",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "accessoire",
+    "priceXOF": 5000,
+    "description": "Support ordinateur en métal robuste & élégant.\n• Hauteur réglable pour une posture parfaite\n• Compatible tous laptops jusqu'à 17 pouces\n• Matière aluminium premium ultra solide\n• Design épuré & pliable pour le transport\n• Ventilation optimale pour éviter la surchauffe\nTravaille mieux, partout.",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/support%20pc.png",
+        "alt": "Support Ordinateur",
+        "usagePermission": "unknown",
+        "localFile": "84bb94c1a27706bf.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[17].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[17].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[17].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[17].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[17].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[17].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[17].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "18",
+    "name": "Mini Ventilateur",
+    "slug": "mini-ventilateur",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "ventilos",
+    "priceXOF": 5000,
+    "description": "Ventilateur portable compact & silencieux.\n• Ultra léger, parfait pour les déplacements\n• Rechargeable via USB-C\n• 3 vitesses réglables\n• Autonomie longue durée\n• Disponible en Noir et Rose\nLa fraîcheur partout avec toi !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/mini%20ventillo.png",
+        "alt": "Mini Ventilateur",
+        "usagePermission": "unknown",
+        "localFile": "e176eaebf7d82bdd.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/ventillo%20noir.png",
+        "alt": "Mini Ventilateur — Noir",
+        "usagePermission": "unknown",
+        "localFile": "c69d29a164e1a151.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "couleur",
+        "label": "Noir",
+        "swatch": "#1a1a1a",
+        "imageUrl": "https://www.cis-tech.store/Images/ventillo%20noir.png"
+      }
+    ],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[18].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[18].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[18].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[18].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[18].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[18].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[18].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "19",
+    "name": "Trépied Téléphone 1700mm",
+    "slug": "trepied-telephone-1700mm",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "trepieds",
+    "priceXOF": 6000,
+    "description": "Trépied réglable jusqu'à 1700mm — idéal pour la photo & la vidéo.\n• Hauteur ajustable jusqu'à 170 cm\n• Tête rotative 360° & inclinable\n• Fixation téléphone universelle incluse\n• Pieds antidérapants ultra stables\n• Léger & pliable, facile à transporter\nLe compagnon parfait pour tes contenus !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/trepieds%201m70.png",
+        "alt": "Trépied Téléphone 1700mm",
+        "usagePermission": "unknown",
+        "localFile": "bc2b61e80d6109ec.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[19].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[19].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[19].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[19].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[19].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[19].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[19].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "20",
+    "name": "Trepieds Portable & Stabilisateur",
+    "slug": "trepieds-portable-et-stabilisateur",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "trepieds",
+    "priceXOF": 5000,
+    "description": "Trépied portable & stabilisateur universel.\n• Compatible smartphones & appareils photo\n• Hauteur réglable & pliable ultra compact\n• Tête rotative 360° pour tous les angles\n• Fixation universelle antidérapante\n• Léger, stable & facile à transporter\nLe compagnon idéal pour tes photos & vidéos !\nLivraison gratuite à Dakar",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/trepied%20portable%20&%20stabilisateur.png",
+        "alt": "Trepieds Portable & Stabilisateur",
+        "usagePermission": "unknown",
+        "localFile": "b7216ca027dc80e2.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[20].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[20].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[20].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[20].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[20].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[20].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[20].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "21",
+    "name": "AirPods 2",
+    "slug": "airpods-2",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "airpods",
+    "priceXOF": 5000,
+    "description": "AirPods 2.\n• Son haute définition\n• Micro intégré ultra clair\n• Basses riches & profondes\n• Design iconique Apple\nLe classique indémodable.",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/airpod%202.png",
+        "alt": "AirPods 2",
+        "usagePermission": "unknown",
+        "localFile": "237c87956528fcc6.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[21].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[21].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[21].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[21].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[21].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[21].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[21].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "25",
+    "name": "Chargeur iPhone Lightning",
+    "slug": "chargeur-iphone-lightning",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "batterie externe et chargeurs",
+    "priceXOF": 5000,
+    "description": "Chargeur iPhone Lightning Compatible tous modèles.\n• Compatible iPhone 5 jusqu'à iPhone 14\n• Charge rapide & stable\n• Câble renforcé anti-arrachement\n• Longueur idéale pour une utilisation quotidienne\n• Léger & facile à transporter\nLa recharge fiable pour votre iPhone !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/chargeur%20lightning.png",
+        "alt": "Chargeur iPhone Lightning",
+        "usagePermission": "unknown",
+        "localFile": "6e9bcde62f057e60.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[22].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[22].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[22].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[22].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[22].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[22].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[22].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "26",
+    "name": "Chargeur iPhone USB-C",
+    "slug": "chargeur-iphone-usb-c",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "batterie externe et chargeurs",
+    "priceXOF": 5000,
+    "description": "Chargeur iPhone USB-C  Pour les derniers modèles Apple.\n• Compatible iPhone 15 et modèles récents\n• Charge rapide jusqu'à 20W\n• Câble tressé ultra-résistant\n• Connecteur USB-C robuste & précis\n• Design épuré & compact\nLa puissance de la charge rapide Apple !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/chargeur%20ubc.png",
+        "alt": "Chargeur iPhone USB-C",
+        "usagePermission": "unknown",
+        "localFile": "a8cea7eb83dc986e.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[23].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[23].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[23].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[23].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[23].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[23].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[23].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "27",
+    "name": "Set Complet Magic Keyboard, Souris & Apple Pencil",
+    "slug": "set-complet-magic-keyboard-souris-et-apple-pencil",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "ipads",
+    "priceXOF": 50000,
+    "description": "Set complet Apple : Clavier, Souris et Apple Pencil.\n• Magic Keyboard : Frappe fluide, stable et réactive\n• Souris sans fil : Précision et navigation tactile intuitive\n• Apple Pencil : Créativité et précision au millimètre\n• Design minimaliste et connectivité Bluetooth fluide\n• Batterie rechargeable intégrée pour chaque accessoire\n• Compatible Mac, iPad et iPhone\nLe pack ultime pour optimiser votre productivité Apple !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/clavier%20noir.png",
+        "alt": "Set Complet Magic Keyboard, Souris & Apple Pencil",
+        "usagePermission": "unknown",
+        "localFile": "66d96ed6dbf0dbe0.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/clavier%20blanc.png",
+        "alt": "Set Complet Magic Keyboard, Souris & Apple Pencil — Blanc",
+        "usagePermission": "unknown",
+        "localFile": "2450bdc623fe832f.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "couleur",
+        "label": "Noir",
+        "swatch": "#111111",
+        "imageUrl": "https://www.cis-tech.store/Images/clavier%20noir.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Blanc",
+        "swatch": "#F5F5F5",
+        "imageUrl": "https://www.cis-tech.store/Images/clavier%20blanc.png"
+      }
+    ],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[24].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[24].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[24].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[24].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[24].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[24].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[24].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "28",
+    "name": "Coque iPhone Noire — Range Rover",
+    "slug": "coque-iphone-noire-range-rover",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "coque",
+    "priceXOF": 2000,
+    "description": "Coque noire élégante Range Rover.\n• Protection complète contre les chocs\n• Design sobre avec touche colorée\n• Accès facile aux boutons et ports\n• Compatible iPhone XR jusqu'à iPhone 17 Pro Max (précise ton modèle en commande)\nLe style discret qui fait la différence !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/coque%20range%20rover.jpeg",
+        "alt": "Coque iPhone Noire — Range Rover",
+        "usagePermission": "unknown",
+        "localFile": "99976eb7275373df.jpg"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[25].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[25].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[25].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[25].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[25].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[25].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[25].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "29",
+    "name": "Coque iPhone Transparente — Porshe",
+    "slug": "coque-iphone-transparente-porshe",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "coque",
+    "priceXOF": 2000,
+    "description": "Coque transparente porshe.\n• Garde ton téléphone et ta carte au même endroit\n• Transparence qui laisse voir la couleur d'origine\n• Protection anti-choc renforcée aux angles\n• Compatible iPhone XR jusqu'à iPhone 17 Pro Max (précise ton modèle en commande)\nPratique et discret au quotidien !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/coque%20porche.jpeg",
+        "alt": "Coque iPhone Transparente — Porshe",
+        "usagePermission": "unknown",
+        "localFile": "958dcfc2d527edc9.jpg"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[26].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[26].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[26].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[26].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[26].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[26].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[26].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "30",
+    "name": "Coque iPhone Be You — Rose",
+    "slug": "coque-iphone-be-you-rose",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "coque",
+    "priceXOF": 2000,
+    "description": "Coque Rose avec motif kiss be you .\n• Design romantique et féminin\n• Finition douce au toucher\n• Protection complète des angles et coins\n• Compatible iPhone XR jusqu'à iPhone 17 Pro Max (précise ton modèle en commande)\nUn peu de douceur sur ton téléphone !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/coque%20be%20you%20rose.jpeg",
+        "alt": "Coque iPhone Be You — Rose",
+        "usagePermission": "unknown",
+        "localFile": "c1874507bb9a9c7d.jpg"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[27].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[27].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[27].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[27].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[27].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[27].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[27].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "30",
+    "name": "Coque iPhone Be You — Argentée",
+    "slug": "coque-iphone-be-you-argentee",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "coque",
+    "priceXOF": 2000,
+    "description": "Coque argentée avec motif kiss be you .\n• Finition métallisée élégante\n• Motif kiss délicat et tendance\n• Protection complète des angles et coins\n• Compatible iPhone XR jusqu'à iPhone 17 Pro Max (précise ton modèle en commande)\nL'élégance qui brille discrètement !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/coque%20be%20you%20gris.jpeg",
+        "alt": "Coque iPhone Be You — Argentée",
+        "usagePermission": "unknown",
+        "localFile": "58a25cc1e57b63a4.jpg"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[28].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[28].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[28].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[28].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[28].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[28].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[28].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "31",
+    "name": "Casque P9",
+    "slug": "casque-p9",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "casques",
+    "priceXOF": 5000,
+    "description": "Casque premium sans fil.\n• Basses puissantes & son immersif\n• Jusqu'à 20h d'autonomie\n• Confort optimal toute la journée\n• Annulation de bruit adaptative\n• Disponible en 4 couleurs au choix\nLivraison Gratuite à Dakar.",
+    "images": [
+      {
+        "url": "https://i.pinimg.com/736x/1d/bc/c6/1dbcc64bc93c33019955fa33db4c0874.jpg",
+        "alt": "Casque P9",
+        "usagePermission": "restricted"
+      },
+      {
+        "url": "https://i.pinimg.com/736x/81/6d/6e/816d6ecd3bfbe3cf1580c14abaf1da8d.jpg",
+        "alt": "Casque P9 — Noir",
+        "usagePermission": "restricted"
+      },
+      {
+        "url": "https://i.pinimg.com/1200x/d4/3d/4d/d43d4d0b644f706f996b06416d6857fc.jpg",
+        "alt": "Casque P9 — Blanc",
+        "usagePermission": "restricted"
+      },
+      {
+        "url": "https://i.pinimg.com/736x/10/64/b1/1064b1f8bb413bcb0acb76e8427a1562.jpg",
+        "alt": "Casque P9 — Bleu",
+        "usagePermission": "restricted"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "couleur",
+        "label": "Noir",
+        "swatch": "#111111",
+        "imageUrl": "https://i.pinimg.com/736x/81/6d/6e/816d6ecd3bfbe3cf1580c14abaf1da8d.jpg"
+      },
+      {
+        "axis": "couleur",
+        "label": "Blanc",
+        "swatch": "#a0a0a5",
+        "imageUrl": "https://i.pinimg.com/1200x/d4/3d/4d/d43d4d0b644f706f996b06416d6857fc.jpg"
+      },
+      {
+        "axis": "couleur",
+        "label": "Bleu",
+        "swatch": "#1a237e",
+        "imageUrl": "https://i.pinimg.com/736x/10/64/b1/1064b1f8bb413bcb0acb76e8427a1562.jpg"
+      },
+      {
+        "axis": "couleur",
+        "label": "Rose",
+        "swatch": "#e8a0b0",
+        "imageUrl": "https://i.pinimg.com/736x/1d/bc/c6/1dbcc64bc93c33019955fa33db4c0874.jpg"
+      }
+    ],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[29].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[29].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[29].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[29].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[29].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[29].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[29].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "32",
+    "name": "Power Bank MagSafe",
+    "slug": "power-bank-magsafe",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "batterie externe et chargeurs",
+    "priceXOF": 8000,
+    "description": "Power Bank MagSafe — Charge rapide 20W.\n• Recharge sans fil.\n• Recharge rapide et sécuriser.\n• Ultra compact & léger\nPlus jamais en panne de batterie !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/powerbank%20magsafe.png",
+        "alt": "Power Bank MagSafe",
+        "usagePermission": "unknown",
+        "localFile": "7ae73c6434f5ebb2.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[30].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[30].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[30].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[30].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[30].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[30].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[30].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "33",
+    "name": "Chargeur Rapide pour Voiture",
+    "slug": "chargeur-rapide-pour-voiture",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "batterie externe et chargeurs",
+    "priceXOF": 5000,
+    "description": "Chargeur Rapide pour Voiture.\n• 2 ports : USB + 1 port USB-C\n• Recharge plusieurs appareils simultanément\n• Indicateur de niveau de batterie LED\n• Recharge rapide.\nPlus jamais en panne de batterie en voiture !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/chargeur%20voiture.png",
+        "alt": "Chargeur Rapide pour Voiture",
+        "usagePermission": "unknown",
+        "localFile": "88dea826f22e65b4.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[31].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[31].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[31].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[31].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[31].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[31].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[31].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "34",
+    "name": "Trépieds avec led (1m70)",
+    "slug": "trepieds-avec-led-1m70",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "trepieds",
+    "priceXOF": 7000,
+    "description": "Trépied réglable jusqu'à 1700mm — idéal pour la photo & la vidéo.\n• Hauteur ajustable jusqu'à 170 cm\n• Tête rotative 360° & inclinable avec des leds intégrées\n• Fixation téléphone universelle incluse\n• Pieds antidérapants ultra stables\n• Léger & pliable, facile à transporter\nLe compagnon parfait pour tes contenus !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/trepieds%20led.png",
+        "alt": "Trépieds avec led (1m70)",
+        "usagePermission": "unknown",
+        "localFile": "291104603198d39d.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[32].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[32].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[32].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[32].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[32].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[32].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[32].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "35",
+    "name": "Apple Watch",
+    "slug": "apple-watch",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "montres",
+    "priceXOF": 10000,
+    "description": "Montre connectée polyvalente — l'alliée idéale de ton quotidien & de tes séances de sport.\n• Écran Retina éclatant & toujours actif\n• Suivi précis du rythme cardiaque & de la santé\n• GPS & altimètre intégrés pour toutes tes activités\n• Boîtier résistant & étanche à l'eau\n• Design léger, personnalisable avec bracelets interchangeables\nLe compagnon parfait pour suivre ton rythme au quotidien !",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/apple%20watch.png",
+        "alt": "Apple Watch",
+        "usagePermission": "unknown",
+        "localFile": "33b24a396361a975.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[33].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[33].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[33].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[33].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[33].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[33].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[33].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "36",
+    "name": "Casque JBL Tune 760 BT",
+    "slug": "casque-jbl-tune-760-bt",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "casques",
+    "priceXOF": 7000,
+    "description": "Profitez d'une expérience audio immersive avec ce casque JBL Tune 760 BT sans fil.\n• Son puissant et basses profondes\n• Connexion sans fil Bluetooth\n• Autonomie longue durée\n• Design moderne et confortable\n• Commandes intégrées pour une utilisation facile\n• Disponible en 3 couleurs : Noir, Blanc et Kaki\nLivraison Partout à Dakar.",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/casque%20jbl%20noir.png",
+        "alt": "Casque JBL Tune 760 BT",
+        "usagePermission": "unknown",
+        "localFile": "015d0c3902867ebc.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/casque%20jbl%20blanc.png",
+        "alt": "Casque JBL Tune 760 BT — Blanc",
+        "usagePermission": "unknown",
+        "localFile": "ed68e2ce944fbcb1.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "couleur",
+        "label": "Noir",
+        "swatch": "#111111",
+        "imageUrl": "https://www.cis-tech.store/Images/casque%20jbl%20noir.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Blanc",
+        "swatch": "#a0a0a5",
+        "imageUrl": "https://www.cis-tech.store/Images/casque%20jbl%20blanc.png"
+      }
+    ],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[34].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[34].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[34].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[34].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[34].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[34].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[34].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "37",
+    "name": "Casque Sony",
+    "slug": "casque-sony",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "casques",
+    "priceXOF": 8000,
+    "description": "Découvrez un son de qualité avec ce casque Sony sans fil, conçu pour votre confort au quotidien.\n• Son clair et équilibré\n• Basses dynamiques pour une meilleure immersion\n• Connexion sans fil Bluetooth\n• Design élégant et ergonomique\n• Arceau confortable pour une utilisation prolongée\n• Disponible en 2 couleurs : Noir et Blanc\nLivraison gratuite à Dakar.",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/casque%20sony%20noir.png",
+        "alt": "Casque Sony",
+        "usagePermission": "unknown",
+        "localFile": "aa921d0f6020f751.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/casque%20sony%20blanc.png",
+        "alt": "Casque Sony — Blanc",
+        "usagePermission": "unknown",
+        "localFile": "2cf79053d9c73200.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "couleur",
+        "label": "Noir",
+        "swatch": "#111111",
+        "imageUrl": "https://www.cis-tech.store/Images/casque%20sony%20noir.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Blanc",
+        "swatch": "#a0a0a5",
+        "imageUrl": "https://www.cis-tech.store/Images/casque%20sony%20blanc.png"
+      }
+    ],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[35].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[35].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[35].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[35].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[35].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[35].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[35].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "38",
+    "name": "Casque JBL Tune M-65",
+    "slug": "casque-jbl-tune-m-65",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "casques",
+    "priceXOF": 8000,
+    "description": "Profitez d'une expérience audio immersive avec ce casque JBL Tune M-65 sans fil.\n• Son puissant et basses profondes\n• Connexion sans fil Bluetooth\n• Autonomie longue durée\n• Design moderne et confortable\n• Commandes intégrées pour une utilisation facile\n• Disponible en 3 couleurs : Noir, Blanc et Bleu\nLivraison Partout à Dakar.",
+    "images": [
+      {
+        "url": "https://www.cis-tech.store/Images/casque%20jbl%20m65%20kaki.png",
+        "alt": "Casque JBL Tune M-65",
+        "usagePermission": "unknown",
+        "localFile": "6ea538f6ce29ed43.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/casque%20jbl%20m65%20noir.png",
+        "alt": "Casque JBL Tune M-65 — Noir",
+        "usagePermission": "unknown",
+        "localFile": "f6065091e4b52b7f.png"
+      },
+      {
+        "url": "https://www.cis-tech.store/Images/casque%20jbl%20m65%20blanc.png",
+        "alt": "Casque JBL Tune M-65 — Blanc",
+        "usagePermission": "unknown",
+        "localFile": "37f1fb9485e11fde.png"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "couleur",
+        "label": "Noir",
+        "swatch": "#111111",
+        "imageUrl": "https://www.cis-tech.store/Images/casque%20jbl%20m65%20noir.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Blanc",
+        "swatch": "#a0a0a5",
+        "imageUrl": "https://www.cis-tech.store/Images/casque%20jbl%20m65%20blanc.png"
+      },
+      {
+        "axis": "couleur",
+        "label": "Kaki",
+        "swatch": "#798933",
+        "imageUrl": "https://www.cis-tech.store/Images/casque%20jbl%20m65%20kaki.png"
+      }
+    ],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[36].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[36].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[36].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[36].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[36].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[36].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[36].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "39",
+    "name": "Mini Ventilateur Climatisé",
+    "slug": "mini-ventilateur-climatise",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "ventilos",
+    "priceXOF": 8000,
+    "description": "Restez au frais partout avec ce mini ventilateur portable K-801 rechargeable et compact.\n• Jusqu'à 100 vitesses réglables avec écran digital d'affichage de batterie\n• Format nomade pratique avec dragonne et câble de recharge inclus\n• Flux d'air puissant et silencieux au quotidien\n• Design moderne et ergonomique\nLivraison Partout à Dakar.",
+    "images": [
+      {
+        "url": "https://i.pinimg.com/1200x/f9/4c/9a/f94c9a5547f2179e5037a034e644a8b6.jpg",
+        "alt": "Mini Ventilateur Climatisé",
+        "usagePermission": "restricted"
+      }
+    ],
+    "specifications": {},
+    "variants": [],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[37].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[37].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[37].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[37].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[37].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[37].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[37].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "40",
+    "name": "Apple Pencil",
+    "slug": "apple-pencil",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "ipads",
+    "priceXOF": 10000,
+    "description": "Gagnez en précision pour vos notes, schémas et dessins avec ce stylet tactile ergonomique.\n• Écriture fluide et réactive sur écran tactile\n• Prise en main légère et confortable pour de longues sessions\n• Idéal pour les études, le travail et la création numérique\n• Livré avec son coffret de rangement\nLivraison Partout à Dakar.",
+    "images": [
+      {
+        "url": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRkkMzOcHMS4RK3gU6dSkDFRhRtwK7zrH0B3sA7zpF9kj-ehg0GrnCA519RhGU",
+        "alt": "Apple Pencil",
+        "usagePermission": "restricted"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "couleur",
+        "label": "Blanc",
+        "swatch": "#f3f4f6",
+        "imageUrl": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRkkMzOcHMS4RK3gU6dSkDFRhRtwK7zrH0B3sA7zpF9kj-ehg0GrnCA519RhGU"
+      }
+    ],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[38].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[38].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[38].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[38].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[38].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[38].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[38].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  },
+  {
+    "sourceId": "41",
+    "name": "Câble USB-C 240W Charge Rapide & Support",
+    "slug": "cable-usb-c-240w-charge-rapide-et-support",
+    "sourceUrl": "https://www.cis-tech.store/produits.html",
+    "sourceVerifiedAt": "2026-12-09T23:03:12.405Z",
+    "category": "batterie externe et chargeurs",
+    "priceXOF": 6000,
+    "description": "Rechargez vos appareils à haute vitesse tout en gardant votre téléphone bien positionné grâce à ce câble USB-C 240W.\n• Puissance de charge rapide jusqu'à 240W\n• Support pliable intégré pratique pour regarder des vidéos ou travailler\n• Câble tressé résistant et connecteurs durables\n• Compatible smartphone, tablette et ordinateur portable USB-C\nLivraison Partout à Dakar.",
+    "images": [
+      {
+        "url": "https://i.pinimg.com/1200x/43/f1/f1/43f1f1658e470f0dd4c10983989357bb.jpg",
+        "alt": "Câble USB-C 240W Charge Rapide & Support",
+        "usagePermission": "restricted"
+      }
+    ],
+    "specifications": {},
+    "variants": [
+      {
+        "axis": "couleur",
+        "label": "Noir",
+        "swatch": "#1f2937",
+        "imageUrl": "https://i.pinimg.com/1200x/43/f1/f1/43f1f1658e470f0dd4c10983989357bb.jpg"
+      }
+    ],
+    "compatibility": [],
+    "availability": "unknown",
+    "warranty": null,
+    "verificationStatus": "observed",
+    "fieldProvenance": {
+      "name": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[39].name",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "priceXOF": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[39].price",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "category": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[39].category",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "description": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[39].description",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "images": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[39].image|variants[].image",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "variants": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[39].variants|models",
+        "observedAt": "2026-12-09T23:03:12.405Z"
+      },
+      "compatibility": {
+        "source": "https://www.cis-tech.store/config.js",
+        "path": "config.js PRODUCTS[39].models",
+        "observedAt": "2026-12-09T23:03:12.405Z",
+        "note": "Modèles proposés au choix par le vendeur ; compatibilité déclarée, non vérifiée."
+      },
+      "availability": {
+        "note": "Aucune disponibilité affichée par la source."
+      },
+      "warranty": {
+        "note": "Aucune garantie affichée par la source."
+      },
+      "specifications": {
+        "note": "Aucune caractéristique structurée publiée ; rien n'est déduit."
+      }
+    }
+  }
+]

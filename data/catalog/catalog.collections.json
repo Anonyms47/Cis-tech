@@ -1,0 +1,122 @@
+[
+  {
+    "label": "AirPods",
+    "category": "airpods",
+    "image": "https://www.cis-tech.store/Images/airpods%20pro2%20face.jpg",
+    "products": 5,
+    "provenance": {
+      "source": "https://www.cis-tech.store/config.js",
+      "path": "COLLECTIONS[0]",
+      "observedAt": "2026-12-09T23:03:12.405Z"
+    },
+    "localFile": "1a1c071d5d159076.jpg"
+  },
+  {
+    "label": "Casques",
+    "category": "casques",
+    "image": "https://www.cis-tech.store/Images/p9%20noir.png",
+    "products": 6,
+    "provenance": {
+      "source": "https://www.cis-tech.store/config.js",
+      "path": "COLLECTIONS[1]",
+      "observedAt": "2026-12-09T23:03:12.405Z"
+    },
+    "localFile": "b20ac04884393c3f.png"
+  },
+  {
+    "label": "Batterie externe et Chargeurs",
+    "category": "batterie externe et chargeurs",
+    "image": "https://www.cis-tech.store/Images/WhatsApp%20Image%202026-02-03%20at%2023.57.08.jpeg",
+    "products": 7,
+    "provenance": {
+      "source": "https://www.cis-tech.store/config.js",
+      "path": "COLLECTIONS[2]",
+      "observedAt": "2026-12-09T23:03:12.405Z"
+    },
+    "localFile": "489cf9dbdcd76710.jpg"
+  },
+  {
+    "label": "Lampe selfie",
+    "category": "led",
+    "image": "https://www.cis-tech.store/Images/led%20verticale.png",
+    "products": 3,
+    "provenance": {
+      "source": "https://www.cis-tech.store/config.js",
+      "path": "COLLECTIONS[3]",
+      "observedAt": "2026-12-09T23:03:12.405Z"
+    },
+    "localFile": "9c37ffebe3b2d743.png"
+  },
+  {
+    "label": "Accessoires",
+    "category": "accessoire",
+    "image": "https://www.cis-tech.store/Images/ventouse%20tel.jpg",
+    "products": 7,
+    "provenance": {
+      "source": "https://www.cis-tech.store/config.js",
+      "path": "COLLECTIONS[4]",
+      "observedAt": "2026-12-09T23:03:12.405Z"
+    },
+    "localFile": "43872b5c3ccaefe6.jpg"
+  },
+  {
+    "label": "Coques",
+    "category": "coque",
+    "image": "https://www.cis-tech.store/Images/coque%20porche.jpeg",
+    "products": 4,
+    "provenance": {
+      "source": "https://www.cis-tech.store/config.js",
+      "path": "COLLECTIONS[5]",
+      "observedAt": "2026-12-09T23:03:12.405Z"
+    },
+    "localFile": "958dcfc2d527edc9.jpg"
+  },
+  {
+    "label": "Accessoires Ipad",
+    "category": "ipads",
+    "image": "https://www.cis-tech.store/Images/clavier%20noir.png",
+    "products": 2,
+    "provenance": {
+      "source": "https://www.cis-tech.store/config.js",
+      "path": "COLLECTIONS[6]",
+      "observedAt": "2026-12-09T23:03:12.405Z"
+    },
+    "localFile": "66d96ed6dbf0dbe0.png"
+  },
+  {
+    "label": "Ventilos Portatifs",
+    "category": "ventilos",
+    "image": "https://www.cis-tech.store/Images/mini%20ventillo.png",
+    "products": 2,
+    "provenance": {
+      "source": "https://www.cis-tech.store/config.js",
+      "path": "COLLECTIONS[7]",
+      "observedAt": "2026-12-09T23:03:12.405Z"
+    },
+    "localFile": "e176eaebf7d82bdd.png"
+  },
+  {
+    "label": "Montres Connectées",
+    "category": "montres",
+    "image": "https://www.cis-tech.store/Images/apple%20watch.png",
+    "products": 1,
+    "provenance": {
+      "source": "https://www.cis-tech.store/config.js",
+      "path": "COLLECTIONS[8]",
+      "observedAt": "2026-12-09T23:03:12.405Z"
+    },
+    "localFile": "33b24a396361a975.png"
+  },
+  {
+    "label": "Trépieds",
+    "category": "trepieds",
+    "image": "https://www.cis-tech.store/Images/trepieds%201m70.png",
+    "products": 3,
+    "provenance": {
+      "source": "https://www.cis-tech.store/config.js",
+      "path": "COLLECTIONS[9]",
+      "observedAt": "2026-12-09T23:03:12.405Z"
+    },
+    "localFile": "bc2b61e80d6109ec.png"
+  }
+]

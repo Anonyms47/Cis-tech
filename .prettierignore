@@ -11,3 +11,5 @@ next-env.d.ts
 .venv-brand/
 docs/brand/verification/
 src/components/brand/brand-marks.generated.ts
+docs/master/
+data/catalog/
