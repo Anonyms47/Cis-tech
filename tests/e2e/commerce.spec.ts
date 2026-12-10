@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
+import { collectPageErrors } from "./support/page-errors";
+
 /**
  * Parcours d'achat de démonstration : tout est enregistré comme fictif, rien n'est
  * transmis (aucun numéro de CIS-TECH, aucun paiement réel).
@@ -28,8 +30,7 @@ async function expectNoA11yViolations(page: Page) {
 
 test.describe("commerce (démonstration)", () => {
   test("panier → commande invitée en 3 étapes → confirmation → suivi", async ({ page }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(e.message));
+    const errors = collectPageErrors(page);
 
     await openFirstProduct(page, "audio");
     await page.getByTestId("add-to-cart").click();
@@ -136,8 +137,7 @@ test.describe("parcours de découverte", () => {
   });
 
   test("collections, favoris et à propos répondent sans erreur", async ({ page }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(e.message));
+    const errors = collectPageErrors(page);
     await page.goto("/collections");
     await page.getByTestId("collections-grid").getByRole("link").first().click();
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

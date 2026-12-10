@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
+import { collectPageErrors } from "./support/page-errors";
+
 import { localEnv } from "./support/local-env";
 import {
   createDemoOrder,
@@ -18,8 +20,9 @@ import {
 
 async function expectNoA11yViolations(page: Page) {
   // Mesurer l'état stable, pas une transition de couleur en cours (WebKit, CI).
+  // `allSettled` : une transition interrompue (WebKit) rejette `finished` sans être une erreur.
   await page.evaluate(() =>
-    Promise.all(document.getAnimations().map((animation) => animation.finished)),
+    Promise.allSettled(document.getAnimations().map((animation) => animation.finished)),
   );
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
@@ -130,8 +133,7 @@ test.describe("console d'équipe — traitement", () => {
   test("une demande est confirmée, préparée puis remise au livreur ; historique tracé", async ({
     page,
   }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(e.message));
+    const errors = collectPageErrors(page);
     const order = await createDemoOrder();
     await loginAs(page, "commandes", `/admin/commandes/${order.number}`);
     await expect(page.getByRole("heading", { name: order.number })).toBeVisible();

@@ -186,3 +186,7 @@ Date UTC : 2026-12-10 | Commit de départ : `b3da627`.
   modifié par une réservation concurrente). Corrections : attente de la fin des animations
   avant l'analyse, article dédié par navigateur pour le test de stock (`pickIsolatedSku`).
   Local : E2E 112 réussis, 2 ignorés volontairement.
+- Sixième CI (`89eccb7`) : 4 jobs verts ; E2E 276 réussis, 2 instables, 1 échec, tous WebKit :
+  attente d'animation rejetée (`AbortError`, transition interrompue) et préchargements RSC
+  annulés signalés par WebKit comme exceptions de page. L'isolation du stock a fonctionné.
+  Corrections : D-047. Local : `pnpm check` (301 unitaires), E2E 112 réussis, 2 ignorés.
