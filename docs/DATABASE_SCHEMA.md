@@ -108,6 +108,9 @@ Projet de démonstration `cis-tech-demo` (D-041). Résultats observés :
 | Audit de sécurité Supabase                             | `get_advisors`                                                                             | 13 alertes → 9, toutes voulues (D-042)                                                                                                                      |
 | Audit de performance Supabase                          | `get_advisors`                                                                             | 7 clés étrangères indexées ; index « inutilisés » et politiques multiples : informatif sur une base vide                                                    |
 
+| Migrations `order_assignment` et `order_documents` (même jour, accord du 2026-12-10) | `apply_migration`, puis transaction annulée sous un compte authentifié sans rôle | RLS active sur `order_documents`, déclencheur d'immuabilité présent, axes `assignment`/`document` ; `order_document_issue`, `order_assign`, `order_assignees` et mise à jour directe de `assigned_to` refusés (42501) ; aucun document visible |
+| Nouvel audit de sécurité Supabase | `get_advisors` | 4 nouvelles alertes « fonction SECURITY DEFINER exécutable » (`order_assign`, `order_assignees`, `order_document_issue`, `order_document_void`) : voulues, chaque fonction vérifie la permission en premier (même motif que D-042) |
+
 Aucune donnée ne reste dans le projet après ces tests (transactions annulées).
 
 ## Vérifications restant à faire sur une vraie pile Supabase

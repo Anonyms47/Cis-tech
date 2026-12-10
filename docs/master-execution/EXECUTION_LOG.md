@@ -218,3 +218,9 @@ Date UTC : 2026-12-10 | Commit de départ : `3c86f8d`.
 - Résultats locaux : `pnpm check` (308 unitaires), `pnpm audit --prod` sans vulnérabilité,
   `pnpm test:db` tout réussi (80 : 33 assertions ; 38 tests d'intégration), E2E Chromium +
   Android 116 réussis, 2 ignorés volontairement ; PDF et panneau contrôlés à l'œil (390 px).
+- Neuvième CI (`7c2441e`) : **5 jobs verts**, E2E 289 réussis, 6 ignorés volontairement,
+  aucun test instable.
+- Projet Supabase `cis-tech-demo` : migrations `order_assignment` et `order_documents`
+  appliquées par MCP (accord de Drifty du 2026-12-10). Vérifié en transaction annulée : accès
+  refusés (42501) à un compte sans rôle, RLS et déclencheur présents. Audit de sécurité :
+  4 nouvelles alertes voulues (RPC à contrôle de permission interne). Aucune donnée créée.
