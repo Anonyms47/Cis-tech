@@ -3,7 +3,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { AdminNav, type AdminNavKey } from "@/components/admin/admin-nav";
+import { CommandPalette, SearchTrigger } from "@/components/admin/command-palette";
 import { Logo } from "@/components/brand/logo";
+import { shortcutsFor } from "@/features/admin-search/rules";
 import { countOrdersByQueue } from "@/features/orders/server/admin-orders";
 import { staffLogoutAction } from "@/features/staff/actions";
 import { requireStaffSession } from "@/server/auth/staff-page";
@@ -19,6 +21,10 @@ export default async function ConsoleLayout({ children }: { children: ReactNode 
     ? (await countOrdersByQueue(session.userId))["a-confirmer"]
     : 0;
   const badges = { orders: pending };
+  // Raccourcis filtrés ici, côté serveur : le navigateur ne reçoit que ceux autorisés.
+  const shortcuts = shortcutsFor(session.permissions).map(
+    ({ key, label, hint, href, keywords }) => ({ key, label, hint, href, keywords }),
+  );
 
   const account = (
     <div className="flex flex-col gap-3">
@@ -51,6 +57,7 @@ export default async function ConsoleLayout({ children }: { children: ReactNode 
           <Logo variant="symbol" height={32} />
           <span className="font-display text-sm tracking-[0.16em] uppercase">Control</span>
         </Link>
+        <SearchTrigger variant="sidebar" />
         <AdminNav items={items} badges={badges} variant="sidebar" />
         <div className="mt-auto flex flex-col gap-4 border-t border-line pt-4">
           <Link
@@ -73,14 +80,17 @@ export default async function ConsoleLayout({ children }: { children: ReactNode 
             <Logo variant="symbol" height={28} />
             <span className="font-display text-xs tracking-[0.16em] uppercase">Control</span>
           </Link>
-          <details className="relative">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-md px-3 text-sm font-medium text-fg-muted [&::-webkit-details-marker]:hidden">
-              {session.roleLabel}
-            </summary>
-            <div className="absolute right-0 mt-2 w-64 rounded-lg bg-surface p-4 shadow-lg">
-              {account}
-            </div>
-          </details>
+          <div className="flex items-center gap-1">
+            <SearchTrigger variant="header" />
+            <details className="relative">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-md px-3 text-sm font-medium text-fg-muted [&::-webkit-details-marker]:hidden">
+                {session.roleLabel}
+              </summary>
+              <div className="absolute right-0 mt-2 w-64 rounded-lg bg-surface p-4 shadow-lg">
+                {account}
+              </div>
+            </details>
+          </div>
         </header>
 
         <main id="contenu" tabIndex={-1} className="flex-1 pb-24 outline-none lg:pb-10">
@@ -89,6 +99,7 @@ export default async function ConsoleLayout({ children }: { children: ReactNode 
       </div>
 
       <AdminNav items={items} badges={badges} variant="bottom" />
+      <CommandPalette shortcuts={shortcuts} />
     </div>
   );
 }

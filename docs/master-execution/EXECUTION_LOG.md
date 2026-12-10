@@ -250,3 +250,23 @@ Date UTC : 2026-12-10 | Commit de départ : `6699ecd`.
   E2E Chromium + Android 120 réussis, 2 ignorés volontairement ; contrôle visuel à 1440 et
   390 px sans débordement ni erreur de console.
 - Non appliqué au projet Supabase de démonstration (accord à demander).
+
+## Entrée 11 — Recherche globale de la console (AD-01, D-050)
+
+Date UTC : 2026-12-10 | Commit de départ : `fea0f1e`.
+
+- `src/features/admin-search/` : règles partagées (raccourcis par permission, correspondance par
+  début de mot sans accents, validation), recherche serveur réutilisant les listes commandes et
+  catalogue sous l'identité de l'agent, Server Action `adminSearchAction` (règle `staffSearch`).
+- `src/components/admin/command-palette.tsx` : palette Ctrl/Cmd+K et bouton « Recherche globale »
+  (barre latérale, en-tête mobile), montée dans le layout de la console.
+- Défauts trouvés et corrigés : Échap dans le champ non vide l'effaçait au lieu de fermer la
+  palette ; « air » faisait remonter « Stock » (sous-chaîne de « inventaire ») ; le libellé
+  « Rechercher… » entrait en collision avec le bouton « Rechercher » de la page Stock (renommé
+  « Recherche globale »). Un test d'intégration supposait une commande préexistante : il crée
+  désormais sa commande fictive.
+- Résultats locaux : `pnpm check` (328 unitaires, aucun secret), `pnpm test:db` tout réussi
+  (45 tests d'intégration), E2E Chromium + Android 126 réussis, 2 ignorés volontairement ;
+  contrôle visuel à 1440 et 390 px sans erreur de console. Le débordement de 1 px mesuré sur
+  `/admin` en 1440 px existait avant ce travail ; aucun élément ne dépasse (arrondi sub-pixel).
+- Aucune migration ; rien à appliquer au projet Supabase de démonstration pour cette entrée.

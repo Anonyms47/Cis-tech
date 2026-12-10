@@ -101,6 +101,7 @@ hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMI
   `service_role` ; PDF servi par une route privée (session d'équipe vérifiée, RLS,
   `Cache-Control: private, no-store`, `X-Robots-Tag: noindex`, limitation de débit). Le PDF
   contient des données personnelles du client : il n'est jamais public ni mis en cache partagé.
+- **Recherche globale (D-050)** : Server Action limitée (`staffSearch`), validée par Zod, session relue en base ; chaque groupe de résultats exige sa permission de lecture et passe par RLS (une session falsifiée ne voit aucune commande, testé) ; raccourcis filtrés côté serveur ; terme recherché jamais journalisé.
 - **Catalogue (D-049)** : aucune écriture directe sur produits, variantes et coûts (droits
   retirés à `anon` et `authenticated`) ; création, modification, publication, variantes et
   coûts par fonctions `catalog_*` avec verrou de version ; coût d'achat lisible et modifiable

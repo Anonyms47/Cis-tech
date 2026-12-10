@@ -549,3 +549,61 @@ test.describe("console d'équipe — catalogue", () => {
     await expect(page.getByRole("heading", { name: "Accès non autorisé" })).toBeVisible();
   });
 });
+
+test.describe("console d'équipe — recherche globale", () => {
+  test("Ctrl+K : une commande retrouvée par son numéro s'ouvre au clavier", async ({ page }) => {
+    const order = await createDemoOrder();
+    await loginAs(page, "gestion", "/admin");
+    await page.keyboard.press("Control+K");
+    const dialog = page.getByRole("dialog", { name: "Recherche globale" });
+    await expect(dialog).toBeVisible();
+    const input = dialog.getByRole("combobox");
+    await expect(input).toBeFocused();
+    // Sans saisie : raccourcis filtrés par rôle, dont la vente rapide pour la gestion.
+    await expect(dialog.getByRole("option", { name: /Nouvelle vente rapide/ })).toBeVisible();
+
+    await input.fill(order.number);
+    const hit = dialog.getByRole("option", { name: new RegExp(order.number) });
+    await expect(hit).toBeVisible();
+    await expect(dialog.getByRole("status")).toHaveText("1 résultat.");
+    await expectNoA11yViolations(page);
+    await input.press("Enter");
+    await expect(page).toHaveURL(new RegExp(`/admin/commandes/${order.number}$`));
+    await expect(dialog).toBeHidden();
+  });
+
+  test("service client : raccourcis et résultats limités à ses droits ; Échap ferme", async ({
+    page,
+  }) => {
+    await loginAs(page, "service-client", "/admin");
+    await page
+      .getByRole("button", { name: /^Recherche globale/ })
+      .filter({ visible: true })
+      .first()
+      .click();
+    const dialog = page.getByRole("dialog", { name: "Recherche globale" });
+    const input = dialog.getByRole("combobox");
+    await expect(input).toBeFocused();
+    await expect(dialog.getByRole("option", { name: /Commandes/ }).first()).toBeVisible();
+    await expect(dialog.getByRole("option", { name: /Nouvelle vente rapide/ })).toHaveCount(0);
+    await expect(dialog.getByRole("option", { name: /Nouveau produit/ })).toHaveCount(0);
+    await expect(dialog.getByRole("option", { name: /^Stock/ })).toHaveCount(0);
+
+    await input.fill("airpods");
+    await expect(dialog.getByRole("group", { name: "Produits" })).toBeVisible();
+    await input.press("Escape");
+    await expect(dialog).toBeHidden();
+  });
+
+  test("rôle catalogue : aucune commande, même par numéro exact", async ({ page }) => {
+    const order = await createDemoOrder();
+    await loginAs(page, "catalogue", "/admin");
+    await page.keyboard.press("Control+K");
+    const dialog = page.getByRole("dialog", { name: "Recherche globale" });
+    await dialog.getByRole("combobox").fill(order.number);
+    await expect(
+      dialog.getByText(`Aucune commande ni aucun produit pour « ${order.number} ».`),
+    ).toBeVisible();
+    await expect(dialog.getByRole("group", { name: "Commandes" })).toHaveCount(0);
+  });
+});

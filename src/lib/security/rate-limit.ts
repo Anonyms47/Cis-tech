@@ -153,6 +153,8 @@ export const RATE_LIMIT_RULES = {
   staffLoginIp: { limit: 20, windowMs: 15 * 60_000, onStoreError: "deny" },
   /** Actions de la console d'équipe (transitions, ajustements) : anti-rafale. */
   staffAction: { limit: 60, windowMs: 60_000, onStoreError: "allow" },
+  /** Recherche globale de la console (Ctrl/Cmd+K) : frappe débouncée, plafond large. */
+  staffSearch: { limit: 120, windowMs: 60_000, onStoreError: "allow" },
   /** Rendu PDF des documents de commande (coût CPU) : par agent et par adresse. */
   documentRender: { limit: 30, windowMs: 60_000, onStoreError: "allow" },
   labTool: { limit: 20, windowMs: 60_000, onStoreError: "allow" },
