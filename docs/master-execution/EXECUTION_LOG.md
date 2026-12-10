@@ -158,3 +158,7 @@ Date UTC : 2026-12-10 | Commit de départ : `bca9e55`.
   resté actif servait un CSS périmé et faussait les tests ; arrêté, suite relancée : 108 réussis.
 - Troisième CI (`8cfd49e`) : 4 jobs verts ; E2E 265 réussis, 4 échecs WebKit (manifeste 401 :
   le chargeur de manifeste de WebKit ne répond pas au défi Basic Auth). Correction : D-045.
+- Quatrième CI (`144df08`) : **les 5 jobs réussis** (qualité, base de données, build, gitleaks,
+  E2E). E2E : 269 réussis, 6 ignorés volontairement (outil du laboratoire testé sur un seul
+  navigateur ; navigation clavier non testée sur mobile), sur Chromium, Firefox, WebKit, Android
+  simulé et iPhone simulé. BL-02 (sauf Edge), BL-03 et BL-04 levés.
