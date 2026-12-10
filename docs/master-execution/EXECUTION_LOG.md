@@ -196,3 +196,25 @@ Date UTC : 2026-12-10 | Commit de départ : `b3da627`.
   (iPhone). Corrections : attente de stabilité du rendu (hors animations infinies) et attente
   de la réponse serveur à chaque essai (D-047). Local : 112 réussis ; console répétée 3 fois :
   102 réussis, aucun échec.
+- Huitième CI (`3c86f8d`) : **5 jobs verts**, E2E 279 réussis, 6 ignorés volontairement,
+  aucun test instable.
+
+## Entrée 9 — Documents de commande (AD-05, D-048)
+
+Date UTC : 2026-12-10 | Commit de départ : `3c86f8d`.
+
+- Migration `20261210140000_order_documents.sql` : `order_documents` (immuable, RLS),
+  numérotation `private.document_sequences`, `order_document_issue` / `order_document_void`,
+  événements `document` masqués au client, paramètre `company.legal_identity` (NULL), purge de
+  démonstration étendue.
+- Rendu PDF serveur (pdfkit 0.21, nouvelle dépendance justifiée dans TECH_STACK) ; polices
+  statiques générées par `scripts/documents/build_pdf_fonts.py` (fontTools 4.69 installé dans
+  un environnement Python temporaire, hors projet) ; logo lu dans le lockup généré.
+- Défaut trouvé au contrôle visuel : espaces fines des montants absentes de la police (carrés
+  et coupures « 5 | 000 F CFA ») → conversion en espace insécable, test unitaire.
+- Une première assertion de purge échouait pour une raison extérieure aux documents (des
+  commandes non fictives des autres fichiers de test référencent des produits fictifs) ;
+  remplacée par la vérification directe du garde-fou et du corps de la purge.
+- Résultats locaux : `pnpm check` (308 unitaires), `pnpm audit --prod` sans vulnérabilité,
+  `pnpm test:db` tout réussi (80 : 33 assertions ; 38 tests d'intégration), E2E Chromium +
+  Android 116 réussis, 2 ignorés volontairement ; PDF et panneau contrôlés à l'œil (390 px).

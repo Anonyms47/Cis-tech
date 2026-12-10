@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   typedRoutes: true,
+  // pdfkit lit ses fichiers au démarrage : exécuté tel quel côté serveur, hors bundle.
+  serverExternalPackages: ["pdfkit"],
+  // Fichiers lus à l'exécution par la route des documents (D-048) : inclus dans le déploiement.
+  outputFileTracingIncludes: {
+    "/admin/documents/[numero]": [
+      "./src/server/documents/fonts/*.ttf",
+      "./public/brand/marks/horizontal-lockup-obsidian.svg",
+    ],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [360, 414, 640, 768, 1024, 1280, 1536, 1920],

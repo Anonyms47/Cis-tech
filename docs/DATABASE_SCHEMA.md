@@ -23,7 +23,7 @@ versionnées dans `supabase/migrations/`, toutes **appliquées et testées** (`p
 | Catalogue           | `brands`, `categories` (arbre), `products`, `product_variants`, `variant_costs`, `product_images`, `product_specs`, `collections`, `collection_products` |
 | Stocks              | `inventory_levels` (on_hand, reserved, available calculé), `stock_movements` (journal)                                                                   |
 | Clients & livraison | `customers` (invités possibles), `addresses` (repère/landmark), `delivery_zones`                                                                         |
-| Commandes           | `orders`, `order_items`, `order_status_history`, `payments`, `shipments`                                                                                 |
+| Commandes           | `orders`, `order_items`, `order_events`, `order_documents` (D-048), `order_status_history`, `payments`, `shipments`                                      |
 | Engagement          | `promotions`, `promo_codes`, `wishlist_items`, `return_requests`, `return_items`, `warranty_claims`                                                      |
 | Plateforme          | `settings`, `analytics_events`, `audit_log`                                                                                                              |
 
@@ -64,6 +64,9 @@ Choix notables :
   retours/garanties sur ses propres commandes, statut initial imposé.
 - **Équipe** : selon permissions (`private.has_permission`). Anti-escalade : nul ne modifie sa
   propre fiche `staff_members`.
+- **Documents (`order_documents`)** : lecture `orders.read` ; émission/annulation par
+  `order_document_issue` / `order_document_void` (`orders.manage`) ; immuables (déclencheur),
+  numérotation transactionnelle `private.document_sequences`.
 - **Aucune écriture client sur `orders`** : la création passera par une fonction serveur qui
   recalcule les prix depuis le catalogue (module « commande »).
 

@@ -297,6 +297,74 @@ test.describe("console d'équipe — affectation", () => {
   });
 });
 
+test.describe("console d'équipe — documents", () => {
+  test("bon de préparation émis après confirmation, PDF privé, annulation motivée", async ({
+    page,
+  }) => {
+    const order = await createDemoOrder();
+    await loginAs(page, "commandes", `/admin/commandes/${order.number}`);
+    const documents = page
+      .locator("section")
+      .filter({ has: page.getByRole("heading", { name: "Documents" }) });
+    await expect(
+      documents.getByText("Les documents sont disponibles une fois la commande confirmée."),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "Confirmer la commande" }).click();
+    await documents.getByRole("button", { name: "Émettre le bon de préparation" }).click();
+    await expect(documents.getByRole("status")).toContainText(
+      /Bon de préparation BP-\d{4}-\d{6} émis/,
+    );
+    const link = documents.getByRole("link", { name: /^Bon de préparation BP-/ });
+    await expect(link).toBeVisible();
+    await expect(
+      documents.getByRole("button", { name: "Émettre le reçu de paiement" }),
+    ).toHaveCount(0);
+    await expectNoA11yViolations(page);
+
+    // Le PDF est servi à l'agent connecté, jamais mis en cache ni indexé.
+    const href = await link.getAttribute("href");
+    const response = await page.request.get(href ?? "");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toBe("application/pdf");
+    expect(response.headers()["cache-control"]).toContain("no-store");
+    expect(response.headers()["x-robots-tag"]).toContain("noindex");
+    expect((await response.body()).subarray(0, 5).toString("latin1")).toBe("%PDF-");
+
+    // Émission répétée sans changement : même document.
+    await documents.getByRole("button", { name: "Mettre à jour le bon de préparation" }).click();
+    await expect(documents.getByRole("status")).toContainText("Déjà à jour");
+
+    await documents.getByRole("button", { name: /^Annuler BP-/ }).click();
+    const dialog = page.getByRole("dialog", { name: /^Annuler BP-/ });
+    await dialog.getByRole("button", { name: "Annuler le document" }).click();
+    await expect(dialog.getByRole("alert")).toContainText("Indiquez le motif");
+    await dialog.getByLabel("Motif (obligatoire)").fill("[DÉMO] Erreur de saisie");
+    await dialog.getByRole("button", { name: "Annuler le document" }).click();
+    await expect(documents.getByText("Annulé : [DÉMO] Erreur de saisie")).toBeVisible();
+    const history = page
+      .locator("section")
+      .filter({ has: page.getByRole("heading", { name: "Historique" }) });
+    await expect(history.getByText(/^Document BP-.* annulé$/)).toBeVisible();
+  });
+
+  test("accès au PDF : visiteur renvoyé à la connexion, rôle catalogue refusé", async ({
+    page,
+  }) => {
+    // Avant toute connexion : aucune session d'équipe dans ce contexte.
+    const anonymous = await page.request.get("/admin/documents/BP-2026-000001", {
+      maxRedirects: 0,
+    });
+    expect(anonymous.status()).toBe(307);
+    expect(anonymous.headers()["location"]).toContain("/admin/connexion");
+    expect(anonymous.headers()["cache-control"]).toContain("no-store");
+
+    await loginAs(page, "catalogue");
+    const refused = await page.request.get("/admin/documents/BP-2026-000001");
+    expect(refused.status()).toBe(403);
+  });
+});
+
 test.describe("console d'équipe — stock", () => {
   test("réception justifiée appliquée ; sortie au-delà du disponible refusée", async ({
     page,

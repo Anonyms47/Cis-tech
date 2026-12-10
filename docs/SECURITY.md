@@ -96,6 +96,11 @@ hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMI
 - **Commandes** : aucun `UPDATE` direct (même `assigned_to`, D-046) ; toute transition passe par
   `order_transition` et toute affectation par `order_assign`, avec verrou de version ; notes
   internes et affectations dans le journal d'événements, jamais visibles du client.
+- **Documents (D-048)** : lecture `orders.read`, émission et annulation `orders.manage` par
+  fonctions contrôlées ; aucune écriture directe, contenu figé et non modifiable même par
+  `service_role` ; PDF servi par une route privée (session d'équipe vérifiée, RLS,
+  `Cache-Control: private, no-store`, `X-Robots-Tag: noindex`, limitation de débit). Le PDF
+  contient des données personnelles du client : il n'est jamais public ni mis en cache partagé.
 - **Stock** : `adjust_stock` exige `inventory.adjust`, un motif, une note, une clé
   d'idempotence, et refuse d'entamer le stock réservé.
 - **Redirection après connexion** : chemins `/admin…` uniquement (pas de `//`, `\`,
