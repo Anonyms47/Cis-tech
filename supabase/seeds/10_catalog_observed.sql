@@ -89,10 +89,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('6ea6e3ad-cb0d-4529-ad85-771856d1614b', (select id from public.products where slug = 'airpods-4eme-generation'), 'CT-1-AIRPODS-4EME-GENERATION-01', 'Standard', '{}'::jsonb, 6000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('e72b3da1-8955-4a94-bb68-554b8350789b', (select id from public.products where slug = 'airpods-4eme-generation'), null,
-  'catalog/262f007427c9fa41.jpg', 'AirPods 4ème génération', 580, 580, 0, 'https://www.cis-tech.store/Images/pro4.jpg', 'unknown', '262f007427c9fa419f9018d27562adfbacbe1ca17ec9c026101064df941c441d')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/262f007427c9fa41.jpg', 'AirPods 4ème génération', 580, 580, 0, 'https://www.cis-tech.store/Images/pro4.jpg', 'unknown', '262f007427c9fa419f9018d27562adfbacbe1ca17ec9c026101064df941c441d', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [2] AirPods Pro 2
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -115,10 +115,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('b8574a49-a06b-438e-92ea-2ffbcd60d471', (select id from public.products where slug = 'airpods-pro-2'), 'CT-2-AIRPODS-PRO-2-01', 'Standard', '{}'::jsonb, 6000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('5c0d9312-7823-48f6-bf8d-67885b877b37', (select id from public.products where slug = 'airpods-pro-2'), null,
-  'catalog/1a1c071d5d159076.jpg', 'AirPods Pro 2', 1144, 1144, 0, 'https://www.cis-tech.store/Images/airpods%20pro2%20face.jpg', 'unknown', '1a1c071d5d1590764d346ec7493d50f3d2b02a93d43d76bd7bdc5dcb208fb1e8')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/1a1c071d5d159076.jpg', 'AirPods Pro 2', 1144, 1144, 0, 'https://www.cis-tech.store/Images/airpods%20pro2%20face.jpg', 'unknown', '1a1c071d5d1590764d346ec7493d50f3d2b02a93d43d76bd7bdc5dcb208fb1e8', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [3] AirPods Max
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -172,10 +172,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('f9282747-aef5-4dd7-872e-e456bf12504a', (select id from public.products where slug = 'airpods-3'), 'CT-4-AIRPODS-3-01', 'Standard', '{}'::jsonb, 5000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('68f708c2-dea9-47ed-9f01-717c45083d72', (select id from public.products where slug = 'airpods-3'), null,
-  'catalog/38d5c26580f21c34.jpg', 'AirPods 3', 1080, 1350, 0, 'https://www.cis-tech.store/Images/pod%203%20face.jpg', 'unknown', '38d5c26580f21c347ae5f9448a382b1dc9c13c062ac278bb964ebe1ed9b7905c')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/38d5c26580f21c34.jpg', 'AirPods 3', 1080, 1350, 0, 'https://www.cis-tech.store/Images/pod%203%20face.jpg', 'unknown', '38d5c26580f21c347ae5f9448a382b1dc9c13c062ac278bb964ebe1ed9b7905c', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [5] Casque Bose
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -207,18 +207,18 @@ on conflict (sku) do update set name = excluded.name, options = excluded.options
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('67fee73a-bde3-4d13-889a-6b58c6b87c7f', (select id from public.products where slug = 'casque-bose'), 'CT-5-CASQUE-BOSE-04', 'Bleu', '{"couleur":"Bleu"}'::jsonb, 8000, 3, false)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('b1db5f58-05c6-4af7-929f-185116508e1f', (select id from public.products where slug = 'casque-bose'), (select id from public.product_variants where sku = 'CT-5-CASQUE-BOSE-01'),
-  'catalog/77558042def24aa6.png', 'Casque Bose — Noir', 1080, 1350, 0, 'https://www.cis-tech.store/Images/casque%20bose%20noir.png', 'unknown', '77558042def24aa6b89e84d2aff098a7c7c2732b81811374f6d7842fa50a2552')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/77558042def24aa6.png', 'Casque Bose — Noir', 1080, 1350, 0, 'https://www.cis-tech.store/Images/casque%20bose%20noir.png', 'unknown', '77558042def24aa6b89e84d2aff098a7c7c2732b81811374f6d7842fa50a2552', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('af09e66c-ef37-434a-a0f5-ebc51ce8c6d6', (select id from public.products where slug = 'casque-bose'), (select id from public.product_variants where sku = 'CT-5-CASQUE-BOSE-02'),
-  'catalog/32fd8d89cf87c7bf.png', 'Casque Bose — Blanc', 1080, 1350, 1, 'https://www.cis-tech.store/Images/casque%20bose%20blanc.png', 'unknown', '32fd8d89cf87c7bf3defedb4f52791dec48f51539052bcb78e5709f6ad8f69fb')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/32fd8d89cf87c7bf.png', 'Casque Bose — Blanc', 1080, 1350, 1, 'https://www.cis-tech.store/Images/casque%20bose%20blanc.png', 'unknown', '32fd8d89cf87c7bf3defedb4f52791dec48f51539052bcb78e5709f6ad8f69fb', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('e40b98b8-b024-4125-bc74-f1a22a0d4e78', (select id from public.products where slug = 'casque-bose'), (select id from public.product_variants where sku = 'CT-5-CASQUE-BOSE-03'),
-  'catalog/c9e06f60411de140.png', 'Casque Bose — Rose', 1280, 1280, 2, 'https://www.cis-tech.store/Images/casque%20bose%20rose.png', 'unknown', 'c9e06f60411de140a5e5065ac274a9980be51247342f486fb401c9c73ad88547')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/c9e06f60411de140.png', 'Casque Bose — Rose', 1280, 1280, 2, 'https://www.cis-tech.store/Images/casque%20bose%20rose.png', 'unknown', 'c9e06f60411de140a5e5065ac274a9980be51247342f486fb401c9c73ad88547', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [7] Power Bank 10000mAh
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -240,10 +240,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('aa5265c8-38ca-433c-bc70-03c77359418e', (select id from public.products where slug = 'power-bank-10000mah'), 'CT-7-POWER-BANK-10000MAH-01', 'Standard', '{}'::jsonb, 5000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('5cf5602c-ade6-4812-b424-2fd811a39a52', (select id from public.products where slug = 'power-bank-10000mah'), null,
-  'catalog/1f8c8ebdaa86ee48.png', 'Power Bank 10000mAh', 1240, 1748, 0, 'https://www.cis-tech.store/Images/powerbank%2020000.png', 'unknown', '1f8c8ebdaa86ee485f1bcec423ed00f5827b1ed822e4daea48be772f71a2adbc')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/1f8c8ebdaa86ee48.png', 'Power Bank 10000mAh', 1240, 1748, 0, 'https://www.cis-tech.store/Images/powerbank%2020000.png', 'unknown', '1f8c8ebdaa86ee485f1bcec423ed00f5827b1ed822e4daea48be772f71a2adbc', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [6] Power Bank 20000mAh
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -265,10 +265,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('70710169-d04a-4c95-9a74-a372d9c0f7b0', (select id from public.products where slug = 'power-bank-20000mah'), 'CT-6-POWER-BANK-20000MAH-01', 'Standard', '{}'::jsonb, 7000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('f67d51bc-3cb6-4446-9546-44141e90cea3', (select id from public.products where slug = 'power-bank-20000mah'), null,
-  'catalog/1f8c8ebdaa86ee48.png', 'Power Bank 20000mAh', 1240, 1748, 0, 'https://www.cis-tech.store/Images/powerbank%2020000.png', 'unknown', '1f8c8ebdaa86ee485f1bcec423ed00f5827b1ed822e4daea48be772f71a2adbc')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/1f8c8ebdaa86ee48.png', 'Power Bank 20000mAh', 1240, 1748, 0, 'https://www.cis-tech.store/Images/powerbank%2020000.png', 'unknown', '1f8c8ebdaa86ee485f1bcec423ed00f5827b1ed822e4daea48be772f71a2adbc', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [8] Lampe LED Selfie
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -289,10 +289,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('e389e2fe-9021-4b9d-86a8-0f10975aeecc', (select id from public.products where slug = 'lampe-led-selfie'), 'CT-8-LAMPE-LED-SELFIE-01', 'Standard', '{}'::jsonb, 3500, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('7694c02d-9c0a-463e-bf09-cc47a31e759a', (select id from public.products where slug = 'lampe-led-selfie'), null,
-  'catalog/dba35ba720dde3a6.png', 'Lampe LED Selfie', 1080, 1350, 0, 'https://www.cis-tech.store/Images/led%20horizontal%20.png', 'unknown', 'dba35ba720dde3a6d3e048a3bf6083af2e38f9a932faeeab142edb78754e0382')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/dba35ba720dde3a6.png', 'Lampe LED Selfie', 1080, 1350, 0, 'https://www.cis-tech.store/Images/led%20horizontal%20.png', 'unknown', 'dba35ba720dde3a6d3e048a3bf6083af2e38f9a932faeeab142edb78754e0382', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [9] Mini Lumière LED RGB avec Pince — Éclairage Portable
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -315,10 +315,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('f00e37c8-82e3-4380-8e9b-434201facafb', (select id from public.products where slug = 'mini-lumiere-led-rgb-avec-pince-eclairage-portable'), 'CT-9-MINI-LUMIERE-LED-RGB-AVEC-PI-01', 'Standard', '{}'::jsonb, 5000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('e4d205e8-38dc-438c-b72b-2ab91d112743', (select id from public.products where slug = 'mini-lumiere-led-rgb-avec-pince-eclairage-portable'), null,
-  'catalog/9c37ffebe3b2d743.png', 'Mini Lumière LED RGB avec Pince — Éclairage Portable', 1080, 1350, 0, 'https://www.cis-tech.store/Images/led%20verticale.png', 'unknown', '9c37ffebe3b2d743ec559c801f3a84766b79edf2ff72e24b2f74f66116dfec1a')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/9c37ffebe3b2d743.png', 'Mini Lumière LED RGB avec Pince — Éclairage Portable', 1080, 1350, 0, 'https://www.cis-tech.store/Images/led%20verticale.png', 'unknown', '9c37ffebe3b2d743ec559c801f3a84766b79edf2ff72e24b2f74f66116dfec1a', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [26] Lampe LED Selfie Magnétique
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -344,14 +344,14 @@ on conflict (sku) do update set name = excluded.name, options = excluded.options
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('5f6fe3f3-ed0d-428f-9e1f-c89f3f515a77', (select id from public.products where slug = 'lampe-led-selfie-magnetique'), 'CT-26-LAMPE-LED-SELFIE-MAGNETIQUE-02', 'Noir', '{"couleur":"Noir"}'::jsonb, 7000, 1, false)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('26e28805-7671-481d-84f5-a21663f35a12', (select id from public.products where slug = 'lampe-led-selfie-magnetique'), (select id from public.product_variants where sku = 'CT-26-LAMPE-LED-SELFIE-MAGNETIQUE-02'),
-  'catalog/4dda24ac8664ea38.png', 'Lampe LED Selfie Magnétique', 1240, 1748, 0, 'https://www.cis-tech.store/Images/Lampe%20LED%20Selfie%20MagSafe%20noir.png', 'unknown', '4dda24ac8664ea38eeb264797dc0844ed282fc4f3405cda00ed6bef8c37287ef')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/4dda24ac8664ea38.png', 'Lampe LED Selfie Magnétique', 1240, 1748, 0, 'https://www.cis-tech.store/Images/Lampe%20LED%20Selfie%20MagSafe%20noir.png', 'unknown', '4dda24ac8664ea38eeb264797dc0844ed282fc4f3405cda00ed6bef8c37287ef', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('e91fa976-e873-4cef-8015-3d4fd8d9aa8d', (select id from public.products where slug = 'lampe-led-selfie-magnetique'), (select id from public.product_variants where sku = 'CT-26-LAMPE-LED-SELFIE-MAGNETIQUE-01'),
-  'catalog/b4800e7bff651fc6.png', 'Lampe LED Selfie Magnétique — Blanc', 1240, 1748, 1, 'https://www.cis-tech.store/Images/Lampe%20LED%20Selfie%20MagSafe%20blanche.png', 'unknown', 'b4800e7bff651fc6a7c4e0362d585b42d0429b1fc76ef01f1113a9aaeb31c03c')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/b4800e7bff651fc6.png', 'Lampe LED Selfie Magnétique — Blanc', 1240, 1748, 1, 'https://www.cis-tech.store/Images/Lampe%20LED%20Selfie%20MagSafe%20blanche.png', 'unknown', 'b4800e7bff651fc6a7c4e0362d585b42d0429b1fc76ef01f1113a9aaeb31c03c', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [10] Air Pods Pro 3
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -373,10 +373,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('28b3c0b8-30dd-486b-81be-996bf69370aa', (select id from public.products where slug = 'air-pods-pro-3'), 'CT-10-AIR-PODS-PRO-3-01', 'Standard', '{}'::jsonb, 7000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('7d9fd41b-6f61-4f68-a7e0-5e3d10abf862', (select id from public.products where slug = 'air-pods-pro-3'), null,
-  'catalog/faef6a710abe936d.png', 'Air Pods Pro 3', 1080, 1350, 0, 'https://www.cis-tech.store/Images/airpods%20pro3.png', 'unknown', 'faef6a710abe936d17094ec71d0a0aa48c74e013e1a4c28ebf485ba8331870b6')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/faef6a710abe936d.png', 'Air Pods Pro 3', 1080, 1350, 0, 'https://www.cis-tech.store/Images/airpods%20pro3.png', 'unknown', 'faef6a710abe936d17094ec71d0a0aa48c74e013e1a4c28ebf485ba8331870b6', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [11] Coque AirPods Pink Hearts
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -407,10 +407,10 @@ on conflict (sku) do update set name = excluded.name, options = excluded.options
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('8b2f3163-c3e9-4e25-bcb5-caf2eb49762e', (select id from public.products where slug = 'coque-airpods-pink-hearts'), 'CT-11-COQUE-AIRPODS-PINK-HEARTS-04', 'AirPods Pro 3', '{"modele":"AirPods Pro 3"}'::jsonb, 2000, 3, false)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('1d841468-2b85-45cf-858f-8a3adfa1aeee', (select id from public.products where slug = 'coque-airpods-pink-hearts'), null,
-  'catalog/86bbf3e1a10c5afe.jpg', 'Coque AirPods Pink Hearts', 1280, 1200, 0, 'https://www.cis-tech.store/Images/coque%20pink%20heart.jpeg', 'unknown', '86bbf3e1a10c5afeb20f3458d9894d59341f209763d7bc75ae3249f77b860800')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/86bbf3e1a10c5afe.jpg', 'Coque AirPods Pink Hearts', 1280, 1200, 0, 'https://www.cis-tech.store/Images/coque%20pink%20heart.jpeg', 'unknown', '86bbf3e1a10c5afeb20f3458d9894d59341f209763d7bc75ae3249f77b860800', 'scene')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 insert into public.product_compatibility (product_id, device_model_id, status, evidence, source_url)
 values ((select id from public.products where slug = 'coque-airpods-pink-hearts'), (select id from public.device_models where slug = 'airpods-3'), 'confirmed',
   'Modèle proposé au choix pour ce produit sur le site officiel (déclaration du vendeur, non testée).', 'https://www.cis-tech.store/produits.html')
@@ -457,10 +457,10 @@ on conflict (sku) do update set name = excluded.name, options = excluded.options
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('f2eb4389-1d0b-4657-929a-8791a6cd82df', (select id from public.products where slug = 'coque-airpods-don-t-touch-my-pods'), 'CT-12-COQUE-AIRPODS-DON-T-TOUCH-MY-04', 'AirPods Pro 3', '{"modele":"AirPods Pro 3"}'::jsonb, 2000, 3, false)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('f72715db-a733-4b95-9599-6b71ce60dd95', (select id from public.products where slug = 'coque-airpods-don-t-touch-my-pods'), null,
-  'catalog/6c654be779b1849f.jpg', 'Coque AirPods Don''t Touch My Pods', 1078, 1280, 0, 'https://www.cis-tech.store/Images/coque%20dont%20touch.jpeg', 'unknown', '6c654be779b1849f40e78bef745b7360f511cfa2de49f325e6deae0cc703c0ab')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/6c654be779b1849f.jpg', 'Coque AirPods Don''t Touch My Pods', 1078, 1280, 0, 'https://www.cis-tech.store/Images/coque%20dont%20touch.jpeg', 'unknown', '6c654be779b1849f40e78bef745b7360f511cfa2de49f325e6deae0cc703c0ab', 'scene')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 insert into public.product_compatibility (product_id, device_model_id, status, evidence, source_url)
 values ((select id from public.products where slug = 'coque-airpods-don-t-touch-my-pods'), (select id from public.device_models where slug = 'airpods-3'), 'confirmed',
   'Modèle proposé au choix pour ce produit sur le site officiel (déclaration du vendeur, non testée).', 'https://www.cis-tech.store/produits.html')
@@ -658,66 +658,66 @@ on conflict (sku) do update set name = excluded.name, options = excluded.options
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('4f8f1ba2-7352-4305-a8e0-c644edc52124', (select id from public.products where slug = 'ventouse-double-face'), 'CT-14-VENTOUSE-DOUBLE-FACE-14', 'Blanc', '{"couleur":"Blanc"}'::jsonb, 1000, 13, false)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('5fe8dd43-d2a9-4228-b997-a4888a121578', (select id from public.products where slug = 'ventouse-double-face'), null,
-  'catalog/43872b5c3ccaefe6.jpg', 'Ventouse Double Face', 736, 981, 0, 'https://www.cis-tech.store/Images/ventouse%20tel.jpg', 'unknown', '43872b5c3ccaefe6e8a89426baaa49db2fb758943626aef8df64db142743e659')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/43872b5c3ccaefe6.jpg', 'Ventouse Double Face', 736, 981, 0, 'https://www.cis-tech.store/Images/ventouse%20tel.jpg', 'unknown', '43872b5c3ccaefe6e8a89426baaa49db2fb758943626aef8df64db142743e659', 'scene')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('d8e1156c-b1ca-43fc-af7d-31c639d71d41', (select id from public.products where slug = 'ventouse-double-face'), (select id from public.product_variants where sku = 'CT-14-VENTOUSE-DOUBLE-FACE-01'),
-  'catalog/3215a382a238d7cb.png', 'Ventouse Double Face — Jaune', 1080, 1350, 1, 'https://www.cis-tech.store/Images/ventouse%20jaune.png', 'unknown', '3215a382a238d7cb6c1b21bb9fa13f3266e1761d9b4eca7b34a25488b6b0e54a')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/3215a382a238d7cb.png', 'Ventouse Double Face — Jaune', 1080, 1350, 1, 'https://www.cis-tech.store/Images/ventouse%20jaune.png', 'unknown', '3215a382a238d7cb6c1b21bb9fa13f3266e1761d9b4eca7b34a25488b6b0e54a', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('4f95057b-4b4d-4d77-993b-ac60e29421e6', (select id from public.products where slug = 'ventouse-double-face'), (select id from public.product_variants where sku = 'CT-14-VENTOUSE-DOUBLE-FACE-02'),
-  'catalog/c4c06be3887c645f.png', 'Ventouse Double Face — Orange', 1080, 1350, 2, 'https://www.cis-tech.store/Images/ventouse%20orange.png', 'unknown', 'c4c06be3887c645f888777407292973199422922c266cff891cac16945a345d5')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/c4c06be3887c645f.png', 'Ventouse Double Face — Orange', 1080, 1350, 2, 'https://www.cis-tech.store/Images/ventouse%20orange.png', 'unknown', 'c4c06be3887c645f888777407292973199422922c266cff891cac16945a345d5', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('be95d94e-fcce-4af8-8698-329915890890', (select id from public.products where slug = 'ventouse-double-face'), (select id from public.product_variants where sku = 'CT-14-VENTOUSE-DOUBLE-FACE-03'),
-  'catalog/107e05bdce3018f6.png', 'Ventouse Double Face — Bleu ciel', 1080, 1350, 3, 'https://www.cis-tech.store/Images/ventouse%20bleu%20clair.png', 'unknown', '107e05bdce3018f6cc5d40292ef2dc557998606dffb5573c8d7cd15e0c192d96')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/107e05bdce3018f6.png', 'Ventouse Double Face — Bleu ciel', 1080, 1350, 3, 'https://www.cis-tech.store/Images/ventouse%20bleu%20clair.png', 'unknown', '107e05bdce3018f6cc5d40292ef2dc557998606dffb5573c8d7cd15e0c192d96', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('bc09d98a-49f6-4687-b7ad-b8f352757ce4', (select id from public.products where slug = 'ventouse-double-face'), (select id from public.product_variants where sku = 'CT-14-VENTOUSE-DOUBLE-FACE-04'),
-  'catalog/bcc60d121f466ec2.png', 'Ventouse Double Face — Bleu foncé', 1080, 1350, 4, 'https://www.cis-tech.store/Images/ventouse%20bleu%20marine.png', 'unknown', 'bcc60d121f466ec23de76b0e4550ba77ef50172f78842616ead9784d0cb099e0')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/bcc60d121f466ec2.png', 'Ventouse Double Face — Bleu foncé', 1080, 1350, 4, 'https://www.cis-tech.store/Images/ventouse%20bleu%20marine.png', 'unknown', 'bcc60d121f466ec23de76b0e4550ba77ef50172f78842616ead9784d0cb099e0', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('6d626f55-4de8-424f-b3a9-cc3672bae12f', (select id from public.products where slug = 'ventouse-double-face'), (select id from public.product_variants where sku = 'CT-14-VENTOUSE-DOUBLE-FACE-05'),
-  'catalog/3b599838324c86c6.png', 'Ventouse Double Face — Lac vert', 1080, 1350, 5, 'https://www.cis-tech.store/Images/ventouse%20lac%20vert.png', 'unknown', '3b599838324c86c673cad7b8d8559cc7ad1b3337753299829bf0ca2576977e40')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/3b599838324c86c6.png', 'Ventouse Double Face — Lac vert', 1080, 1350, 5, 'https://www.cis-tech.store/Images/ventouse%20lac%20vert.png', 'unknown', '3b599838324c86c673cad7b8d8559cc7ad1b3337753299829bf0ca2576977e40', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('8c7631db-3493-4b19-b9b5-b0d8e7840733', (select id from public.products where slug = 'ventouse-double-face'), (select id from public.product_variants where sku = 'CT-14-VENTOUSE-DOUBLE-FACE-06'),
-  'catalog/7b39cc92d1d09435.png', 'Ventouse Double Face — Vert', 1080, 1350, 6, 'https://www.cis-tech.store/Images/ventouse%20vert.png', 'unknown', '7b39cc92d1d0943545d3b877968d8ea739117a6182206383963cc8521905e067')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/7b39cc92d1d09435.png', 'Ventouse Double Face — Vert', 1080, 1350, 6, 'https://www.cis-tech.store/Images/ventouse%20vert.png', 'unknown', '7b39cc92d1d0943545d3b877968d8ea739117a6182206383963cc8521905e067', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('b0c51572-9318-4563-947e-e2cd8f476c39', (select id from public.products where slug = 'ventouse-double-face'), (select id from public.product_variants where sku = 'CT-14-VENTOUSE-DOUBLE-FACE-07'),
-  'catalog/22ac86d9bdd708fc.png', 'Ventouse Double Face — Rose clair', 1080, 1350, 7, 'https://www.cis-tech.store/Images/rose%20clair.png', 'unknown', '22ac86d9bdd708fc7ad6a31eee63e8fe49180142aa85ca4cc6d5aafd4454e76a')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/22ac86d9bdd708fc.png', 'Ventouse Double Face — Rose clair', 1080, 1350, 7, 'https://www.cis-tech.store/Images/rose%20clair.png', 'unknown', '22ac86d9bdd708fc7ad6a31eee63e8fe49180142aa85ca4cc6d5aafd4454e76a', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('cdd2f23d-17d5-4c4b-bab5-720ad430dae4', (select id from public.products where slug = 'ventouse-double-face'), (select id from public.product_variants where sku = 'CT-14-VENTOUSE-DOUBLE-FACE-08'),
-  'catalog/7275f62a7e9bb93c.png', 'Ventouse Double Face — Rouge', 1080, 1350, 8, 'https://www.cis-tech.store/Images/ventouse%20rouge.png', 'unknown', '7275f62a7e9bb93c0daaf00f32ca04d94f6e023c276f42a1ce76e4ae9e2c0600')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/7275f62a7e9bb93c.png', 'Ventouse Double Face — Rouge', 1080, 1350, 8, 'https://www.cis-tech.store/Images/ventouse%20rouge.png', 'unknown', '7275f62a7e9bb93c0daaf00f32ca04d94f6e023c276f42a1ce76e4ae9e2c0600', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('391da9e0-82ad-472a-9d7b-da7c84431c01', (select id from public.products where slug = 'ventouse-double-face'), (select id from public.product_variants where sku = 'CT-14-VENTOUSE-DOUBLE-FACE-09'),
-  'catalog/c5b0a6ffa7e90c6e.png', 'Ventouse Double Face — Rose foncé', 1080, 1350, 9, 'https://www.cis-tech.store/Images/ventouse%20rose%20fonc%C3%A9.png', 'unknown', 'c5b0a6ffa7e90c6e497404a72a18b8cb05473e84cdb42623c6922e443e8322bd')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/c5b0a6ffa7e90c6e.png', 'Ventouse Double Face — Rose foncé', 1080, 1350, 9, 'https://www.cis-tech.store/Images/ventouse%20rose%20fonc%C3%A9.png', 'unknown', 'c5b0a6ffa7e90c6e497404a72a18b8cb05473e84cdb42623c6922e443e8322bd', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('3910e17c-89f2-4371-ab5b-24fcb28bb9ac', (select id from public.products where slug = 'ventouse-double-face'), (select id from public.product_variants where sku = 'CT-14-VENTOUSE-DOUBLE-FACE-10'),
-  'catalog/2c9100259e428b06.png', 'Ventouse Double Face — Transparent', 1080, 1350, 10, 'https://www.cis-tech.store/Images/ventouse%20transparent.png', 'unknown', '2c9100259e428b06706a78c02c86192cb66f0dbdf21c8305fcb5663e4a215b14')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/2c9100259e428b06.png', 'Ventouse Double Face — Transparent', 1080, 1350, 10, 'https://www.cis-tech.store/Images/ventouse%20transparent.png', 'unknown', '2c9100259e428b06706a78c02c86192cb66f0dbdf21c8305fcb5663e4a215b14', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('7366e28f-fb04-4850-a9f7-1c25b8d8894e', (select id from public.products where slug = 'ventouse-double-face'), (select id from public.product_variants where sku = 'CT-14-VENTOUSE-DOUBLE-FACE-11'),
-  'catalog/dc8e8494c5436621.png', 'Ventouse Double Face — Gris clair', 1080, 1350, 11, 'https://www.cis-tech.store/Images/ventouse%20gris%20clair.png', 'unknown', 'dc8e8494c543662102be9578315679f3c226f590f168a7cb1925454a5e0acb76')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/dc8e8494c5436621.png', 'Ventouse Double Face — Gris clair', 1080, 1350, 11, 'https://www.cis-tech.store/Images/ventouse%20gris%20clair.png', 'unknown', 'dc8e8494c543662102be9578315679f3c226f590f168a7cb1925454a5e0acb76', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('fb8d1e53-fee3-414e-a850-988baec5dc4f', (select id from public.products where slug = 'ventouse-double-face'), (select id from public.product_variants where sku = 'CT-14-VENTOUSE-DOUBLE-FACE-12'),
-  'catalog/56c998db853cb859.png', 'Ventouse Double Face — Purple', 1080, 1350, 12, 'https://www.cis-tech.store/Images/ventouse%20purple.png', 'unknown', '56c998db853cb859eeea4df73168f7709fa81c66c1cf0c0c497e20fed232305b')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/56c998db853cb859.png', 'Ventouse Double Face — Purple', 1080, 1350, 12, 'https://www.cis-tech.store/Images/ventouse%20purple.png', 'unknown', '56c998db853cb859eeea4df73168f7709fa81c66c1cf0c0c497e20fed232305b', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('e19770cd-5c2b-42a5-ab72-111496142266', (select id from public.products where slug = 'ventouse-double-face'), (select id from public.product_variants where sku = 'CT-14-VENTOUSE-DOUBLE-FACE-13'),
-  'catalog/3456a923a9bd8ac1.png', 'Ventouse Double Face — Noir', 1080, 1350, 13, 'https://www.cis-tech.store/Images/ventouse%20noir.png', 'unknown', '3456a923a9bd8ac1bd75e53e729959f45919868bbea36624f1fa74056e6e5df6')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/3456a923a9bd8ac1.png', 'Ventouse Double Face — Noir', 1080, 1350, 13, 'https://www.cis-tech.store/Images/ventouse%20noir.png', 'unknown', '3456a923a9bd8ac1bd75e53e729959f45919868bbea36624f1fa74056e6e5df6', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('3212110e-3389-4c3a-a9f0-2baca286b312', (select id from public.products where slug = 'ventouse-double-face'), (select id from public.product_variants where sku = 'CT-14-VENTOUSE-DOUBLE-FACE-14'),
-  'catalog/55ae3185ba27a3cc.png', 'Ventouse Double Face — Blanc', 1080, 1350, 14, 'https://www.cis-tech.store/Images/ventouse%20blanc.png', 'unknown', '55ae3185ba27a3cc4e8a402d3c444399a02ea486b7d6bf75c99ed3c2c4d52ef1')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/55ae3185ba27a3cc.png', 'Ventouse Double Face — Blanc', 1080, 1350, 14, 'https://www.cis-tech.store/Images/ventouse%20blanc.png', 'unknown', '55ae3185ba27a3cc4e8a402d3c444399a02ea486b7d6bf75c99ed3c2c4d52ef1', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [15] Support Téléphone Voiture
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -740,10 +740,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('cbf903f0-9ec6-4ff7-9f0c-36eede42285b', (select id from public.products where slug = 'support-telephone-voiture'), 'CT-15-SUPPORT-TELEPHONE-VOITURE-01', 'Standard', '{}'::jsonb, 3500, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('141489cc-2952-4936-b6af-e4b85f67cb07', (select id from public.products where slug = 'support-telephone-voiture'), null,
-  'catalog/48bf6f7a45acf804.png', 'Support Téléphone Voiture', 1240, 1748, 0, 'https://www.cis-tech.store/Images/support%20telephone.png', 'unknown', '48bf6f7a45acf804cc27c7f154e50dc5f2167f9482087e0c2e85be0d6b5bcdb7')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/48bf6f7a45acf804.png', 'Support Téléphone Voiture', 1240, 1748, 0, 'https://www.cis-tech.store/Images/support%20telephone.png', 'unknown', '48bf6f7a45acf804cc27c7f154e50dc5f2167f9482087e0c2e85be0d6b5bcdb7', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [16] Micro Cravate Sans Fil
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -766,10 +766,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('7f5e1cd5-4d7e-4d8b-a00d-e65a5a4a31fd', (select id from public.products where slug = 'micro-cravate-sans-fil'), 'CT-16-MICRO-CRAVATE-SANS-FIL-01', 'Standard', '{}'::jsonb, 7000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('ad984e0c-83e9-4fbd-b4ec-02914830e325', (select id from public.products where slug = 'micro-cravate-sans-fil'), null,
-  'catalog/dc261d11470a8bd0.jpg', 'Micro Cravate Sans Fil', 1240, 1748, 0, 'https://www.cis-tech.store/Images/micro%20cravate.jpg', 'unknown', 'dc261d11470a8bd03949ab25d4ce5b2b300a5874d19f9399c692fd57baa6bf9a')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/dc261d11470a8bd0.jpg', 'Micro Cravate Sans Fil', 1240, 1748, 0, 'https://www.cis-tech.store/Images/micro%20cravate.jpg', 'unknown', 'dc261d11470a8bd03949ab25d4ce5b2b300a5874d19f9399c692fd57baa6bf9a', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [17] Support Ordinateur
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -792,10 +792,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('1ab5efa0-40da-43b4-ae87-38e6d549c95a', (select id from public.products where slug = 'support-ordinateur'), 'CT-17-SUPPORT-ORDINATEUR-01', 'Standard', '{}'::jsonb, 5000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('72c912d8-436c-4606-aa46-838d15a92f96', (select id from public.products where slug = 'support-ordinateur'), null,
-  'catalog/84bb94c1a27706bf.png', 'Support Ordinateur', 1240, 1748, 0, 'https://www.cis-tech.store/Images/support%20pc.png', 'unknown', '84bb94c1a27706bf5d4cd4518b59a49a4f4b48166825d707e718ac7303fa6381')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/84bb94c1a27706bf.png', 'Support Ordinateur', 1240, 1748, 0, 'https://www.cis-tech.store/Images/support%20pc.png', 'unknown', '84bb94c1a27706bf5d4cd4518b59a49a4f4b48166825d707e718ac7303fa6381', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [18] Mini Ventilateur
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -818,14 +818,14 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('b30760f1-736d-4799-b02d-f2ee0628222a', (select id from public.products where slug = 'mini-ventilateur'), 'CT-18-MINI-VENTILATEUR-01', 'Noir', '{"couleur":"Noir"}'::jsonb, 5000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('89833261-aa2e-462c-8bd7-0b8a54d66dd3', (select id from public.products where slug = 'mini-ventilateur'), null,
-  'catalog/e176eaebf7d82bdd.png', 'Mini Ventilateur', 1240, 1748, 0, 'https://www.cis-tech.store/Images/mini%20ventillo.png', 'unknown', 'e176eaebf7d82bdd7df33cf1218ba0ece60b63b1d96f10a800fab12d784c0f5b')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/e176eaebf7d82bdd.png', 'Mini Ventilateur', 1240, 1748, 0, 'https://www.cis-tech.store/Images/mini%20ventillo.png', 'unknown', 'e176eaebf7d82bdd7df33cf1218ba0ece60b63b1d96f10a800fab12d784c0f5b', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('6e3e5a33-29e2-46c3-b797-4d709a016258', (select id from public.products where slug = 'mini-ventilateur'), (select id from public.product_variants where sku = 'CT-18-MINI-VENTILATEUR-01'),
-  'catalog/c69d29a164e1a151.png', 'Mini Ventilateur — Noir', 1240, 1748, 1, 'https://www.cis-tech.store/Images/ventillo%20noir.png', 'unknown', 'c69d29a164e1a151b68545538a6c062c4bb71faf1dd375c0bc522038a7d4d7fd')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/c69d29a164e1a151.png', 'Mini Ventilateur — Noir', 1240, 1748, 1, 'https://www.cis-tech.store/Images/ventillo%20noir.png', 'unknown', 'c69d29a164e1a151b68545538a6c062c4bb71faf1dd375c0bc522038a7d4d7fd', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [19] Trépied Téléphone 1700mm
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -848,10 +848,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('b71a137c-4d0a-4a90-aa56-5d7eb5b5eb4e', (select id from public.products where slug = 'trepied-telephone-1700mm'), 'CT-19-TREPIED-TELEPHONE-1700MM-01', 'Standard', '{}'::jsonb, 6000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('571c23e5-1491-4faa-a021-8f01b88b84d2', (select id from public.products where slug = 'trepied-telephone-1700mm'), null,
-  'catalog/bc2b61e80d6109ec.png', 'Trépied Téléphone 1700mm', 1080, 1350, 0, 'https://www.cis-tech.store/Images/trepieds%201m70.png', 'unknown', 'bc2b61e80d6109ec543bbaea09e1f8ee04a8ac26a4eca1b8a7ab375133a76702')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/bc2b61e80d6109ec.png', 'Trépied Téléphone 1700mm', 1080, 1350, 0, 'https://www.cis-tech.store/Images/trepieds%201m70.png', 'unknown', 'bc2b61e80d6109ec543bbaea09e1f8ee04a8ac26a4eca1b8a7ab375133a76702', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [20] Trepieds Portable & Stabilisateur
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -875,10 +875,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('951f87d7-3312-4593-88a9-0dd092276997', (select id from public.products where slug = 'trepieds-portable-et-stabilisateur'), 'CT-20-TREPIEDS-PORTABLE-ET-STABILI-01', 'Standard', '{}'::jsonb, 5000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('52453024-3ddb-4859-a3d9-9077c5186f5a', (select id from public.products where slug = 'trepieds-portable-et-stabilisateur'), null,
-  'catalog/b7216ca027dc80e2.png', 'Trepieds Portable & Stabilisateur', 1240, 1748, 0, 'https://www.cis-tech.store/Images/trepied%20portable%20&%20stabilisateur.png', 'unknown', 'b7216ca027dc80e2b8e8df72af39931fad9550bbb67146d8b6ecfb1064192d68')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/b7216ca027dc80e2.png', 'Trepieds Portable & Stabilisateur', 1240, 1748, 0, 'https://www.cis-tech.store/Images/trepied%20portable%20&%20stabilisateur.png', 'unknown', 'b7216ca027dc80e2b8e8df72af39931fad9550bbb67146d8b6ecfb1064192d68', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [21] AirPods 2
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -900,10 +900,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('122bdc48-ad86-48dd-ba86-0ab23dd44d41', (select id from public.products where slug = 'airpods-2'), 'CT-21-AIRPODS-2-01', 'Standard', '{}'::jsonb, 5000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('94a30852-d42a-4c04-a460-4a3355f4e972', (select id from public.products where slug = 'airpods-2'), null,
-  'catalog/237c87956528fcc6.png', 'AirPods 2', 1240, 1748, 0, 'https://www.cis-tech.store/Images/airpod%202.png', 'unknown', '237c87956528fcc6c38833a654da7465a760e5c76675779a74fbebf43e145f1f')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/237c87956528fcc6.png', 'AirPods 2', 1240, 1748, 0, 'https://www.cis-tech.store/Images/airpod%202.png', 'unknown', '237c87956528fcc6c38833a654da7465a760e5c76675779a74fbebf43e145f1f', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [25] Chargeur iPhone Lightning
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -926,10 +926,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('99d16e54-e94c-42d4-b7e4-17891e83cbac', (select id from public.products where slug = 'chargeur-iphone-lightning'), 'CT-25-CHARGEUR-IPHONE-LIGHTNING-01', 'Standard', '{}'::jsonb, 5000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('293e2f81-249a-4285-ab7b-db12d27eb57a', (select id from public.products where slug = 'chargeur-iphone-lightning'), null,
-  'catalog/6e9bcde62f057e60.png', 'Chargeur iPhone Lightning', 1240, 1748, 0, 'https://www.cis-tech.store/Images/chargeur%20lightning.png', 'unknown', '6e9bcde62f057e60a05fefd734c46a3b58387d833608c6ec172fe9577b4ed635')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/6e9bcde62f057e60.png', 'Chargeur iPhone Lightning', 1240, 1748, 0, 'https://www.cis-tech.store/Images/chargeur%20lightning.png', 'unknown', '6e9bcde62f057e60a05fefd734c46a3b58387d833608c6ec172fe9577b4ed635', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [26] Chargeur iPhone USB-C
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -952,10 +952,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('dda32e82-64b1-47f4-86ed-4fb27dcd02ae', (select id from public.products where slug = 'chargeur-iphone-usb-c'), 'CT-26-CHARGEUR-IPHONE-USB-C-01', 'Standard', '{}'::jsonb, 5000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('36d2a57a-c77f-4c48-a4a3-277711183d81', (select id from public.products where slug = 'chargeur-iphone-usb-c'), null,
-  'catalog/a8cea7eb83dc986e.png', 'Chargeur iPhone USB-C', 1240, 1748, 0, 'https://www.cis-tech.store/Images/chargeur%20ubc.png', 'unknown', 'a8cea7eb83dc986e7b47f1b4d0416d15a55af374ca2ce374037915be38034e6c')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/a8cea7eb83dc986e.png', 'Chargeur iPhone USB-C', 1240, 1748, 0, 'https://www.cis-tech.store/Images/chargeur%20ubc.png', 'unknown', 'a8cea7eb83dc986e7b47f1b4d0416d15a55af374ca2ce374037915be38034e6c', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [27] Set Complet Magic Keyboard, Souris & Apple Pencil
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -982,14 +982,14 @@ on conflict (sku) do update set name = excluded.name, options = excluded.options
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('9886e454-6d55-4a21-85a1-6f34fe2d0b99', (select id from public.products where slug = 'set-complet-magic-keyboard-souris-et-apple-pencil'), 'CT-27-SET-COMPLET-MAGIC-KEYBOARD-S-02', 'Blanc', '{"couleur":"Blanc"}'::jsonb, 50000, 1, false)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('f27db884-444a-4f92-a1de-15ef82f81a91', (select id from public.products where slug = 'set-complet-magic-keyboard-souris-et-apple-pencil'), (select id from public.product_variants where sku = 'CT-27-SET-COMPLET-MAGIC-KEYBOARD-S-01'),
-  'catalog/66d96ed6dbf0dbe0.png', 'Set Complet Magic Keyboard, Souris & Apple Pencil', 1240, 1748, 0, 'https://www.cis-tech.store/Images/clavier%20noir.png', 'unknown', '66d96ed6dbf0dbe05821b2af4e8c356ee3f638253d7150bead8a82919fd72f05')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/66d96ed6dbf0dbe0.png', 'Set Complet Magic Keyboard, Souris & Apple Pencil', 1240, 1748, 0, 'https://www.cis-tech.store/Images/clavier%20noir.png', 'unknown', '66d96ed6dbf0dbe05821b2af4e8c356ee3f638253d7150bead8a82919fd72f05', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('339cde34-ae71-4ac8-9d41-b381b5f7646a', (select id from public.products where slug = 'set-complet-magic-keyboard-souris-et-apple-pencil'), (select id from public.product_variants where sku = 'CT-27-SET-COMPLET-MAGIC-KEYBOARD-S-02'),
-  'catalog/2450bdc623fe832f.png', 'Set Complet Magic Keyboard, Souris & Apple Pencil — Blanc', 1240, 1748, 1, 'https://www.cis-tech.store/Images/clavier%20blanc.png', 'unknown', '2450bdc623fe832f31270976df6e811ced4b65e19eafc28064447ba6f5a159e0')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/2450bdc623fe832f.png', 'Set Complet Magic Keyboard, Souris & Apple Pencil — Blanc', 1240, 1748, 1, 'https://www.cis-tech.store/Images/clavier%20blanc.png', 'unknown', '2450bdc623fe832f31270976df6e811ced4b65e19eafc28064447ba6f5a159e0', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [28] Coque iPhone Noire — Range Rover
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -1011,10 +1011,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('21495d80-895b-41e7-bc40-5ba34bbc110d', (select id from public.products where slug = 'coque-iphone-noire-range-rover'), 'CT-28-COQUE-IPHONE-NOIRE-RANGE-ROV-01', 'Standard', '{}'::jsonb, 2000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('82643424-b937-4760-8879-e2538bcdca4e', (select id from public.products where slug = 'coque-iphone-noire-range-rover'), null,
-  'catalog/99976eb7275373df.jpg', 'Coque iPhone Noire — Range Rover', 1280, 1260, 0, 'https://www.cis-tech.store/Images/coque%20range%20rover.jpeg', 'unknown', '99976eb7275373df8209e570b6f0ae5662c1b09cb4469a2cff097bb7957c4e33')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/99976eb7275373df.jpg', 'Coque iPhone Noire — Range Rover', 1280, 1260, 0, 'https://www.cis-tech.store/Images/coque%20range%20rover.jpeg', 'unknown', '99976eb7275373df8209e570b6f0ae5662c1b09cb4469a2cff097bb7957c4e33', 'scene')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [29] Coque iPhone Transparente — Porshe
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -1036,10 +1036,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('4f92753c-6445-48e5-b555-8c4ee03b60a5', (select id from public.products where slug = 'coque-iphone-transparente-porshe'), 'CT-29-COQUE-IPHONE-TRANSPARENTE-PO-01', 'Standard', '{}'::jsonb, 2000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('899db973-ab58-4a32-aa20-a098698c3398', (select id from public.products where slug = 'coque-iphone-transparente-porshe'), null,
-  'catalog/958dcfc2d527edc9.jpg', 'Coque iPhone Transparente — Porshe', 1276, 1280, 0, 'https://www.cis-tech.store/Images/coque%20porche.jpeg', 'unknown', '958dcfc2d527edc9e1b942ea1bafc3414e20cd2cbd5dc184188fdcfdf828491b')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/958dcfc2d527edc9.jpg', 'Coque iPhone Transparente — Porshe', 1276, 1280, 0, 'https://www.cis-tech.store/Images/coque%20porche.jpeg', 'unknown', '958dcfc2d527edc9e1b942ea1bafc3414e20cd2cbd5dc184188fdcfdf828491b', 'scene')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [30] Coque iPhone Be You — Rose
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -1061,10 +1061,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('a42eb0a8-2097-4b8a-a203-3c5de5e2fe66', (select id from public.products where slug = 'coque-iphone-be-you-rose'), 'CT-30-COQUE-IPHONE-BE-YOU-ROSE-01', 'Standard', '{}'::jsonb, 2000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('4e77da54-91de-4bce-b4f4-53e7232c8c7e', (select id from public.products where slug = 'coque-iphone-be-you-rose'), null,
-  'catalog/c1874507bb9a9c7d.jpg', 'Coque iPhone Be You — Rose', 1280, 1270, 0, 'https://www.cis-tech.store/Images/coque%20be%20you%20rose.jpeg', 'unknown', 'c1874507bb9a9c7decb5737e179745df6a1c0391ebdc53df495577f116c2dfcd')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/c1874507bb9a9c7d.jpg', 'Coque iPhone Be You — Rose', 1280, 1270, 0, 'https://www.cis-tech.store/Images/coque%20be%20you%20rose.jpeg', 'unknown', 'c1874507bb9a9c7decb5737e179745df6a1c0391ebdc53df495577f116c2dfcd', 'scene')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [30] Coque iPhone Be You — Argentée
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -1086,10 +1086,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('6a58387d-dd02-4011-9756-67b35c8a91a7', (select id from public.products where slug = 'coque-iphone-be-you-argentee'), 'CT-30-COQUE-IPHONE-BE-YOU-ARGENTEE-01', 'Standard', '{}'::jsonb, 2000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('698d5113-597f-46c7-8079-c501a1856593', (select id from public.products where slug = 'coque-iphone-be-you-argentee'), null,
-  'catalog/58a25cc1e57b63a4.jpg', 'Coque iPhone Be You — Argentée', 1280, 1264, 0, 'https://www.cis-tech.store/Images/coque%20be%20you%20gris.jpeg', 'unknown', '58a25cc1e57b63a498120ed9cf3117a5b210e8a669e44359087d37e4c944ca21')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/58a25cc1e57b63a4.jpg', 'Coque iPhone Be You — Argentée', 1280, 1264, 0, 'https://www.cis-tech.store/Images/coque%20be%20you%20gris.jpeg', 'unknown', '58a25cc1e57b63a498120ed9cf3117a5b210e8a669e44359087d37e4c944ca21', 'scene')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [31] Casque P9
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -1141,10 +1141,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('7e1df04f-67df-4075-b464-f2f3642f3075', (select id from public.products where slug = 'power-bank-magsafe'), 'CT-32-POWER-BANK-MAGSAFE-01', 'Standard', '{}'::jsonb, 8000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('18d01929-3ae2-421a-8139-4b8c96f459dd', (select id from public.products where slug = 'power-bank-magsafe'), null,
-  'catalog/7ae73c6434f5ebb2.png', 'Power Bank MagSafe', 1240, 1748, 0, 'https://www.cis-tech.store/Images/powerbank%20magsafe.png', 'unknown', '7ae73c6434f5ebb2d37e9ad5b98acf417cb3af04f186192ab3369625ebd4c843')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/7ae73c6434f5ebb2.png', 'Power Bank MagSafe', 1240, 1748, 0, 'https://www.cis-tech.store/Images/powerbank%20magsafe.png', 'unknown', '7ae73c6434f5ebb2d37e9ad5b98acf417cb3af04f186192ab3369625ebd4c843', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [33] Chargeur Rapide pour Voiture
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -1166,10 +1166,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('d64bf03d-0fe1-4764-81b3-9037a4505954', (select id from public.products where slug = 'chargeur-rapide-pour-voiture'), 'CT-33-CHARGEUR-RAPIDE-POUR-VOITURE-01', 'Standard', '{}'::jsonb, 5000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('8b10153f-8e0e-4824-ac45-38bfc4a0f8db', (select id from public.products where slug = 'chargeur-rapide-pour-voiture'), null,
-  'catalog/88dea826f22e65b4.png', 'Chargeur Rapide pour Voiture', 1240, 1748, 0, 'https://www.cis-tech.store/Images/chargeur%20voiture.png', 'unknown', '88dea826f22e65b4f3d8fc8851bf5394064f62e1c89f19af1c2bdcb7a179f719')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/88dea826f22e65b4.png', 'Chargeur Rapide pour Voiture', 1240, 1748, 0, 'https://www.cis-tech.store/Images/chargeur%20voiture.png', 'unknown', '88dea826f22e65b4f3d8fc8851bf5394064f62e1c89f19af1c2bdcb7a179f719', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [34] Trépieds avec led (1m70)
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -1192,10 +1192,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('a1b2a3c6-e200-4390-a983-77e81b3858d2', (select id from public.products where slug = 'trepieds-avec-led-1m70'), 'CT-34-TREPIEDS-AVEC-LED-1M70-01', 'Standard', '{}'::jsonb, 7000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('43e5d4ef-554e-46d0-86ee-ca8628b79bf3', (select id from public.products where slug = 'trepieds-avec-led-1m70'), null,
-  'catalog/291104603198d39d.png', 'Trépieds avec led (1m70)', 1080, 1350, 0, 'https://www.cis-tech.store/Images/trepieds%20led.png', 'unknown', '291104603198d39d1f4ca7f6c1ad65169ae8cd6da7c5bf1d03e4ca6a634d739d')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/291104603198d39d.png', 'Trépieds avec led (1m70)', 1080, 1350, 0, 'https://www.cis-tech.store/Images/trepieds%20led.png', 'unknown', '291104603198d39d1f4ca7f6c1ad65169ae8cd6da7c5bf1d03e4ca6a634d739d', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [35] Apple Watch
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -1218,10 +1218,10 @@ insert into public.collection_products (collection_id, product_id, position) val
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('4904c8f4-babe-4fd1-93b0-6225bf617ef8', (select id from public.products where slug = 'apple-watch'), 'CT-35-APPLE-WATCH-01', 'Standard', '{}'::jsonb, 10000, 0, true)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('f6f0e675-de9a-4927-a727-0e4a7df85535', (select id from public.products where slug = 'apple-watch'), null,
-  'catalog/33b24a396361a975.png', 'Apple Watch', 1080, 1350, 0, 'https://www.cis-tech.store/Images/apple%20watch.png', 'unknown', '33b24a396361a975ac68b2dc7d6e74332eb31d2379825b2996601e551b1a667b')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/33b24a396361a975.png', 'Apple Watch', 1080, 1350, 0, 'https://www.cis-tech.store/Images/apple%20watch.png', 'unknown', '33b24a396361a975ac68b2dc7d6e74332eb31d2379825b2996601e551b1a667b', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [36] Casque JBL Tune 760 BT
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -1248,14 +1248,14 @@ on conflict (sku) do update set name = excluded.name, options = excluded.options
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('d3b9abd9-0398-4675-9b52-dbed00908135', (select id from public.products where slug = 'casque-jbl-tune-760-bt'), 'CT-36-CASQUE-JBL-TUNE-760-BT-02', 'Blanc', '{"couleur":"Blanc"}'::jsonb, 7000, 1, false)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('b6ed9ea4-2ae0-4499-9050-36b1d51d7e51', (select id from public.products where slug = 'casque-jbl-tune-760-bt'), (select id from public.product_variants where sku = 'CT-36-CASQUE-JBL-TUNE-760-BT-01'),
-  'catalog/015d0c3902867ebc.png', 'Casque JBL Tune 760 BT', 1080, 1350, 0, 'https://www.cis-tech.store/Images/casque%20jbl%20noir.png', 'unknown', '015d0c3902867ebca3a813f969afc1c55474c2ba94574fb8f922f4ac4c34510a')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/015d0c3902867ebc.png', 'Casque JBL Tune 760 BT', 1080, 1350, 0, 'https://www.cis-tech.store/Images/casque%20jbl%20noir.png', 'unknown', '015d0c3902867ebca3a813f969afc1c55474c2ba94574fb8f922f4ac4c34510a', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('25a35866-2f7a-428e-be1a-a1824eceb4df', (select id from public.products where slug = 'casque-jbl-tune-760-bt'), (select id from public.product_variants where sku = 'CT-36-CASQUE-JBL-TUNE-760-BT-02'),
-  'catalog/ed68e2ce944fbcb1.png', 'Casque JBL Tune 760 BT — Blanc', 1080, 1350, 1, 'https://www.cis-tech.store/Images/casque%20jbl%20blanc.png', 'unknown', 'ed68e2ce944fbcb18646889e306f65a01eb3f13d64f3e0eb25b37f1ce60dbf57')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/ed68e2ce944fbcb1.png', 'Casque JBL Tune 760 BT — Blanc', 1080, 1350, 1, 'https://www.cis-tech.store/Images/casque%20jbl%20blanc.png', 'unknown', 'ed68e2ce944fbcb18646889e306f65a01eb3f13d64f3e0eb25b37f1ce60dbf57', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [37] Casque Sony
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -1282,14 +1282,14 @@ on conflict (sku) do update set name = excluded.name, options = excluded.options
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('ad031b4b-b71e-4d39-b80e-fc56bee90c59', (select id from public.products where slug = 'casque-sony'), 'CT-37-CASQUE-SONY-02', 'Blanc', '{"couleur":"Blanc"}'::jsonb, 8000, 1, false)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('8d1cbad1-09a4-4f16-9f9a-7ec1d3055476', (select id from public.products where slug = 'casque-sony'), (select id from public.product_variants where sku = 'CT-37-CASQUE-SONY-01'),
-  'catalog/aa921d0f6020f751.png', 'Casque Sony', 1080, 1350, 0, 'https://www.cis-tech.store/Images/casque%20sony%20noir.png', 'unknown', 'aa921d0f6020f7515113b8c8909cda118c62af046dabb125c1aa68c58dbc31ad')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/aa921d0f6020f751.png', 'Casque Sony', 1080, 1350, 0, 'https://www.cis-tech.store/Images/casque%20sony%20noir.png', 'unknown', 'aa921d0f6020f7515113b8c8909cda118c62af046dabb125c1aa68c58dbc31ad', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('067b1fb3-be2b-4e33-a2e5-ff790610109f', (select id from public.products where slug = 'casque-sony'), (select id from public.product_variants where sku = 'CT-37-CASQUE-SONY-02'),
-  'catalog/2cf79053d9c73200.png', 'Casque Sony — Blanc', 1080, 1350, 1, 'https://www.cis-tech.store/Images/casque%20sony%20blanc.png', 'unknown', '2cf79053d9c7320025c85f086edb3da5ed711a2becf33c47f40992e451100711')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/2cf79053d9c73200.png', 'Casque Sony — Blanc', 1080, 1350, 1, 'https://www.cis-tech.store/Images/casque%20sony%20blanc.png', 'unknown', '2cf79053d9c7320025c85f086edb3da5ed711a2becf33c47f40992e451100711', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [38] Casque JBL Tune M-65
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)
@@ -1319,18 +1319,18 @@ on conflict (sku) do update set name = excluded.name, options = excluded.options
 insert into public.product_variants (id, product_id, sku, name, options, price_xof, position, is_default)
 values ('2e3ef156-cfab-470a-a981-735152aad5a9', (select id from public.products where slug = 'casque-jbl-tune-m-65'), 'CT-38-CASQUE-JBL-TUNE-M-65-03', 'Kaki', '{"couleur":"Kaki"}'::jsonb, 8000, 2, false)
 on conflict (sku) do update set name = excluded.name, options = excluded.options, price_xof = excluded.price_xof, position = excluded.position;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('eea2fdc4-58e0-4157-a69f-6c39f2d1c102', (select id from public.products where slug = 'casque-jbl-tune-m-65'), (select id from public.product_variants where sku = 'CT-38-CASQUE-JBL-TUNE-M-65-03'),
-  'catalog/6ea538f6ce29ed43.png', 'Casque JBL Tune M-65', 1080, 1350, 0, 'https://www.cis-tech.store/Images/casque%20jbl%20m65%20kaki.png', 'unknown', '6ea538f6ce29ed437a43f7d6fc1faafaac3f202d86cdf5166ce74b57d0458e55')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/6ea538f6ce29ed43.png', 'Casque JBL Tune M-65', 1080, 1350, 0, 'https://www.cis-tech.store/Images/casque%20jbl%20m65%20kaki.png', 'unknown', '6ea538f6ce29ed437a43f7d6fc1faafaac3f202d86cdf5166ce74b57d0458e55', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('a891edd8-7663-4ae2-b692-91249c7f1e91', (select id from public.products where slug = 'casque-jbl-tune-m-65'), (select id from public.product_variants where sku = 'CT-38-CASQUE-JBL-TUNE-M-65-01'),
-  'catalog/f6065091e4b52b7f.png', 'Casque JBL Tune M-65 — Noir', 1080, 1350, 1, 'https://www.cis-tech.store/Images/casque%20jbl%20m65%20noir.png', 'unknown', 'f6065091e4b52b7fd3cd0c0c68a8bf0349b0f7535722fbc7dcb32b0aaceaa220')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
-insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+  'catalog/f6065091e4b52b7f.png', 'Casque JBL Tune M-65 — Noir', 1080, 1350, 1, 'https://www.cis-tech.store/Images/casque%20jbl%20m65%20noir.png', 'unknown', 'f6065091e4b52b7fd3cd0c0c68a8bf0349b0f7535722fbc7dcb32b0aaceaa220', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
+insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values ('71d2f0fb-2c88-41fd-8f7d-43fa220ee96a', (select id from public.products where slug = 'casque-jbl-tune-m-65'), (select id from public.product_variants where sku = 'CT-38-CASQUE-JBL-TUNE-M-65-02'),
-  'catalog/37f1fb9485e11fde.png', 'Casque JBL Tune M-65 — Blanc', 1080, 1350, 2, 'https://www.cis-tech.store/Images/casque%20jbl%20m65%20blanc.png', 'unknown', '37f1fb9485e11fdece1234c58c9ae2b5b27fd72991347304e274aca9da7d2d54')
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;
+  'catalog/37f1fb9485e11fde.png', 'Casque JBL Tune M-65 — Blanc', 1080, 1350, 2, 'https://www.cis-tech.store/Images/casque%20jbl%20m65%20blanc.png', 'unknown', '37f1fb9485e11fdece1234c58c9ae2b5b27fd72991347304e274aca9da7d2d54', 'packshot')
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;
 
 -- [39] Mini Ventilateur Climatisé
 insert into public.products (id, slug, name, category_id, description, status, published_at, source_availability)

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import type { ProductCard as ProductCardData } from "@/features/catalog/types";
@@ -8,6 +7,7 @@ import { cn } from "@/lib/utils/cn";
 import { AvailabilityLabel } from "./availability";
 import { FavoriteButton } from "./favorite-button";
 import { ProductImageFallback } from "./product-image-fallback";
+import { ProductPhoto } from "./product-photo";
 
 /**
  * Carte produit. Pas de « boîte » : une plaque Ice Silver chanfreinée porte le packshot,
@@ -35,14 +35,11 @@ export function ProductCard({
       <div className="relative">
         <div className="chamfer relative aspect-[4/5] overflow-hidden bg-surface-muted">
           {product.image ? (
-            <Image
-              src={product.image.src}
-              alt=""
-              width={product.image.width}
-              height={product.image.height}
+            <ProductPhoto
+              image={product.image}
               sizes={sizes}
               priority={priority}
-              className="packshot size-full object-contain p-[8%] transition-transform duration-[220ms] ease-standard group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+              className="transition-transform duration-[220ms] ease-standard group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
             />
           ) : (
             <ProductImageFallback name={product.name} />

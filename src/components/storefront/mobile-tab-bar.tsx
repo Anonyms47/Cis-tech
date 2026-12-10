@@ -36,8 +36,8 @@ const TABS = [
   },
 ] as const;
 
-/** Masquée pendant la commande : l'action prioritaire ne doit pas être concurrencée. */
-const HIDDEN_ON = ["/commande", "/confirmation"];
+/** Masquée pendant la commande et sur les fiches (barre d'achat collante) : une seule action prioritaire. */
+const HIDDEN_ON = ["/commande", "/confirmation", "/produits/"];
 
 export function MobileTabBar() {
   const pathname = usePathname();

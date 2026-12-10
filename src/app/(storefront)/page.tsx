@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ProductCard } from "@/components/commerce/product-card";
+import { ProductPhoto } from "@/components/commerce/product-photo";
 import { Container } from "@/components/layout/container";
 import { OctagonFrame } from "@/components/storefront/octagon-frame";
 import { ButtonLink } from "@/components/ui/button";
@@ -121,17 +122,15 @@ export default async function HomePage() {
                     )}
                   >
                     {u.image ? (
-                      <Image
-                        src={u.image.src}
-                        alt=""
-                        width={u.image.width}
-                        height={u.image.height}
+                      <ProductPhoto
+                        image={u.image}
                         sizes={
                           i === 0
                             ? "(min-width: 1024px) 45vw, 92vw"
                             : "(min-width: 1024px) 22vw, 46vw"
                         }
-                        className="packshot absolute inset-0 size-full object-contain p-[14%] transition-transform duration-300 ease-standard group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
+                        padding="p-[14%]"
+                        className="absolute inset-0 transition-transform duration-300 ease-standard group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
                       />
                     ) : null}
                     <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 sm:p-5">

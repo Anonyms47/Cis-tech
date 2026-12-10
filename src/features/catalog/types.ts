@@ -32,6 +32,8 @@ export interface Availability {
 }
 
 export interface ProductImage {
+  /** packshot : fond clair, fondu dans la plaque ; scene : photo en situation, plein cadre. */
+  presentation: "packshot" | "scene";
   src: string;
   alt: string;
   width: number;

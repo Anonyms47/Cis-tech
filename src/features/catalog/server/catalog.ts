@@ -27,8 +27,15 @@ const MAX_MATCHES = 2000;
 
 const imageSrc = (storagePath: string) => `/images/${storagePath}`;
 
-type ImageRow = { storage_path: string; alt_text: string; width: number; height: number };
+type ImageRow = {
+  storage_path: string;
+  alt_text: string;
+  width: number;
+  height: number;
+  presentation?: string;
+};
 const toImage = (row: ImageRow): ProductImage => ({
+  presentation: row.presentation === "scene" ? "scene" : "packshot",
   src: imageSrc(row.storage_path),
   alt: row.alt_text,
   width: row.width,
@@ -90,7 +97,7 @@ const CARD_COLUMNS = (tx: Tx) => tx`
   c.name as category_name, c.slug as category_slug, u.slug as universe_slug,
   pv.price_min, pv.price_max, pv.variant_count, pv.default_variant_id,
   (select to_jsonb(i) from (
-     select storage_path, alt_text, width, height from public.product_images
+     select storage_path, alt_text, width, height, presentation from public.product_images
      where product_id = p.id order by variant_id nulls first, position limit 1) i) as image`;
 
 const CARD_JOINS = (tx: Tx) => tx`
@@ -222,7 +229,7 @@ export const getProductBySlug = cache(async (slug: string): Promise<ProductDetai
         where product_id = ${row.id} and status = 'active'
         order by position, name`;
     const images = await tx<(ImageRow & { variant_id: string | null })[]>`
-        select storage_path, alt_text, width, height, variant_id
+        select storage_path, alt_text, width, height, presentation, variant_id
         from public.product_images where product_id = ${row.id}
         order by position`;
     const compatibility = await tx<{ name: string; status: string; evidence: string }[]>`
@@ -296,7 +303,7 @@ export async function listCollections(): Promise<CollectionSummary[]> {
              (select count(*)::integer from public.collection_products cp
               join public.products p on p.id = cp.product_id where cp.collection_id = c.id) as product_count,
              (select to_jsonb(i) from (
-                select pi.storage_path, pi.alt_text, pi.width, pi.height
+                select pi.storage_path, pi.alt_text, pi.width, pi.height, pi.presentation
                 from public.collection_products cp
                 join public.products p on p.id = cp.product_id
                 join public.product_images pi on pi.product_id = p.id
@@ -393,7 +400,7 @@ export const getUniverseShowcase = cache(
       const rows = await tx<{ universe_slug: string; image: ImageRow | null }[]>`
         select distinct on (u.slug) u.slug as universe_slug,
                (select to_jsonb(i) from (
-                  select storage_path, alt_text, width, height from public.product_images
+                  select storage_path, alt_text, width, height, presentation from public.product_images
                   where product_id = p.id order by variant_id nulls first, position limit 1) i) as image
         from public.products p
         join public.categories c on c.id = p.category_id
@@ -424,4 +431,15 @@ export async function getSpotlightProduct(
     return row?.slug ?? null;
   });
   return slug ? getProductBySlug(slug) : null;
+}
+
+/** Journalise une recherche sans résultat (terme normalisé, sans donnée personnelle). */
+export async function recordSearchMiss(term: string): Promise<void> {
+  try {
+    await withActor(asVisitor, async (tx) => {
+      await tx`select public.record_search_miss(${term})`;
+    });
+  } catch {
+    // Statistique non critique : un échec ne doit jamais bloquer l'affichage.
+  }
 }

@@ -21,6 +21,9 @@ const products = JSON.parse(
 const collections = JSON.parse(
   readFileSync(path.join(root, "data/catalog/catalog.collections.json"), "utf8"),
 );
+const presentation = JSON.parse(
+  readFileSync(path.join(root, "data/catalog/image-presentation.json"), "utf8"),
+);
 const report = JSON.parse(
   readFileSync(path.join(root, "data/catalog/extraction-report.json"), "utf8"),
 );
@@ -172,10 +175,10 @@ on conflict (sku) do update set name = excluded.name, options = excluded.options
           "-",
         )
       : null;
-    w(`insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256)
+    w(`insert into public.product_images (id, product_id, variant_id, storage_path, alt_text, width, height, position, source_url, usage_permission, sha256, presentation)
 values (${q(uuid(`image:${p.slug}:${img.url}`))}, (select id from public.products where slug = ${q(p.slug)}), ${variantSku ? `(select id from public.product_variants where sku = ${q(variantSku)})` : "null"},
-  ${q(`catalog/${img.localFile}`)}, ${q((img.alt ?? p.name).slice(0, 250))}, ${dim.width}, ${dim.height}, ${pos}, ${q(img.url)}, ${q(img.usagePermission)}, ${q(sha256)})
-on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256;`);
+  ${q(`catalog/${img.localFile}`)}, ${q((img.alt ?? p.name).slice(0, 250))}, ${dim.width}, ${dim.height}, ${pos}, ${q(img.url)}, ${q(img.usagePermission)}, ${q(sha256)}, ${q(presentation[img.localFile]?.presentation ?? "packshot")})
+on conflict (id) do update set alt_text = excluded.alt_text, position = excluded.position, variant_id = excluded.variant_id, sha256 = excluded.sha256, presentation = excluded.presentation;`);
     imageCount++;
   }
 
