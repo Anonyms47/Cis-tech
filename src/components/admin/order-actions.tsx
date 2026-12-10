@@ -75,7 +75,10 @@ export function OrderActions({ orderId, orderNumber, version, actions, isDemo }:
     run(selected, motive === "" ? null : motive);
   }
 
-  const [primary, ...others] = actions;
+  // Une exception (réclamation, retour, annulation) n'est jamais mise en avant comme
+  // « prochaine étape » : elle reste accessible, en action secondaire.
+  const primary = actions[0]?.tone === "danger" ? undefined : actions[0];
+  const others = primary ? actions.slice(1) : actions;
 
   return (
     <div className="flex flex-col gap-3">
@@ -95,7 +98,11 @@ export function OrderActions({ orderId, orderNumber, version, actions, isDemo }:
             >
               {primary.label}
             </Button>
-          ) : null}
+          ) : (
+            <p className="text-sm text-fg-muted">
+              Aucune étape en attente. En cas de problème signalé :
+            </p>
+          )}
           {others.length > 0 ? (
             <ul className="flex flex-col gap-2">
               {others.map((action) => (

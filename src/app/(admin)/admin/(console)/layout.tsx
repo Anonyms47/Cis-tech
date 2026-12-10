@@ -12,6 +12,7 @@ export default async function ConsoleLayout({ children }: { children: ReactNode 
   const session = await requireStaffSession();
   const items: AdminNavKey[] = ["overview"];
   if (session.permissions.has("orders.read")) items.push("orders");
+  if (session.permissions.has("orders.manage")) items.push("sale");
   if (session.permissions.has("inventory.read")) items.push("stock");
   const pending = session.permissions.has("orders.read")
     ? (await countOrdersByQueue(session.userId))["a-confirmer"]

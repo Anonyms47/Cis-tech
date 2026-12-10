@@ -23,6 +23,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 const PAYMENT_METHODS: Record<string, string> = {
   cash_on_delivery: "Paiement à la livraison",
+  cash: "Espèces",
+  wave: "Wave",
+  orange_money: "Orange Money",
+  bank_transfer: "Virement",
 };
 
 const SOURCES: Record<string, string> = {
@@ -141,7 +145,9 @@ export default async function AdminOrderPage({ params }: { params: Params }) {
             <p className="flex items-start gap-2 text-fg">
               <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-fg-muted" />
               <span>
-                {order.zoneName ?? "Zone à préciser"}
+                {order.deliveryFeeStatus === "not_applicable"
+                  ? "Remise au comptoir, sans livraison"
+                  : (order.zoneName ?? "Zone à préciser")}
                 {order.address.district ? ` — ${order.address.district}` : ""}
               </span>
             </p>
@@ -234,11 +240,13 @@ export default async function AdminOrderPage({ params }: { params: Params }) {
               <div className="flex justify-between">
                 <dt className="text-fg-muted">Livraison</dt>
                 <dd className="text-fg tabular-nums">
-                  {order.deliveryFeeStatus === "to_confirm"
-                    ? "À confirmer avec le client"
-                    : order.deliveryFeeStatus === "free"
-                      ? "Offerte"
-                      : formatXof(order.deliveryFee)}
+                  {order.deliveryFeeStatus === "not_applicable"
+                    ? "Sans objet"
+                    : order.deliveryFeeStatus === "to_confirm"
+                      ? "À confirmer avec le client"
+                      : order.deliveryFeeStatus === "free"
+                        ? "Offerte"
+                        : formatXof(order.deliveryFee)}
                 </dd>
               </div>
               <div className="flex justify-between text-base font-medium">
@@ -273,7 +281,9 @@ export default async function AdminOrderPage({ params }: { params: Params }) {
                     {event.actor
                       ? ` · ${event.actor}`
                       : event.axis === "creation"
-                        ? " · Client"
+                        ? order.source === "storefront"
+                          ? " · Client"
+                          : " · Équipe"
                         : ""}
                   </p>
                 </li>

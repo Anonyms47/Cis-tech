@@ -56,3 +56,24 @@ export async function createDemoOrder(quantity = 1): Promise<{ number: string; s
     await sql.end();
   }
 }
+
+/** Référence d'un article vendable avec au moins `min` unités disponibles (données fictives). */
+export async function pickInStockSku(min = 3): Promise<string> {
+  const sql = postgres(localEnv("DATABASE_URL"), { max: 1, onnotice: () => undefined });
+  try {
+    return await sql.begin(async (tx) => {
+      await tx`select set_config('request.jwt.claims', '{"role":"service_role"}', true)`;
+      await tx.unsafe("set local role service_role");
+      const [row] = await tx<{ sku: string }[]>`
+        select v.sku from public.product_variants v
+        join public.products p on p.id = v.product_id
+        join public.inventory_levels il on il.variant_id = v.id
+        where p.status = 'active' and v.status = 'active' and il.available >= ${min}
+        order by il.available desc, v.sku limit 1`;
+      if (!row) throw new Error("aucun article en stock pour le test");
+      return row.sku;
+    });
+  } finally {
+    await sql.end();
+  }
+}

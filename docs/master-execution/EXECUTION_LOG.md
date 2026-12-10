@@ -94,3 +94,21 @@ Phase : 7 (administration) | Date UTC : 2026-12-10 | Commit de départ : `2a39c4
   captures vérifiées à 1440 et 390/412 px.
 - Non exécutés : Firefox, WebKit, iPhone (BL-02) ; Supabase Auth réel et MFA (BL-01).
 - Point de reprise : vente rapide (même moteur), affectation, catalogue admin, recherche Ctrl+K.
+
+## Entrée 5 — Vente rapide (AD-03)
+
+Phase : 7 | Date UTC : 2026-12-10 | Commit de départ : `a2f816f`.
+
+- Modifications : migration `20261210110000_quick_sale.sql` (`public.quick_sale`, paramètre
+  `orders.real_orders_enabled` = false) ; `/admin/vente-rapide` (recherche nom/SKU, quantités
+  bornées au disponible, canal, remise immédiate ou à livrer, paiement constaté) ; entrée
+  « Vente » dans la navigation (permission `orders.manage`) ; libellés de paiement et de
+  remise au comptoir sur la fiche commande ; D-039, D-040.
+- Anomalies trouvées et corrigées : création d'une vente d'équipe attribuée au « Client » ;
+  frais « à confirmer » affichés pour une remise au comptoir ; mode de paiement affiché en
+  code brut (`cash`) ; « Ouvrir une réclamation » proposé en action principale (rouge) sur
+  une commande clôturée ; `setState` synchrone dans un effet (lint React).
+- Tests : SQL `60_quick_sale` 23 assertions ; intégration 30/30 ; unitaires 296 ;
+  E2E complet 108 réussis, 2 ignorés volontairement (Chromium desktop, Android simulé).
+- Non exécutés : Firefox, WebKit, iPhone (BL-02) ; Supabase réel (BL-01).
+- Non développé (règles absentes) : remise commerciale, vente sans client, reçu, scan.

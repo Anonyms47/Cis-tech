@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 import { localEnv } from "./support/local-env";
-import { createDemoOrder, loginAs, withFreshAddress } from "./support/staff";
+import { createDemoOrder, loginAs, pickInStockSku, withFreshAddress } from "./support/staff";
 
 /**
  * Console d'équipe (CIS Control) en démonstration : comptes FICTIFS, commandes fictives.
@@ -238,5 +238,80 @@ test.describe("console d'équipe — stock", () => {
     await dialog.getByRole("button", { name: "Retirer du stock" }).click();
     await expect(dialog.getByRole("alert")).toContainText("dépasserait le stock disponible");
     await expectNoA11yViolations(page);
+  });
+});
+
+test.describe("console d'équipe — vente rapide", () => {
+  test("remise au comptoir : même moteur, commande clôturée et historique attribué", async ({
+    page,
+  }) => {
+    const sku = await pickInStockSku(3);
+    await loginAs(page, "commandes", "/admin/vente-rapide");
+    await expect(page.getByRole("heading", { level: 1, name: "Vente rapide" })).toBeVisible();
+
+    // Validation serveur : rien n'est enregistré sans client.
+    await page.getByLabel(/Rechercher un article/).fill(sku);
+    const results = page.getByRole("list", { name: "Résultats" });
+    await results
+      .getByRole("button", { name: /^Ajouter/ })
+      .first()
+      .click();
+    await expect(page.getByRole("list", { name: "Articles de la vente" })).toContainText(sku);
+    await page.getByRole("button", { name: "Enregistrer la vente" }).click();
+    await expect(
+      page.getByRole("alert").filter({ hasText: "Certaines informations sont à corriger" }),
+    ).toBeVisible();
+    await expect(page.getByText("Nom du client requis")).toBeVisible();
+    await expectNoA11yViolations(page);
+
+    await page.getByLabel("Nom", { exact: true }).fill("[DÉMO] Client comptoir E2E");
+    await page.getByLabel("Téléphone").fill("77 000 01 98");
+    await expect(page.getByLabel("Paiement reçu")).toBeChecked();
+    await expect(page.getByLabel("Paiement reçu")).toBeDisabled();
+    await page.getByRole("button", { name: "Enregistrer la vente" }).click();
+
+    const done = page.getByRole("heading", { name: /^Vente CT-\d{4}-\d{6} enregistrée$/ });
+    await expect(done).toBeFocused();
+    await expect(page.getByText("Vente fictive de démonstration [DÉMO]")).toBeVisible();
+    await page.getByRole("link", { name: "Voir la commande" }).click();
+    await expect(page).toHaveURL(/\/admin\/commandes\/CT-\d{4}-\d{6}$/);
+    await expect(page.getByText("Vente rapide", { exact: false }).first()).toBeVisible();
+    await expect(page.getByText("Remise au comptoir, sans livraison")).toBeVisible();
+    await expect(page.getByText("Espèces")).toBeVisible();
+    await expect(page.getByText("Commande : clôturée")).toBeVisible();
+    await expect(page.getByText("Aucune étape en attente")).toBeVisible();
+  });
+
+  test("à livrer : zone exigée, commande confirmée dans « À préparer »", async ({ page }) => {
+    const sku = await pickInStockSku(3);
+    await loginAs(page, "gestion", "/admin/vente-rapide");
+    await page.getByLabel(/Rechercher un article/).fill(sku);
+    await page
+      .getByRole("list", { name: "Résultats" })
+      .getByRole("button", { name: /^Ajouter/ })
+      .first()
+      .click();
+    await page.getByLabel("Nom", { exact: true }).fill("[DÉMO] Client WhatsApp E2E");
+    await page.getByLabel("Téléphone").fill("77 000 01 97");
+    await page.getByLabel("Canal").selectOption("whatsapp");
+    await page.getByRole("radio", { name: /À livrer/ }).check();
+    await page.getByLabel("Paiement", { exact: true }).selectOption("cash_on_delivery");
+    await expect(page.getByLabel("Paiement reçu")).not.toBeChecked();
+    await page.getByRole("button", { name: "Enregistrer la vente" }).click();
+    await expect(page.getByText("Choisissez la zone de livraison.")).toBeVisible();
+
+    await page.getByLabel("Zone de livraison").selectOption({ index: 1 });
+    await page.getByRole("button", { name: "Enregistrer la vente" }).click();
+    await expect(page.getByText("rejoint la file « À préparer »", { exact: false })).toBeVisible();
+    await page.getByRole("link", { name: "Voir la commande" }).click();
+    await expect(page.getByText("Commande : confirmée")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Commencer la préparation" })).toBeVisible();
+  });
+
+  test("service client : pas d'entrée Vente, accès direct refusé", async ({ page }) => {
+    await loginAs(page, "service-client", "/admin");
+    await expect(page.getByRole("link", { name: "Vente" })).toHaveCount(0);
+    await page.goto("/admin/vente-rapide");
+    await expect(page.getByRole("heading", { name: "Accès non autorisé" })).toBeVisible();
   });
 });
