@@ -18,5 +18,5 @@ export const SITE = {
   agency: "Drifty",
   officialSiteUrl: "https://www.cis-tech.store",
   disclaimer:
-    "Proposition de conception indépendante réalisée par Drifty. Ce site n'est pas le site officiel de CIS-TECH. Données, prix et commandes fictifs.",
+    "Proposition de conception indépendante réalisée par Drifty. Ce site n'est pas le site officiel de CIS-TECH. Catalogue relevé sur le site public ; stocks, livraisons, paiements et commandes simulés.",
 } as const;

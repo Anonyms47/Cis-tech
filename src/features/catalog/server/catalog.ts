@@ -355,7 +355,7 @@ export async function getHomeSelection(limit = 8): Promise<ProductCard[]> {
         select distinct on (u.slug) ${CARD_COLUMNS(tx)}
         from public.products p ${CARD_JOINS(tx)}
         where exists (select 1 from public.product_images pi where pi.product_id = p.id)
-        order by u.slug, pv.price_min desc
+        order by u.slug, pv.price_max desc, p.name
       ) s order by price_max desc
       limit ${limit}`;
     const availability = await availabilityFor(
@@ -374,4 +374,54 @@ export async function getPriceBounds(): Promise<{ min: Xof; max: Xof } | null> {
     if (!row || row.min === null || row.max === null) return null;
     return { min: toXof(row.min), max: toXof(row.max) };
   });
+}
+
+/** Date du dernier relevé du catalogue sur le site officiel (affichée, jamais présumée). */
+export const getCatalogObservedAt = cache(async (): Promise<Date | null> =>
+  withActor(asVisitor, async (tx) => {
+    const [row] = await tx<{ observed_at: Date | null }[]>`
+        select max(observed_at) as observed_at from public.product_sources`;
+    return row?.observed_at ?? null;
+  }),
+);
+
+/** Par univers : nombre réel de produits et un visuel représentatif (produit photographié le plus cher). */
+export const getUniverseShowcase = cache(
+  async (): Promise<(CategoryNode & { image: ProductImage | null })[]> => {
+    const tree = await getCategoryTree();
+    return withActor(asVisitor, async (tx) => {
+      const rows = await tx<{ universe_slug: string; image: ImageRow | null }[]>`
+        select distinct on (u.slug) u.slug as universe_slug,
+               (select to_jsonb(i) from (
+                  select storage_path, alt_text, width, height from public.product_images
+                  where product_id = p.id order by variant_id nulls first, position limit 1) i) as image
+        from public.products p
+        join public.categories c on c.id = p.category_id
+        join public.categories u on u.id = c.parent_id
+        join lateral (select max(price_xof) as price from public.product_variants v
+                      where v.product_id = p.id and v.status = 'active') pv on true
+        where exists (select 1 from public.product_images pi where pi.product_id = p.id)
+        order by u.slug, pv.price desc nulls last, p.name`;
+      const images = new Map(rows.map((r) => [r.universe_slug, r.image ? toImage(r.image) : null]));
+      return tree.map((u) => ({ ...u, image: images.get(u.slug) ?? null }));
+    });
+  },
+);
+
+/** Produit mis en avant : le plus cher du catalogue disposant d'une photo et d'une description. */
+export async function getSpotlightProduct(
+  excludeIds: string[] = [],
+): Promise<ProductDetail | null> {
+  const slug = await withActor(asVisitor, async (tx) => {
+    const [row] = await tx<{ slug: string }[]>`
+      select p.slug from public.products p
+      join lateral (select max(price_xof) as price from public.product_variants v
+                    where v.product_id = p.id and v.status = 'active') pv on pv.price is not null
+      where p.description is not null
+        and exists (select 1 from public.product_images pi where pi.product_id = p.id)
+        and not (p.id = any(${excludeIds}::uuid[]))
+      order by pv.price desc, p.name limit 1`;
+    return row?.slug ?? null;
+  });
+  return slug ? getProductBySlug(slug) : null;
 }

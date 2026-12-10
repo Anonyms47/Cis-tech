@@ -145,6 +145,9 @@ export const RATE_LIMIT_RULES = {
   authentication: { limit: 10, windowMs: 15 * 60_000, onStoreError: "deny" },
   contact: { limit: 3, windowMs: 10 * 60_000, onStoreError: "allow" },
   search: { limit: 60, windowMs: 60_000, onStoreError: "allow" },
+  cartQuote: { limit: 60, windowMs: 60_000, onStoreError: "allow" },
+  orderTracking: { limit: 10, windowMs: 10 * 60_000, onStoreError: "deny" },
+  staffLogin: { limit: 5, windowMs: 15 * 60_000, onStoreError: "deny" },
   labTool: { limit: 20, windowMs: 60_000, onStoreError: "allow" },
 } as const satisfies Record<string, RateLimitRule>;
 

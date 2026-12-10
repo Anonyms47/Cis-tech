@@ -113,6 +113,46 @@
 }
 
 @layer utilities {
+  /*
+   * Chanfrein octogonal — géométrie de l'emblème CIS-TECH (angles coupés à 45°).
+   * À appliquer sur un CADRE visuel (image, plaque), jamais sur un élément focusable :
+   * clip-path rognerait l'indicateur de focus.
+   */
+  .chamfer {
+    --chamfer: 14px;
+    clip-path: polygon(
+      var(--chamfer) 0,
+      calc(100% - var(--chamfer)) 0,
+      100% var(--chamfer),
+      100% calc(100% - var(--chamfer)),
+      calc(100% - var(--chamfer)) 100%,
+      var(--chamfer) 100%,
+      0 calc(100% - var(--chamfer)),
+      0 var(--chamfer)
+    );
+  }
+  .chamfer-sm {
+    --chamfer: 6px;
+  }
+  .chamfer-lg {
+    --chamfer: 28px;
+  }
+  /* Chanfrein sur un seul angle (haut droit) : repère graphique discret. */
+  .chamfer-corner {
+    --chamfer: 18px;
+    clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, 0 100%);
+  }
+  /* Packshots sur fond blanc fondus dans une plaque Ice Silver. */
+  .packshot {
+    mix-blend-mode: multiply;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .pb-safe {
+    padding-bottom: max(var(--safe-bottom), 0px);
+  }
+
   .tap-target {
     min-width: var(--tap-target-min);
     min-height: var(--tap-target-min);
