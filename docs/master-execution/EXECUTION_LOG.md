@@ -151,3 +151,8 @@ Date UTC : 2026-12-10 | Commit de départ : `bca9e55`.
   Android : la limitation fonctionnait) ; préchargements RSC annulés comptés comme erreurs.
 - Corrections : voir D-043. Tests locaux : `pnpm check` (298 unitaires), `pnpm test:db`,
   E2E Chromium + Android 108 réussis, 2 ignorés volontairement.
+- Deuxième CI (`6fd3ab6`) : qualité, build, base de données et gitleaks réussis ; 8 échecs E2E
+  (Firefox : défi Basic Auth ; Safari : manifeste 401, contraste d'un bouton enfoncé et
+  désactivé ; iPhone : débordement de 19 px sur `/lab`). Corrections : D-044. Une page de la
+  boutique scannée à 393 px ne déborde nulle part. Incident local : un serveur de vérification
+  resté actif servait un CSS périmé et faussait les tests ; arrêté, suite relancée : 108 réussis.

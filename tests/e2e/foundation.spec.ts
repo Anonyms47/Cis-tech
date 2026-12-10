@@ -17,8 +17,24 @@ function watchPage(page: Page) {
     if (cancelled && new URL(req.url()).searchParams.has("_rsc")) return;
     problems.push(`réseau: ${req.url()} (${req.failure()?.errorText})`);
   });
+  // Défi Basic Auth de la préproduction : Firefox et WebKit n'envoient les identifiants
+  // qu'après un 401 portant `WWW-Authenticate`, puis rejouent la requête. Ce 401 n'est retiré
+  // que si la même URL est ensuite servie avec succès ; un vrai refus reste signalé.
+  const challenged = new Map<string, string>();
   page.on("response", (res) => {
-    if (res.status() >= 400) problems.push(`HTTP ${res.status()}: ${res.url()}`);
+    const url = res.url();
+    if (res.status() === 401 && res.headers()["www-authenticate"]?.startsWith("Basic")) {
+      const entry = `HTTP 401: ${url}`;
+      challenged.set(url, entry);
+      problems.push(entry);
+      return;
+    }
+    if (res.status() < 400 && challenged.has(url)) {
+      problems.splice(problems.indexOf(challenged.get(url) ?? ""), 1);
+      challenged.delete(url);
+      return;
+    }
+    if (res.status() >= 400) problems.push(`HTTP ${res.status()}: ${url}`);
   });
   return problems;
 }

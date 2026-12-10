@@ -122,8 +122,8 @@ hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMI
 2. **Bucket `product-media` public** : une fois un vrai projet Supabase relié, les médias de
    démonstration y seront lisibles **sans passer par la Basic Auth**. Ne téléverser que des
    médias non confidentiels ; envisager un bucket privé avec URL signées pour la préproduction.
-3. **Manifeste PWA en 401 en préproduction** (les navigateurs le demandent sans identifiants) :
-   accepté, sans effet en production.
+3. ~~Manifeste PWA en 401 en préproduction~~ **résolu (D-044)** : lien posé avec
+   `crossorigin="use-credentials"` ; le manifeste reste protégé par la Basic Auth.
 4. **`x-forwarded-for`** : la clé de limitation de débit n'est fiable que derrière Vercel ou un
    proxy de confiance qui réécrit l'en-tête (D-023). À revoir si l'hébergement change.
 5. **Fournisseur Redis non choisi** : en préproduction sans store, la limitation reste locale à

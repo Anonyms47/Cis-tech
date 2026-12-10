@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+/*
+ * États « survol » et « enfoncé » réservés aux commandes actives. Sans cela, un bouton désactivé
+ * pendant un envoi garde l'état :active (WebKit) : fond actif + texte désactivé, contraste 1,1:1.
+ */
+@custom-variant interactive (&:not(:disabled, [aria-disabled="true"]));
+
 /* Expose les tokens sémantiques comme utilitaires Tailwind (bg-surface, text-muted…). */
 @theme inline {
   --color-background: var(--color-background);

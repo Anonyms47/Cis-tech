@@ -54,6 +54,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const env = getServerEnv();
   return (
     <html lang={LOCALE.htmlLang} className={`${manrope.variable} ${spaceGrotesk.variable}`}>
+      <head>
+        {/* Identifiants envoyés : la préproduction protégée par Basic Auth (voir le manifeste). */}
+        <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />
+      </head>
       <body>
         <SkipLink />
         {env.DEMO_MODE ? <DemoBanner /> : null}

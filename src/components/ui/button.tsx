@@ -9,17 +9,17 @@ export type ButtonSize = "sm" | "md" | "lg";
 const base =
   "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap select-none " +
   "transition-[background-color,color,border-color,transform] duration-150 ease-standard " +
-  "active:scale-[0.98] motion-reduce:active:scale-100 " +
+  "interactive:active:scale-[0.98] motion-reduce:active:scale-100 " +
   "disabled:pointer-events-none disabled:bg-disabled disabled:text-disabled-fg disabled:border-transparent " +
   "aria-disabled:pointer-events-none aria-disabled:bg-disabled aria-disabled:text-disabled-fg";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-interactive text-on-interactive hover:bg-interactive-hover active:bg-interactive-active",
+    "bg-interactive text-on-interactive interactive:hover:bg-interactive-hover interactive:active:bg-interactive-active",
   secondary:
-    "border border-line-strong bg-transparent text-fg hover:border-fg hover:bg-surface-muted",
-  ghost: "bg-transparent text-fg hover:bg-surface-muted",
-  danger: "bg-danger text-white hover:opacity-90",
+    "border border-line-strong bg-transparent text-fg interactive:hover:border-fg interactive:hover:bg-surface-muted",
+  ghost: "bg-transparent text-fg interactive:hover:bg-surface-muted",
+  danger: "bg-danger text-white interactive:hover:opacity-90",
 };
 
 // Hauteur minimale de 44 px dès la taille « md » (cible tactile confortable).

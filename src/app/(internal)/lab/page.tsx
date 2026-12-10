@@ -111,12 +111,13 @@ export default function LabPage() {
               <div
                 key={tone}
                 {...(tone === "dark" ? { "data-surface": "dark" } : {})}
-                className="flex flex-col items-center gap-8 rounded-lg border border-line p-8"
+                className="flex min-w-0 flex-col items-center gap-8 rounded-lg border border-line p-6 sm:p-8"
                 data-testid={`brand-${tone}`}
               >
                 <Logo variant="full-signature" height={150} />
                 <Logo context="header-desktop" />
-                <div className="flex items-end gap-8">
+                {/* Rangée repliable : sur 393 px (iPhone), elle débordait de 19 px sous WebKit. */}
+                <div className="flex flex-wrap items-end justify-center gap-6 sm:gap-8">
                   <Logo variant="compact" height={96} />
                   <Logo context="loader" />
                   <Logo variant="symbol" height={32} />
