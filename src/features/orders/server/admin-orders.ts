@@ -37,6 +37,8 @@ export interface AdminOrderRow {
   source: string;
   isDemo: boolean;
   version: number;
+  /** Membre de l'équipe responsable du suivi (null : non affectée). */
+  assignedTo: string | null;
 }
 
 type RawRow = {
@@ -56,6 +58,7 @@ type RawRow = {
   source: string;
   is_demo: boolean;
   version: number;
+  assigned_to: string | null;
 };
 
 function toRow(r: RawRow): AdminOrderRow {
@@ -76,6 +79,7 @@ function toRow(r: RawRow): AdminOrderRow {
     source: r.source,
     isDemo: r.is_demo,
     version: r.version,
+    assignedTo: r.assigned_to,
   };
 }
 
@@ -108,10 +112,20 @@ function searchCondition(tx: Tx, q: string | null) {
   )`;
 }
 
+export type AssigneeFilter = "me" | "none" | null;
+
+/** Filtre d'affectation : « mes commandes » se résout sur l'identité serveur, jamais sur un paramètre. */
+function assigneeCondition(tx: Tx, filter: AssigneeFilter, userId: string) {
+  if (filter === "me") return tx`o.assigned_to = ${userId}::uuid`;
+  if (filter === "none") return tx`o.assigned_to is null`;
+  return tx`true`;
+}
+
 export interface OrderListQuery {
   queue: QueueKey | null;
   q: string | null;
   page: number;
+  assignee?: AssigneeFilter;
 }
 
 export async function listAdminOrders(
@@ -125,10 +139,11 @@ export async function listAdminOrders(
              o.delivery_zone_name, o.delivery_address->>'district' as district,
              (select coalesce(sum(oi.quantity), 0)::int from public.order_items oi where oi.order_id = o.id) as item_count,
              o.total_xof, o.delivery_fee_status, o.commercial_status::text, o.fulfillment_status::text,
-             o.payment_state::text, o.source, o.is_demo, o.version,
+             o.payment_state::text, o.source, o.is_demo, o.version, o.assigned_to,
              count(*) over ()::int as full_count
       from public.orders o
       where ${queueCondition(tx, query.queue)} and ${searchCondition(tx, query.q)}
+        and ${assigneeCondition(tx, query.assignee ?? null, userId)}
       order by o.placed_at desc, o.id
       limit ${ORDERS_PAGE_SIZE} offset ${offset}`;
     return { rows: rows.map(toRow), total: rows[0]?.full_count ?? 0 };
@@ -165,6 +180,8 @@ export interface DashboardOrders {
   /** Plus anciennes demandes en attente : le délai de rappel est l'indicateur clé. */
   oldestRequests: AdminOrderRow[];
   today: { count: number; total: Xof };
+  /** Commandes en cours (ni annulées ni clôturées) sans responsable, et celles de l'agent. */
+  assignment: { unassigned: number; mine: number };
 }
 
 export async function getDashboardOrders(userId: string): Promise<DashboardOrders> {
@@ -175,7 +192,7 @@ export async function getDashboardOrders(userId: string): Promise<DashboardOrder
              o.delivery_zone_name, o.delivery_address->>'district' as district,
              (select coalesce(sum(oi.quantity), 0)::int from public.order_items oi where oi.order_id = o.id) as item_count,
              o.total_xof, o.delivery_fee_status, o.commercial_status::text, o.fulfillment_status::text,
-             o.payment_state::text, o.source, o.is_demo, o.version
+             o.payment_state::text, o.source, o.is_demo, o.version, o.assigned_to
       from public.orders o where o.commercial_status = 'request'
       order by o.placed_at asc limit 5`;
     // « Aujourd'hui » au sens de Dakar, pas du serveur.
@@ -184,10 +201,16 @@ export async function getDashboardOrders(userId: string): Promise<DashboardOrder
       from public.orders
       where (placed_at at time zone 'Africa/Dakar')::date = (now() at time zone 'Africa/Dakar')::date
         and commercial_status <> 'cancelled'`;
+    const [assignment] = await tx<{ unassigned: number; mine: number }[]>`
+      select count(*) filter (where assigned_to is null)::int as unassigned,
+             count(*) filter (where assigned_to = ${userId}::uuid)::int as mine
+      from public.orders
+      where commercial_status not in ('cancelled', 'closed')`;
     return {
       counts,
       oldestRequests: oldest.map(toRow),
       today: { count: today?.n ?? 0, total: toXof(today?.total ?? 0) },
+      assignment: { unassigned: assignment?.unassigned ?? 0, mine: assignment?.mine ?? 0 },
     };
   });
 }
@@ -254,7 +277,7 @@ export async function getAdminOrder(
              o.delivery_address->>'district' as district, 0 as item_count,
              o.total_xof, o.subtotal_xof, o.delivery_fee_xof, o.delivery_fee_status,
              o.commercial_status::text, o.fulfillment_status::text, o.payment_state::text,
-             o.payment_method::text, o.customer_note, o.source, o.is_demo, o.version
+             o.payment_method::text, o.customer_note, o.source, o.is_demo, o.version, o.assigned_to
       from public.orders o where o.order_number = ${orderNumber}`;
     if (!order) return null;
 
@@ -370,6 +393,9 @@ export type TransitionOutcome =
 const HINT_MESSAGES: Record<string, string> = {
   version_conflict:
     "La commande a été modifiée entre-temps par un collègue. La page a été actualisée : vérifiez son état avant de recommencer.",
+  not_assignable: "Une commande annulée ou clôturée ne peut plus être affectée.",
+  invalid_assignee:
+    "Ce membre ne peut pas suivre de commandes (compte inactif ou droits insuffisants).",
   invalid_transition: "Cette étape n'est plus possible depuis l'état actuel de la commande.",
   insufficient_stock:
     "Stock disponible insuffisant pour confirmer : réapprovisionnez ou ajustez la commande avec le client.",
@@ -443,6 +469,61 @@ export async function addOrderNote(
   } catch (error) {
     const { code } = pgError(error);
     if (code === "42501" || code === "22023" || code === "P0002") return false;
+    throw error;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Affectation (D-046)
+// ---------------------------------------------------------------------------
+
+export interface OrderAssignee {
+  userId: string;
+  displayName: string;
+}
+
+/** Membres actifs pouvant suivre une commande (`orders.manage`), via `public.order_assignees()`. */
+export async function listOrderAssignees(userId: string): Promise<OrderAssignee[]> {
+  return withActor(asUser(userId), async (tx) => {
+    const rows = await tx<{ user_id: string; display_name: string }[]>`
+      select user_id, display_name from public.order_assignees()`;
+    return rows.map((r) => ({ userId: r.user_id, displayName: r.display_name }));
+  });
+}
+
+export type AssignOutcome =
+  | { ok: true; changed: boolean }
+  | {
+      ok: false;
+      reason:
+        "version_conflict" | "not_assignable" | "invalid_assignee" | "not_allowed" | "not_found";
+      message: string;
+    };
+
+export async function assignOrder(
+  userId: string,
+  input: { orderId: string; assignee: string | null; expectedVersion: number },
+): Promise<AssignOutcome> {
+  try {
+    const [row] = await withActor(
+      asUser(userId),
+      (tx) => tx<{ result: { changed?: boolean } }[]>`
+      select public.order_assign(${input.orderId}::uuid, ${input.assignee}::uuid,
+                                 ${input.expectedVersion}::int) as result`,
+    );
+    return { ok: true, changed: row?.result.changed !== false };
+  } catch (error) {
+    const { code, hint } = pgError(error);
+    if (code === "42501")
+      return {
+        ok: false,
+        reason: "not_allowed",
+        message: "Vous n'avez pas le droit d'affecter des commandes.",
+      };
+    if (code === "P0002")
+      return { ok: false, reason: "not_found", message: "Commande introuvable." };
+    if (hint === "version_conflict" || hint === "not_assignable" || hint === "invalid_assignee")
+      return { ok: false, reason: hint, message: HINT_MESSAGES[hint] ?? "Affectation refusée." };
     throw error;
   }
 }

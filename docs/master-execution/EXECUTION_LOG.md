@@ -162,3 +162,20 @@ Date UTC : 2026-12-10 | Commit de départ : `bca9e55`.
   E2E). E2E : 269 réussis, 6 ignorés volontairement (outil du laboratoire testé sur un seul
   navigateur ; navigation clavier non testée sur mobile), sur Chromium, Firefox, WebKit, Android
   simulé et iPhone simulé. BL-02 (sauf Edge), BL-03 et BL-04 levés.
+
+## Entrée 8 — Affectation des commandes (AD-03, D-046)
+
+Date UTC : 2026-12-10 | Commit de départ : `b3da627`.
+
+- Migration `20261210130000_order_assignment.sql` : axe d'historique `assignment`, écriture
+  directe de `assigned_to` révoquée, `public.order_assign` et `public.order_assignees`,
+  politique de lecture de l'historique excluant notes et affectations pour le client.
+- Console : carte « Suivi » sur la fiche, colonne « Responsable » et filtre par responsable
+  dans la liste, bloc « Suivi » sur le tableau de bord, libellés d'historique.
+- Tests : `70_order_assignment` (20 assertions), `50_staff_console` mis à jour (écriture
+  directe refusée), 3 tests d'intégration, 2 scénarios E2E × 2 navigateurs locaux.
+- Résultats locaux : `pnpm check` (299 unitaires), `pnpm test:db` tout réussi (34 tests
+  d'intégration), E2E Chromium + Android 112 réussis, 2 ignorés volontairement. Firefox, WebKit
+  et iPhone : exécutés uniquement par la CI après envoi.
+- Contrôle visuel à 1440, 1024 et 390 px : aucun débordement, aucune erreur console ; référence
+  de commande empêchée de passer à la ligne dans le tableau.

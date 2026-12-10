@@ -146,11 +146,9 @@ select tests.assert_fails($$update public.orders set contact_phone = '+221770000
   '42501', 'coordonnées figées non modifiables directement');
 select tests.assert_fails($$update public.orders set internal_note = 'x' where id = '50000000-0000-4000-8000-0000000000d1'$$,
   '42501', 'colonne internal_note fermée (lisible par le client) : notes dans le journal');
-update public.orders set assigned_to = :demo_sup where id = '50000000-0000-4000-8000-0000000000d1';
-select tests.assert((select assigned_to = :demo_sup from public.orders where id = '50000000-0000-4000-8000-0000000000d1'),
-  'affectation à un membre actif');
+-- Affectation : uniquement par public.order_assign depuis 20261210130000 (voir 70_order_assignment).
 select tests.assert_fails($$update public.orders set assigned_to = '50000000-0000-4000-8000-0000000000c1' where id = '50000000-0000-4000-8000-0000000000d1'$$,
-  '23514', 'affectation à un client refusée');
+  '42501', 'affectation directe refusée (fonction contrôlée obligatoire)');
 select tests.assert(public.order_add_note('50000000-0000-4000-8000-0000000000d1', '  Client injoignable [TEST]  ') > 0,
   'note interne ajoutée');
 select tests.assert((select reason = 'Client injoignable [TEST]' and actor_id = :demo_mgr from public.order_events

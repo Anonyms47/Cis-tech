@@ -10,10 +10,12 @@ import {
 } from "@/features/inventory/server/stock";
 import {
   addOrderNote,
+  assignOrder,
   countOrdersByQueue,
   getAdminOrder,
   getDashboardOrders,
   listAdminOrders,
+  listOrderAssignees,
   transitionOrder,
 } from "@/features/orders/server/admin-orders";
 import { ORDER_QUEUES } from "@/features/orders/workflow";
@@ -195,5 +197,98 @@ describe("console : écritures contrôlées", () => {
     expect(summary.low).toBeNull();
     expect(summary.demoQuantities).toBe(true);
     expect((await listStock(SUPPORT, { filter: "tous", q: null, page: 1 })).total).toBe(0);
+  });
+});
+
+describe("console : affectation des commandes (D-046)", () => {
+  async function freshOrder(): Promise<{ id: string; number: string; version: number }> {
+    return withActor(asService, async (tx) => {
+      const payload = {
+        lines: [{ variant_id: order.variantId, quantity: 1 }],
+        contact: { name: "[DÉMO] Client affectation", phone: "+221770000161" },
+        delivery: { district: "Plateau", landmark: "Repère fictif" },
+        payment_method: "cash_on_delivery",
+      };
+      const [row] = await tx<{ id: string }[]>`
+        select (private.place_order(${tx.json(payload)}, ${`it-assign-${randomUUID()}`}, ${"d".repeat(64)}, true) ->> 'order_id') as id`;
+      const [created] = await tx<{ order_number: string; version: number }[]>`
+        select order_number, version from public.orders where id = ${row?.id ?? ""}::uuid`;
+      return {
+        id: row?.id ?? "",
+        number: created?.order_number ?? "",
+        version: created?.version ?? 1,
+      };
+    });
+  }
+
+  it("seuls les membres actifs avec orders.manage sont proposés ; lisible avec orders.read", async () => {
+    const ids = (await listOrderAssignees(MANAGER)).map((a) => a.userId);
+    expect(ids).toEqual(expect.arrayContaining([OWNER, MANAGER, OPERATOR]));
+    expect(ids).not.toContain(SUPPORT);
+    expect(ids).not.toContain(CATALOG);
+    expect((await listOrderAssignees(SUPPORT)).length).toBeGreaterThan(0);
+    await expect(listOrderAssignees(CATALOG)).rejects.toMatchObject({ code: "42501" });
+  });
+
+  it("affecte, filtre « mes commandes / non affectées », journalise, puis refuse une version périmée", async () => {
+    const target = await freshOrder();
+    const unassigned = await listAdminOrders(MANAGER, {
+      queue: null,
+      q: target.number,
+      page: 1,
+      assignee: "none",
+    });
+    expect(unassigned.rows.map((r) => r.id)).toEqual([target.id]);
+
+    const result = await assignOrder(MANAGER, {
+      orderId: target.id,
+      assignee: OPERATOR,
+      expectedVersion: target.version,
+    });
+    expect(result).toEqual({ ok: true, changed: true });
+
+    const mine = await listAdminOrders(OPERATOR, {
+      queue: null,
+      q: target.number,
+      page: 1,
+      assignee: "me",
+    });
+    expect(mine.rows[0]?.assignedTo).toBe(OPERATOR);
+    expect(
+      (await listAdminOrders(MANAGER, { queue: null, q: target.number, page: 1, assignee: "me" }))
+        .total,
+    ).toBe(0);
+
+    const detail = await getAdminOrder(MANAGER, target.number);
+    expect(detail?.assignedTo).toBe(OPERATOR);
+    expect(detail?.events.some((e) => e.axis === "assignment" && e.to === OPERATOR)).toBe(true);
+
+    const stale = await assignOrder(MANAGER, {
+      orderId: target.id,
+      assignee: null,
+      expectedVersion: target.version,
+    });
+    expect(stale).toMatchObject({ ok: false, reason: "version_conflict" });
+
+    const dashboard = await getDashboardOrders(OPERATOR);
+    expect(dashboard.assignment.mine).toBeGreaterThanOrEqual(1);
+  });
+
+  it("refuse le service client et un membre non éligible", async () => {
+    const target = await freshOrder();
+    expect(
+      await assignOrder(SUPPORT, {
+        orderId: target.id,
+        assignee: SUPPORT,
+        expectedVersion: target.version,
+      }),
+    ).toMatchObject({ ok: false, reason: "not_allowed" });
+    expect(
+      await assignOrder(MANAGER, {
+        orderId: target.id,
+        assignee: CATALOG,
+        expectedVersion: target.version,
+      }),
+    ).toMatchObject({ ok: false, reason: "invalid_assignee" });
   });
 });

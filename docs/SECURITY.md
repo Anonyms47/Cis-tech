@@ -93,9 +93,9 @@ hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMI
   (pseudonymisé SHA-256), actions d'équipe 60 / min.
 - **Autorisation** : garde de page (`staffPageAccess`), garde d'action (`requirePermission`),
   puis RLS et fonctions `SECURITY DEFINER` qui revérifient la permission en base.
-- **Commandes** : `UPDATE` direct limité à la colonne `assigned_to` (membre actif) ; toute
-  transition passe par `order_transition` avec verrou de version ; notes internes dans le
-  journal d'événements, jamais visibles du client.
+- **Commandes** : aucun `UPDATE` direct (même `assigned_to`, D-046) ; toute transition passe par
+  `order_transition` et toute affectation par `order_assign`, avec verrou de version ; notes
+  internes et affectations dans le journal d'événements, jamais visibles du client.
 - **Stock** : `adjust_stock` exige `inventory.adjust`, un motif, une note, une clé
   d'idempotence, et refuse d'entamer le stock réservé.
 - **Redirection après connexion** : chemins `/admin…` uniquement (pas de `//`, `\`,

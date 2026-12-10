@@ -213,6 +213,52 @@ test.describe("console d'équipe — traitement", () => {
   });
 });
 
+test.describe("console d'équipe — affectation", () => {
+  test("m'affecter, réaffecter, retrouver dans « Mes commandes » ; historique tracé", async ({
+    page,
+  }) => {
+    const order = await createDemoOrder();
+    await loginAs(page, "commandes", `/admin/commandes/${order.number}`);
+    const assignee = page.getByTestId("order-assignee");
+    await expect(assignee).toHaveText("Personne");
+    await page.getByRole("button", { name: "M'affecter" }).click();
+    await expect(
+      page.getByRole("status").filter({ hasText: "Vous suivez maintenant cette commande." }),
+    ).toBeVisible();
+    await expect(assignee).toContainText("Vous");
+    await expect(page.getByRole("button", { name: "M'affecter" })).toHaveCount(0);
+    const history = page
+      .locator("section")
+      .filter({ has: page.getByRole("heading", { name: "Historique" }) });
+    await expect(history.getByText(/^Affectée à /)).toBeVisible();
+    await expectNoA11yViolations(page);
+
+    await page.goto(`/admin/commandes?suivi=moi&q=${order.number}`);
+    await expect(
+      page.locator('a[aria-current="page"]', { hasText: "Mes commandes" }),
+    ).toBeVisible();
+    await expect(page.getByText("1 commande", { exact: false }).first()).toBeVisible();
+
+    await page.goto(`/admin/commandes/${order.number}`);
+    await page.getByLabel("Affecter à").selectOption({ label: "Personne (non affectée)" });
+    await page.getByRole("button", { name: "Valider" }).click();
+    await expect(
+      page.getByRole("status").filter({ hasText: "Commande désaffectée." }),
+    ).toBeVisible();
+    await expect(assignee).toHaveText("Personne");
+    await expect(history.getByText("Désaffectée")).toBeVisible();
+  });
+
+  test("service client : voit le responsable, ne peut pas affecter", async ({ page }) => {
+    const order = await createDemoOrder();
+    await loginAs(page, "service-client", `/admin/commandes/${order.number}`);
+    await expect(page.getByTestId("order-assignee")).toHaveText("Personne");
+    await expect(page.getByText("Votre rôle permet de consulter, pas d'affecter.")).toBeVisible();
+    await expect(page.getByLabel("Affecter à")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "M'affecter" })).toHaveCount(0);
+  });
+});
+
 test.describe("console d'équipe — stock", () => {
   test("réception justifiée appliquée ; sortie au-delà du disponible refusée", async ({ page }) => {
     const { sku } = await createDemoOrder();

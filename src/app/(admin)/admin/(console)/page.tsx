@@ -1,4 +1,4 @@
-import { ArrowRight, PackageX } from "lucide-react";
+import { ArrowRight, PackageX, UserRound, UsersRound } from "lucide-react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 
@@ -92,6 +92,7 @@ export default async function AdminOverviewPage() {
         ) : null}
 
         <div className="flex min-w-0 flex-col gap-5">
+          {orders ? <AssignmentPanel orders={orders} /> : null}
           {stock ? <StockPanel stock={stock} /> : null}
           {orders ? (
             <Panel title="Aujourd'hui">
@@ -170,6 +171,44 @@ function QueueGrid({ orders }: { orders: DashboardOrders }) {
         })}
       </ul>
     </section>
+  );
+}
+
+/** Répartition du suivi (D-046) : commandes en cours, hors annulées et clôturées. */
+function AssignmentPanel({ orders }: { orders: DashboardOrders }) {
+  const items = [
+    {
+      href: "/admin/commandes?suivi=moi",
+      label: "Mes commandes en cours",
+      count: orders.assignment.mine,
+      Icon: UserRound,
+    },
+    {
+      href: "/admin/commandes?suivi=libre",
+      label: "En cours sans responsable",
+      count: orders.assignment.unassigned,
+      Icon: UsersRound,
+    },
+  ];
+  return (
+    <Panel title="Suivi">
+      <ul className="flex flex-col gap-2">
+        {items.map(({ href, label, count, Icon }) => (
+          <li key={href}>
+            <Link
+              href={href as Route}
+              className="flex min-h-14 items-center gap-3 rounded-lg bg-surface-muted px-4 py-3 hover:bg-surface-raised"
+            >
+              <Icon aria-hidden="true" className="size-5 text-fg-muted" />
+              <span className="flex-1 font-medium text-fg">{label}</span>
+              <span className="font-display text-2xl font-medium text-fg tabular-nums">
+                {count}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Panel>
   );
 }
 

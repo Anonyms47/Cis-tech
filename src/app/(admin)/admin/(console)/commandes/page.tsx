@@ -7,7 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import {
   countOrdersByQueue,
   listAdminOrders,
+  listOrderAssignees,
   ORDERS_PAGE_SIZE,
+  type AssigneeFilter,
 } from "@/features/orders/server/admin-orders";
 import { isQueueKey, ORDER_QUEUES, type QueueKey } from "@/features/orders/workflow";
 import { formatXof } from "@/lib/commerce/money";
@@ -22,16 +24,27 @@ type Search = Promise<{
   file?: string | string[];
   q?: string | string[];
   page?: string | string[];
+  suivi?: string | string[];
 }>;
+
+/** Paramètre d'URL « suivi » : `moi` ou `libre` (lisible et partageable entre collègues). */
+const ASSIGNEE_PARAM: Record<string, Exclude<AssigneeFilter, null>> = { moi: "me", libre: "none" };
+const ASSIGNEE_SLUG: Record<Exclude<AssigneeFilter, null>, string> = { me: "moi", none: "libre" };
 
 function first(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
-function href(params: { file: QueueKey | null; q: string | null; page?: number }): Route {
+function href(params: {
+  file: QueueKey | null;
+  q: string | null;
+  page?: number;
+  assignee?: AssigneeFilter;
+}): Route {
   const search = new URLSearchParams();
   if (params.file) search.set("file", params.file);
   if (params.q) search.set("q", params.q);
+  if (params.assignee) search.set("suivi", ASSIGNEE_SLUG[params.assignee]);
   if (params.page && params.page > 1) search.set("page", String(params.page));
   const query = search.toString();
   return (query ? `/admin/commandes?${query}` : "/admin/commandes") as Route;
@@ -46,11 +59,19 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
   const file = isQueueKey(fileParam) ? fileParam : null;
   const q = first(raw.q)?.trim().slice(0, 80) || null;
   const page = Math.max(1, Math.min(500, Number.parseInt(first(raw.page) ?? "1", 10) || 1));
+  const assignee: AssigneeFilter = ASSIGNEE_PARAM[first(raw.suivi) ?? ""] ?? null;
 
-  const [{ rows, total }, counts] = await Promise.all([
-    listAdminOrders(session.userId, { queue: file, q, page }),
+  const [{ rows, total }, counts, assignees] = await Promise.all([
+    listAdminOrders(session.userId, { queue: file, q, page, assignee }),
     countOrdersByQueue(session.userId),
+    listOrderAssignees(session.userId),
   ]);
+  const ownerLabel = (userId: string | null) =>
+    userId === null
+      ? "Non affectée"
+      : userId === session.userId
+        ? "Vous"
+        : (assignees.find((a) => a.userId === userId)?.displayName ?? "Membre de l'équipe");
   const pages = Math.max(1, Math.ceil(total / ORDERS_PAGE_SIZE));
   const current = file ? ORDER_QUEUES.find((queue) => queue.key === file) : null;
 
@@ -64,6 +85,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
       <div className="px-4 sm:px-8">
         <form role="search" action="/admin/commandes" className="mb-4 flex gap-2">
           {file ? <input type="hidden" name="file" value={file} /> : null}
+          {assignee ? <input type="hidden" name="suivi" value={ASSIGNEE_SLUG[assignee]} /> : null}
           <label htmlFor="recherche-commandes" className="sr-only">
             Rechercher une commande
           </label>
@@ -95,7 +117,11 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
         >
           <ul className="flex w-max gap-2">
             <li>
-              <QueueTab label="Toutes" active={file === null} href={href({ file: null, q })} />
+              <QueueTab
+                label="Toutes"
+                active={file === null}
+                href={href({ file: null, q, assignee })}
+              />
             </li>
             {ORDER_QUEUES.map((queue) => (
               <li key={queue.key}>
@@ -103,7 +129,28 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                   label={queue.label}
                   count={counts[queue.key]}
                   active={file === queue.key}
-                  href={href({ file: queue.key, q })}
+                  href={href({ file: queue.key, q, assignee })}
+                />
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Responsable" className="mb-4">
+          <ul className="flex flex-wrap gap-2">
+            {(
+              [
+                [null, "Tous les responsables"],
+                ["me", "Mes commandes"],
+                ["none", "Non affectées"],
+              ] as const
+            ).map(([value, label]) => (
+              <li key={label}>
+                <QueueTab
+                  label={label}
+                  active={assignee === value}
+                  href={href({ file, q, assignee: value })}
+                  subtle
                 />
               </li>
             ))}
@@ -143,6 +190,9 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                       <StatusPill axis="payment" value={order.payment} />
                       {order.isDemo ? <Badge tone="demo">Démo</Badge> : null}
                     </div>
+                    <p className="mt-2 text-sm text-fg-muted">
+                      Responsable : {ownerLabel(order.assignedTo)}
+                    </p>
                   </Link>
                 </li>
               ))}
@@ -150,7 +200,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
 
             {/* Bureau : tableau, défilement horizontal local si besoin */}
             <div className="relative hidden overflow-x-auto rounded-xl bg-surface shadow-xs md:block">
-              <table className="w-full min-w-[52rem] text-left text-sm">
+              <table className="w-full min-w-[60rem] text-left text-sm">
                 <caption className="sr-only">
                   Liste des commandes{current ? ` — ${current.label}` : ""}
                 </caption>
@@ -168,6 +218,9 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                     <th scope="col" className="px-4 py-3 font-medium">
                       États
                     </th>
+                    <th scope="col" className="px-4 py-3 font-medium">
+                      Responsable
+                    </th>
                     <th scope="col" className="px-4 py-3 text-right font-medium">
                       Montant
                     </th>
@@ -179,11 +232,13 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                       <td className="px-4 py-3 align-top">
                         <Link
                           href={`/admin/commandes/${order.orderNumber}` as Route}
-                          className="font-medium text-fg underline-offset-4 hover:underline"
+                          className="font-medium whitespace-nowrap text-fg underline-offset-4 hover:underline"
                         >
                           {order.orderNumber}
                         </Link>
-                        <p className="text-fg-muted">{formatShortDateTime(order.placedAt)}</p>
+                        <p className="whitespace-nowrap text-fg-muted">
+                          {formatShortDateTime(order.placedAt)}
+                        </p>
                       </td>
                       <td className="px-4 py-3 align-top">
                         <p className="text-fg">{order.contactName}</p>
@@ -205,6 +260,14 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                           {order.isDemo ? <Badge tone="demo">Démo</Badge> : null}
                         </div>
                       </td>
+                      <td
+                        className={cn(
+                          "px-4 py-3 align-top",
+                          order.assignedTo === null ? "text-fg-muted" : "text-fg",
+                        )}
+                      >
+                        {ownerLabel(order.assignedTo)}
+                      </td>
                       <td className="px-4 py-3 text-right align-top">
                         <p className="font-medium text-fg tabular-nums">{formatXof(order.total)}</p>
                         <p className="text-fg-muted">
@@ -219,7 +282,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           </>
         ) : (
           <div className="rounded-xl bg-surface p-8 text-center text-fg-muted">
-            {q || file ? (
+            {q || file || assignee ? (
               <>
                 Aucun résultat.{" "}
                 <Link href="/admin/commandes" className="font-medium text-link underline">
@@ -236,7 +299,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           <nav aria-label="Pagination" className="mt-5 flex items-center justify-between gap-3">
             <PageLink
               disabled={page <= 1}
-              href={href({ file, q, page: page - 1 })}
+              href={href({ file, q, assignee, page: page - 1 })}
               direction="prev"
             />
             <span className="text-sm text-fg-muted">
@@ -244,7 +307,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
             </span>
             <PageLink
               disabled={page >= pages}
-              href={href({ file, q, page: page + 1 })}
+              href={href({ file, q, assignee, page: page + 1 })}
               direction="next"
             />
           </nav>
@@ -259,11 +322,14 @@ function QueueTab({
   count,
   active,
   href: target,
+  subtle = false,
 }: {
   label: string;
   count?: number;
   active: boolean;
   href: Route;
+  /** Filtre secondaire : contour plutôt qu'aplat, pour ne pas concurrencer les files. */
+  subtle?: boolean;
 }) {
   return (
     <Link
@@ -271,8 +337,11 @@ function QueueTab({
       aria-current={active ? "page" : undefined}
       className={cn(
         "flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium whitespace-nowrap transition-colors",
+        subtle && "h-11",
         active
-          ? "bg-interactive text-on-interactive"
+          ? subtle
+            ? "bg-surface text-fg ring-2 ring-fg ring-inset"
+            : "bg-interactive text-on-interactive"
           : "bg-surface text-fg ring-1 ring-line ring-inset hover:ring-line-strong",
       )}
     >

@@ -4,10 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { OrderActions, OrderNoteForm } from "@/components/admin/order-actions";
+import { OrderAssignment } from "@/components/admin/order-assignment";
 import { ForbiddenNotice, Panel, StatusPill } from "@/components/admin/ui";
 import { Badge } from "@/components/ui/badge";
 import { ORDER_NUMBER_PATTERN } from "@/features/checkout/server/tracking";
-import { getAdminOrder } from "@/features/orders/server/admin-orders";
+import { getAdminOrder, listOrderAssignees } from "@/features/orders/server/admin-orders";
 import { availableActions, STAFF_STATUS_LABELS, type Axis } from "@/features/orders/workflow";
 import { formatXof } from "@/lib/commerce/money";
 import { formatDateTime, formatShortDateTime } from "@/lib/locale/dates";
@@ -36,9 +37,10 @@ const SOURCES: Record<string, string> = {
   assistant: "Assistant",
 };
 
-function eventText(axis: string, to: string): string {
+function eventText(axis: string, to: string, nameOf: (userId: string) => string): string {
   if (axis === "creation") return "Demande enregistrée";
   if (axis === "note") return "Note interne";
+  if (axis === "assignment") return to === "none" ? "Désaffectée" : `Affectée à ${nameOf(to)}`;
   const label = STAFF_STATUS_LABELS[axis as Axis]?.[to] ?? to;
   const prefix =
     axis === "payment" ? "Paiement" : axis === "fulfillment" ? "Logistique" : "Commande";
@@ -63,6 +65,10 @@ export default async function AdminOrderPage({ params }: { params: Params }) {
     order.paymentMethod,
   );
   const canManage = session.permissions.has("orders.manage");
+  // Noms résolus par `order_assignees()` (membres actifs) ; un ancien membre reste anonyme.
+  const assignees = await listOrderAssignees(session.userId);
+  const nameOf = (userId: string) =>
+    assignees.find((a) => a.userId === userId)?.displayName ?? "Membre de l'équipe";
   const canSeeStock = session.permissions.has("inventory.read");
   const shortage =
     order.commercial === "request" &&
@@ -124,6 +130,20 @@ export default async function AdminOrderPage({ params }: { params: Params }) {
                 Consultation seule : votre rôle ne permet pas de modifier les commandes.
               </p>
             )}
+          </Panel>
+
+          <Panel title="Suivi">
+            <OrderAssignment
+              orderId={order.id}
+              orderNumber={order.orderNumber}
+              version={order.version}
+              assignedTo={order.assignedTo}
+              assignedName={order.assignedTo ? nameOf(order.assignedTo) : null}
+              currentUserId={session.userId}
+              assignees={canManage ? assignees : []}
+              canManage={canManage}
+              frozen={order.commercial === "cancelled" || order.commercial === "closed"}
+            />
           </Panel>
 
           <Panel title="Client">
@@ -268,7 +288,7 @@ export default async function AdminOrderPage({ params }: { params: Params }) {
             <ol className="flex flex-col gap-4">
               {order.events.map((event) => (
                 <li key={event.id} className="relative border-l-2 border-line pl-4">
-                  <p className="font-medium text-fg">{eventText(event.axis, event.to)}</p>
+                  <p className="font-medium text-fg">{eventText(event.axis, event.to, nameOf)}</p>
                   {event.reason && event.axis !== "creation" ? (
                     <p
                       className={event.axis === "note" ? "mt-0.5 text-fg" : "mt-0.5 text-fg-muted"}
