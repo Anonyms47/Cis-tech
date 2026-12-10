@@ -4,6 +4,7 @@
  * par `assertRealOperationAllowed` côté serveur. Un bouton masqué n'est pas une sécurité.
  */
 import type { Env } from "@/config/env.schema";
+import { isCisTechPublicNumber } from "@/config/business";
 import { AppError } from "@/lib/errors";
 
 export type RealOperation = "orders" | "payments" | "notifications";
@@ -39,7 +40,11 @@ export function resolveOrderWhatsAppNumber(
   env: Pick<Env, "DEMO_MODE" | "DEMO_WHATSAPP_NUMBER" | "ENABLE_REAL_ORDERS">,
   configuredBusinessNumber: string | null,
 ): string | null {
-  if (env.DEMO_MODE) return env.DEMO_WHATSAPP_NUMBER ?? null;
+  if (env.DEMO_MODE) {
+    const testNumber = env.DEMO_WHATSAPP_NUMBER ?? null;
+    // Double verrou : même si la configuration était contournée, jamais un numéro de CIS-TECH.
+    return testNumber && !isCisTechPublicNumber(testNumber) ? testNumber : null;
+  }
   if (!env.ENABLE_REAL_ORDERS) return null;
   return configuredBusinessNumber;
 }

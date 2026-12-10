@@ -18,18 +18,20 @@ function watchPage(page: Page) {
 }
 
 test.describe("socle technique", () => {
-  test("page d'attente : chargement propre, démonstration identifiée, noindex", async ({
-    page,
-  }) => {
+  test("accueil : chargement propre, démonstration identifiée, noindex", async ({ page }) => {
     const problems = watchPage(page);
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
     await expect(page.getByTestId("demo-banner")).toContainText("non officielle");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    const logo = page.getByRole("img", { name: /^CIS-TECH — La Technologie à portée de main$/ });
+    // Signature complète (avec slogan) dans le pied de page, à sa hauteur de référence.
+    const logo = page
+      .getByRole("contentinfo")
+      .getByRole("img", { name: /^CIS-TECH — La Technologie à portée de main$/ });
+    await logo.scrollIntoViewIfNeeded();
     await expect(logo).toBeVisible();
-    expect((await logo.boundingBox())?.height).toBe(160);
+    expect((await logo.boundingBox())?.height).toBe(128);
     expect(problems).toEqual([]);
   });
 
@@ -89,7 +91,7 @@ test.describe("socle technique", () => {
     await expect(page.getByRole("heading", { name: "Page introuvable" })).toBeVisible();
   });
 
-  test("accessibilité automatisée (axe, WCAG 2.2 AA) — page d'attente", async ({ page }) => {
+  test("accessibilité automatisée (axe, WCAG 2.2 AA) — accueil", async ({ page }) => {
     await page.goto("/");
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Minus, Plus, Share2 } from "lucide-react";
+import { Check, Share2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -9,6 +9,7 @@ import { AvailabilityLabel, isPurchasable } from "@/components/commerce/availabi
 import { FavoriteButton } from "@/components/commerce/favorite-button";
 import { ProductImageFallback } from "@/components/commerce/product-image-fallback";
 import { ProductPhoto } from "@/components/commerce/product-photo";
+import { QuantityStepper } from "@/components/commerce/quantity-stepper";
 import { Button } from "@/components/ui/button";
 import { addToCart, MAX_LINE_QUANTITY } from "@/features/cart/store";
 import type { ProductDetail } from "@/features/catalog/types";
@@ -214,33 +215,12 @@ export function ProductPurchase({ product, initialSku }: Props) {
             <span id={`${statusId}-qty`} className="text-sm font-semibold">
               Quantité
             </span>
-            <div
-              role="group"
-              aria-labelledby={`${statusId}-qty`}
-              className="inline-flex h-11 items-center rounded-md border border-line-strong"
-            >
-              <button
-                type="button"
-                className="grid size-11 place-items-center disabled:text-fg-subtle"
-                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                disabled={quantity <= 1}
-                aria-label="Diminuer la quantité"
-              >
-                <Minus aria-hidden="true" className="size-4" />
-              </button>
-              <output className="tabular w-8 text-center text-sm font-semibold" aria-live="polite">
-                {quantity}
-              </output>
-              <button
-                type="button"
-                className="grid size-11 place-items-center disabled:text-fg-subtle"
-                onClick={() => setQuantity((q) => Math.min(MAX_LINE_QUANTITY, q + 1))}
-                disabled={quantity >= MAX_LINE_QUANTITY}
-                aria-label="Augmenter la quantité"
-              >
-                <Plus aria-hidden="true" className="size-4" />
-              </button>
-            </div>
+            <QuantityStepper
+              value={quantity}
+              max={MAX_LINE_QUANTITY}
+              onChange={setQuantity}
+              labelledBy={`${statusId}-qty`}
+            />
           </div>
 
           {/* Actions : barre collante en bas d'écran sur mobile. */}

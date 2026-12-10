@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { isCisTechPublicNumber } from "@/config/business";
 import { AppError } from "@/lib/errors";
 import { buildWhatsAppLink } from "@/lib/whatsapp/link";
 import {
@@ -61,5 +62,27 @@ describe("WhatsApp en démonstration", () => {
       "https://wa.me/221780000001?text=Bonjour%20%26%20merci",
     );
     expect(() => buildWhatsAppLink("abc", "x")).toThrow();
+  });
+});
+
+describe("numéros publics de CIS-TECH", () => {
+  it("ne sont jamais utilisés comme destinataire en démonstration", () => {
+    for (const number of ["+221764448100", "+221776252837"]) {
+      const env = { ...makeEnv(), DEMO_WHATSAPP_NUMBER: number };
+      expect(resolveOrderWhatsAppNumber(env, number)).toBeNull();
+    }
+  });
+
+  it("sont refusés comme numéro de test dans la configuration", () => {
+    expect(() => makeEnv({ DEMO_WHATSAPP_NUMBER: "+221776252837" })).toThrow(
+      /numéro public de CIS-TECH/,
+    );
+  });
+
+  it("sont reconnus quel que soit le format", () => {
+    for (const value of ["+221 76 444 81 00", "0022176 444 8100", "77 625 28 37", "76131803"]) {
+      expect(isCisTechPublicNumber(value)).toBe(true);
+    }
+    expect(isCisTechPublicNumber("+221780000001")).toBe(false);
   });
 });

@@ -60,3 +60,13 @@ const currencyFormatter = new Intl.NumberFormat(LOCALE.intlLocale, {
 export function formatXof(amount: Xof): string {
   return currencyFormatter.format(amount);
 }
+
+const numberFormatter = new Intl.NumberFormat(LOCALE.intlLocale, {
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
+});
+
+/** Montant sans devise (« 12 500 »), pour les modèles qui écrivent déjà « F CFA ». */
+export function formatXofNumber(amount: Xof): string {
+  return numberFormatter.format(amount);
+}

@@ -7,6 +7,8 @@
  */
 import { z } from "zod";
 
+import { isCisTechPublicNumber } from "./business";
+
 export const APP_ENVIRONMENTS = ["development", "preview", "production"] as const;
 export type AppEnvironment = (typeof APP_ENVIRONMENTS)[number];
 
@@ -133,6 +135,12 @@ export const envSchema = z
       );
     }
 
+    if (env.DEMO_WHATSAPP_NUMBER && isCisTechPublicNumber(env.DEMO_WHATSAPP_NUMBER)) {
+      issue(
+        "DEMO_WHATSAPP_NUMBER",
+        "Le numéro de test ne peut pas être un numéro public de CIS-TECH.",
+      );
+    }
     if (env.DATABASE_URL && !env.ORDER_TOKEN_SECRET) {
       issue(
         "ORDER_TOKEN_SECRET",

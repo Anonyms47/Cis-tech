@@ -9,15 +9,28 @@ import { isAuthorized } from "@/lib/security/basic-auth";
  *
  * 1. Restriction d'accès RÉELLE des déploiements privés (préproduction / démonstration).
  *    robots.txt et noindex ne constituent PAS une protection d'accès. Depuis la Phase 0.1,
- *    AUCUN chemin n'est exclu : pages, API, fichiers de marque, ressources de build
- *    (`_next/static`, dont le JavaScript contient les textes de la proposition) et
- *    optimiseur d'images exigent l'authentification. Le navigateur renvoie automatiquement
+ *    aucun chemin n'est exclu, sauf les photos publiques du catalogue (D-032) : pages, API,
+ *    fichiers de marque, ressources de build (`_next/static`, dont le JavaScript contient
+ *    les textes de la proposition) et optimiseur d'images exigent l'authentification. Le navigateur renvoie automatiquement
  *    les identifiants aux ressources de même origine.
  *
  * 2. CSP à nonce : un nonce aléatoire par requête, transmis à Next.js (en-tête de requête)
  *    qui l'applique à ses scripts, et renvoyé au navigateur (en-tête de réponse).
  */
 let env: Env | undefined;
+
+/**
+ * Seule exception à la restriction d'accès (D-032) : les photos du catalogue observé,
+ * déjà publiques sur le site officiel, au nom haché exact. L'optimiseur d'images de
+ * Next.js les relit par une sous-requête interne SANS en-têtes : sans cette exception,
+ * aucune photo ne s'afficherait en préproduction. `/_next/image`, les pages, les API,
+ * les fichiers de marque et le JavaScript restent protégés.
+ */
+const PUBLIC_CATALOG_IMAGE = /^\/images\/catalog\/[0-9a-f]{16}\.(?:jpg|png|webp)$/;
+
+export function isGateExempt(pathname: string): boolean {
+  return PUBLIC_CATALOG_IMAGE.test(pathname);
+}
 
 export function proxy(request: NextRequest) {
   env ??= parseEnv(process.env);
@@ -27,7 +40,7 @@ export function proxy(request: NextRequest) {
   const password = env.PREVIEW_BASIC_AUTH_PASSWORD;
   const gateEnabled = env.APP_ENV === "preview" || Boolean(user && password);
 
-  if (gateEnabled && user && password) {
+  if (gateEnabled && user && password && !isGateExempt(request.nextUrl.pathname)) {
     if (!isAuthorized(request.headers.get("authorization"), { user, password })) {
       return new NextResponse("Accès restreint — démonstration privée.", {
         status: 401,
@@ -56,6 +69,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Tous les chemins : la restriction d'accès ne connaît pas d'exception.
+  // Tous les chemins ; seule exception de la restriction d'accès : voir isGateExempt (D-032).
   matcher: ["/:path*"],
 };

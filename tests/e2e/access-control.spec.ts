@@ -31,6 +31,12 @@ test.describe("restriction d'accès de la préproduction", () => {
     "/brand/logos/logo-primary-on-light.png",
     "/brand/favicons/favicon.ico",
     "/_next/image?url=%2Fimages%2Fproduit.png&w=64&q=75",
+    // D-032 : seules les photos du catalogue au nom haché exact sont publiques.
+    "/images/catalog/",
+    "/images/catalog/ABCDEF0123456789.png",
+    "/images/catalog/0123456789abcdef.svg",
+    "/images/catalog/../../brand/favicons/favicon.ico",
+    "/images/autre/0123456789abcdef.png",
   ]) {
     test(`refuse ${path} sans identifiants`, async () => {
       const response = await anonymous.get(path);
@@ -49,6 +55,17 @@ test.describe("restriction d'accès de la préproduction", () => {
       headers: { authorization: validAuthorization() },
     });
     expect(authorized.status).toBe(200);
+  });
+
+  test("D-032 : une photo publique du catalogue est servie sans identifiants", async () => {
+    const response = await anonymous.get("/images/catalog/015d0c3902867ebc.png");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toMatch(/^image\//);
+    // L'optimiseur, lui, reste protégé pour un appelant externe.
+    const optimized = await anonymous.get(
+      "/_next/image?url=%2Fimages%2Fcatalog%2F015d0c3902867ebc.png&w=64&q=75",
+    );
+    expect(optimized.status).toBe(401);
   });
 
   test("refuse des identifiants erronés", async () => {

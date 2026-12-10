@@ -110,6 +110,8 @@ echo "  commandes créées : $COUNT ; identifiants distincts renvoyés : $DISTIN
 echo "Toutes les vérifications du moteur de commande ont réussi."
 
 echo "Intégration TypeScript ↔ PostgreSQL (rôle app_server, RLS) :"
+# Les tests d'intégrité ont purgé les données fictives : on les recharge (zones, stocks).
+run "$WORK/supabase/seeds/20_demo_operations.sql"
 "${PSQL[@]}" -f "$ROOT/scripts/db/dev-fixtures.sql" >/dev/null
 chmod 755 "$WORK"
 TEST_DATABASE_URL="postgres://app_server@127.0.0.1:$PORT/postgres" \

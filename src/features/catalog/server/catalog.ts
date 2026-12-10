@@ -27,14 +27,14 @@ const MAX_MATCHES = 2000;
 
 const imageSrc = (storagePath: string) => `/images/${storagePath}`;
 
-type ImageRow = {
+export type ImageRow = {
   storage_path: string;
   alt_text: string;
   width: number;
   height: number;
   presentation?: string;
 };
-const toImage = (row: ImageRow): ProductImage => ({
+export const toImage = (row: ImageRow): ProductImage => ({
   presentation: row.presentation === "scene" ? "scene" : "packshot",
   src: imageSrc(row.storage_path),
   alt: row.alt_text,
@@ -57,7 +57,7 @@ type CardRow = {
   published_at: Date;
 };
 
-async function availabilityFor(tx: Tx, variantIds: string[]) {
+export async function availabilityFor(tx: Tx, variantIds: string[]) {
   const map = new Map<string, Availability>();
   if (variantIds.length === 0) return map;
   const rows = await tx<{ variant_id: string; availability: string; is_simulated: boolean }[]>`

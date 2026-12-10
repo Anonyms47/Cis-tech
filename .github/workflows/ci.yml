@@ -71,6 +71,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      # Boutique : base locale éphémère (catalogue observé + données de démonstration) et
+      # secrets aléatoires propres à ce job (jamais de secret réel en CI).
+      - run: pnpm db:dev start
+      - run: pnpm env:dev
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()

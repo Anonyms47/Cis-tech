@@ -3,6 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
 
+import { cartLinesSchema, MAX_CART_LINES, MAX_LINE_QUANTITY, type CartLineInput } from "./types";
+
 /**
  * Panier et favoris LOCAUX (sans compte, spécification 03 / 05).
  * - Le navigateur ne conserve que des identifiants et des quantités : jamais de prix.
@@ -11,22 +13,14 @@ import { z } from "zod";
  * - Données corrompues ou altérées : ignorées (validation Zod), jamais exécutées.
  */
 
-export const MAX_LINE_QUANTITY = 20;
-export const MAX_CART_LINES = 50;
+export { MAX_CART_LINES, MAX_LINE_QUANTITY };
 const MAX_FAVORITES = 100;
 
 const CART_KEY = "cis.cart.v1";
 const FAVORITES_KEY = "cis.favorites.v1";
 
-const cartSchema = z
-  .array(
-    z.object({
-      variantId: z.uuid(),
-      quantity: z.number().int().min(1).max(MAX_LINE_QUANTITY),
-    }),
-  )
-  .max(MAX_CART_LINES);
-export type CartLine = z.infer<typeof cartSchema>[number];
+const cartSchema = cartLinesSchema;
+export type CartLine = CartLineInput;
 
 const favoritesSchema = z.array(z.string().regex(/^[a-z0-9-]{1,120}$/)).max(MAX_FAVORITES);
 
