@@ -37,21 +37,33 @@ function getStore(): RateLimitStore {
  * Identifiant client PSEUDONYMISÉ : l'adresse IP n'est jamais stockée en clair dans le
  * magasin (SHA-256 tronqué). Derrière Vercel, `x-forwarded-for` est réécrit par la plateforme.
  */
-async function clientKey(): Promise<string> {
-  const h = await headers();
-  const ip =
-    h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip")?.trim() || "inconnu";
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
+async function pseudonym(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return Array.from(new Uint8Array(digest).slice(0, 12), (b) =>
     b.toString(16).padStart(2, "0"),
   ).join("");
 }
 
-/** À appeler en tête de toute Server Action ou Route Handler sensible. */
-export async function enforceRateLimit(rule: RateLimitRuleName): Promise<RateLimitResult> {
+async function clientKey(): Promise<string> {
+  const h = await headers();
+  const ip =
+    h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip")?.trim() || "inconnu";
+  return pseudonym(ip);
+}
+
+/**
+ * À appeler en tête de toute Server Action ou Route Handler sensible.
+ * `subject` (facultatif) restreint le compteur à une cible précise, par exemple le compte
+ * visé par une connexion ; il est pseudonymisé comme l'adresse.
+ */
+export async function enforceRateLimit(
+  rule: RateLimitRuleName,
+  subject?: string,
+): Promise<RateLimitResult> {
+  const suffix = subject === undefined ? "" : `:${await pseudonym(subject.toLowerCase())}`;
   const result = await checkRateLimit(
     getStore(),
-    `${rule}:${await clientKey()}`,
+    `${rule}:${await clientKey()}${suffix}`,
     RATE_LIMIT_RULES[rule],
   );
   if (result.degraded) logger.warn("rate_limit.store_unavailable", { rule });

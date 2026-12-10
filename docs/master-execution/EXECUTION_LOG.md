@@ -61,3 +61,36 @@ Phase : 4 (boutique) + 5 (Finder) + 6 (tunnel) | Date UTC : 2026-12-10 | Commit 
 - Non exécutés : Firefox, WebKit, iPhone (BL-02) ; vraie pile Supabase (BL-01).
 - Point de reprise : comparateur, « Mon appareil », administration (phase 7) avec
   l'adaptateur d'authentification D-028.
+
+## Entrée 4 — Console d'équipe (CIS Control) : connexion, tableau de bord, commandes, stock
+
+Phase : 7 (administration) | Date UTC : 2026-12-10 | Commit de départ : `2a39c42`.
+
+- Exigences traitées (partiellement) : AD-01, AD-03, AD-04, SE-02, SE-03 (voir `TRACEABILITY.csv`).
+- Modifications principales :
+  - migration `20261210100000_staff_console.sql` : `private.demo_staff_lookup`,
+    `public.staff_context`, `public.adjust_stock`, `public.order_add_note`, privilèges de
+    colonne sur `orders`, déclencheur d'affectation, politique `order_events_read` ;
+  - connexion d'équipe de démonstration (D-035), session signée, garde de page et d'action ;
+  - `/admin` (vue d'ensemble par rôle), `/admin/commandes` (files, recherche, pagination),
+    `/admin/commandes/[numero]` (transitions à verrou de version, notes, historique),
+    `/admin/stock` (filtres, mouvements, ajustement justifié) ;
+  - seed `30_demo_orders.sql` : 11 commandes `[DÉMO]` passées par le moteur réel (D-038).
+- Anomalies trouvées et corrigées :
+  - **un client pouvait lire `orders.internal_note`** de sa commande → notes déplacées dans le
+    journal (axe `note`), masquées au client ; colonne plus écrite (D-036) ;
+  - `UPDATE` sur `orders` ouvert à toutes les colonnes non protégées par déclencheur → limité
+    à `assigned_to` ;
+  - filtre de file en production : JSON doublement encodé (« cannot extract elements from a
+    scalar ») → `tx.json` ;
+  - le support voyait un stock à zéro au lieu d'un refus → garde `has_permission` en requête ;
+  - actions de paiement proposées sur une simple demande → règle `paymentRelevant` ;
+  - débordement horizontal mobile (tableau de bord, boîte d'ajustement : éléments `sr-only`
+    absolus échappés d'un conteneur défilant) → `min-w-0`, `relative` ;
+  - test d'accès SQL dépendant du nombre total de commandes → restreint aux fixtures.
+- Tests exécutés : `pnpm test:db` (SQL 43/36/36/22/36 assertions, concurrence, 26 tests
+  d'intégration) ; tests unitaires (dont 7 workflow, 4 stock, 15 redirection, 3 jeton) ;
+  `pnpm test:e2e` → 102 réussis, 2 ignorés volontairement (Chromium desktop, Android simulé) ;
+  captures vérifiées à 1440 et 390/412 px.
+- Non exécutés : Firefox, WebKit, iPhone (BL-02) ; Supabase Auth réel et MFA (BL-01).
+- Point de reprise : vente rapide (même moteur), affectation, catalogue admin, recherche Ctrl+K.

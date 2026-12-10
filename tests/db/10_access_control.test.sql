@@ -75,9 +75,10 @@ select tests.assert_fails(
   $$insert into public.orders (customer_id, contact_name, contact_phone, delivery_address, subtotal_xof, total_xof)
     values ('10000000-0000-4000-8000-00000000000a', 'A', '+221770000001', '{}', 1, 1)$$,
   '42501', 'client : création directe de commande refusée (prix non maîtrisés)');
-update public.orders set status = 'delivered' where id = '20000000-0000-4000-8000-00000000000a';
+select tests.assert_fails($$update public.orders set status = 'delivered' where id = '20000000-0000-4000-8000-00000000000a'$$,
+  '42501', 'client : modification du statut de sa commande refusée');
 select tests.assert((select status = 'pending' from public.orders where id = '20000000-0000-4000-8000-00000000000a'),
-  'client : modification du statut de sa commande sans effet');
+  'client : statut de sa commande inchangé');
 select tests.assert_fails($$insert into public.staff_members (user_id, role_code) values (auth.uid(), 'owner')$$,
   '42501', 'client : auto-promotion en membre de l''équipe refusée');
 select tests.assert_fails(
@@ -129,7 +130,9 @@ begin;
 select tests.login(:owner);
 set local role authenticated;
 select tests.assert(public.has_permission('users.manage'), 'direction : permission users.manage');
-select tests.assert((select count(*) = 2 from public.orders), 'direction : voit toutes les commandes');
+select tests.assert((select count(*) = 2 from public.orders
+                     where id in ('20000000-0000-4000-8000-00000000000a', '20000000-0000-4000-8000-00000000000b')),
+  'direction : voit les commandes de tous les clients');
 select tests.assert((select count(*) = :all_costs and :all_costs > 0 from public.variant_costs), 'direction : voit les marges');
 update public.staff_members set role_code = 'support' where user_id = auth.uid();
 select tests.assert((select role_code = 'owner' from public.staff_members where user_id = auth.uid()),

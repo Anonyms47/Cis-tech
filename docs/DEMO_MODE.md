@@ -22,3 +22,14 @@ forcé en mémoire).
 1. Sauvegarde : `pnpm exec supabase db dump --linked -f backup.sql`.
 2. Purge : exécuter `select private.purge_demo_data();` avec la clé serveur.
 3. Rechargement : réappliquer `supabase/seed.sql`.
+
+## Comptes d'équipe fictifs (phase 7)
+
+Cinq comptes `[DÉMO]` existent dans `scripts/db/dev-fixtures.sql`, tous sur le domaine
+réservé `@demo.cis-tech.invalid` (qui ne peut recevoir aucun courriel) : `direction` (owner),
+`gestion` (manager), `catalogue` (catalog_editor), `commandes` (order_operator),
+`service-client` (support). Le mot de passe commun est lu dans `DEMO_STAFF_PASSWORD`
+(`.env.local`, jamais versionné) ; sans lui, la connexion de démonstration est indisponible.
+Aucun compte réel ne peut être ouvert par ce mécanisme. Les commandes visibles dans la
+console proviennent de `supabase/seeds/30_demo_orders.sql` (clients et téléphones fictifs
+`+2217700001NN`) et se purgent avec les autres données `is_demo`.

@@ -46,3 +46,9 @@ export function isSenegalMobile(input: string): boolean {
   const result = normalizeSenegalPhone(input);
   return result.ok && result.phone.type === "mobile";
 }
+
+/** Affichage lisible d'un numéro stocké (« +221 77 000 01 11 ») ; inchangé s'il n'est pas sénégalais. */
+export function formatPhoneDisplay(e164: string): string {
+  const result = normalizeSenegalPhone(e164);
+  return result.ok ? `+221 ${result.phone.national}` : e164;
+}

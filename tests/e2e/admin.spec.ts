@@ -1,0 +1,242 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+import { localEnv } from "./support/local-env";
+import { createDemoOrder, loginAs, withFreshAddress } from "./support/staff";
+
+/**
+ * Console d'équipe (CIS Control) en démonstration : comptes FICTIFS, commandes fictives.
+ * Les garde-fous testés ici sont ceux du serveur (session signée, permissions relues en
+ * base, verrou de version), pas seulement l'affichage.
+ */
+
+async function expectNoA11yViolations(page: Page) {
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(
+    results.violations.flatMap((v) =>
+      v.nodes.map((n) => `${v.id}: ${n.target.join(" ")} — ${n.failureSummary ?? ""}`),
+    ),
+  ).toEqual([]);
+}
+
+test.describe("console d'équipe — accès", () => {
+  test("sans session : redirection vers la connexion, retour au chemin demandé, noindex", async ({
+    page,
+  }) => {
+    await page.goto("/admin/commandes?file=a-confirmer");
+    await expect(page).toHaveURL(
+      /\/admin\/connexion\?suite=%2Fadmin%2Fcommandes%3Ffile%3Da-confirmer$/,
+    );
+    const response = await page.request.get("/admin/connexion");
+    expect(response.headers()["x-robots-tag"]).toContain("noindex");
+    expect(response.headers()["cache-control"]).toContain("no-store");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expectNoA11yViolations(page);
+  });
+
+  test("mot de passe faux et compte hors domaine fictif : même message générique", async ({
+    page,
+  }) => {
+    await withFreshAddress(page);
+    await page.goto("/admin/connexion");
+    const email = page.getByLabel("Adresse e-mail professionnelle");
+    const password = page.getByLabel("Mot de passe");
+
+    await email.fill("gestion@demo.cis-tech.invalid");
+    await password.fill("mauvais-mot-de-passe");
+    await page.getByRole("button", { name: "Se connecter" }).click();
+    await expect(page.locator("#login-error")).toHaveText("Adresse ou mot de passe incorrect.");
+
+    // Le bon mot de passe n'ouvre JAMAIS un compte hors du domaine de démonstration.
+    await email.fill("gestion@exemple.com");
+    await password.fill(localEnv("DEMO_STAFF_PASSWORD"));
+    await page.getByRole("button", { name: "Se connecter" }).click();
+    await expect(page.locator("#login-error")).toHaveText("Adresse ou mot de passe incorrect.");
+    await expect(page).toHaveURL(/\/admin\/connexion/);
+  });
+
+  test("redirection ouverte refusée après connexion", async ({ page }) => {
+    await withFreshAddress(page);
+    await page.goto("/admin/connexion?suite=%2F%2Fexemple.com%2Fadmin");
+    await page.getByLabel("Adresse e-mail professionnelle").fill("gestion@demo.cis-tech.invalid");
+    await page.getByLabel("Mot de passe").fill(localEnv("DEMO_STAFF_PASSWORD"));
+    await page.getByRole("button", { name: "Se connecter" }).click();
+    await expect(page).toHaveURL(/localhost:\d+\/admin$/);
+  });
+
+  test("bourrage d'identifiants : 6e tentative sur un compte bloquée", async ({ page }) => {
+    await withFreshAddress(page);
+    await page.goto("/admin/connexion");
+    for (let attempt = 1; attempt <= 6; attempt += 1) {
+      await page
+        .getByLabel("Adresse e-mail professionnelle")
+        .fill("direction@demo.cis-tech.invalid");
+      await page.getByLabel("Mot de passe").fill(`essai-${attempt}`);
+      await page.getByRole("button", { name: "Se connecter" }).click();
+      await expect(page.locator("#login-error")).toHaveText(
+        attempt <= 5 ? "Adresse ou mot de passe incorrect." : /Trop de tentatives/,
+      );
+    }
+  });
+
+  test("session falsifiée refusée ; déconnexion effective", async ({ page, context }) => {
+    await context.addCookies([
+      { name: "cis_staff_session", value: "eyJ2IjoxfQ.faux", url: "http://localhost:3100" },
+    ]);
+    await page.goto("/admin");
+    await expect(page).toHaveURL(/\/admin\/connexion$/);
+
+    await loginAs(page, "gestion");
+    // Mobile : le compte est replié dans l'en-tête.
+    if (test.info().project.name.startsWith("mobile")) await page.locator("header summary").click();
+    await page.getByRole("button", { name: "Se déconnecter" }).filter({ visible: true }).click();
+    await expect(page).toHaveURL(/\/admin\/connexion$/);
+    await page.goto("/admin/stock");
+    await expect(page).toHaveURL(/\/admin\/connexion\?suite=%2Fadmin%2Fstock$/);
+  });
+});
+
+test.describe("console d'équipe — rôles", () => {
+  test("service client : consultation seule, stock masqué et refusé", async ({ page }) => {
+    const order = await createDemoOrder();
+    await loginAs(page, "service-client", `/admin/commandes/${order.number}`);
+    await expect(page.getByText("Consultation seule")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Confirmer la commande" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Stock" })).toHaveCount(0);
+    await page.goto("/admin/stock");
+    await expect(page.getByRole("heading", { name: "Accès non autorisé" })).toBeVisible();
+  });
+
+  test("catalogue : aucune commande visible", async ({ page }) => {
+    await loginAs(page, "catalogue", "/admin/commandes");
+    await expect(page.getByRole("heading", { name: "Accès non autorisé" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Commandes" })).toHaveCount(0);
+  });
+});
+
+test.describe("console d'équipe — traitement", () => {
+  test("une demande est confirmée, préparée puis remise au livreur ; historique tracé", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    const order = await createDemoOrder();
+    await loginAs(page, "commandes", `/admin/commandes/${order.number}`);
+    await expect(page.getByRole("heading", { name: order.number })).toBeVisible();
+    // Paiement à la livraison : aucun encaissement proposé sur une simple demande.
+    await expect(page.getByRole("button", { name: /encaissement/i })).toHaveCount(0);
+    await expectNoA11yViolations(page);
+
+    await page.getByRole("button", { name: "Confirmer la commande" }).click();
+    await expect(
+      page.getByRole("status").filter({ hasText: "Confirmer la commande : fait." }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Commencer la préparation" }).click();
+    await page.getByRole("button", { name: "Marquer prête" }).click();
+
+    await page.getByRole("button", { name: "Remettre au livreur" }).click();
+    const dialog = page.getByRole("dialog", { name: "Remettre au livreur ?" });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("button", { name: "Confirmer" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByRole("button", { name: "Confirmer la livraison" })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Enregistrer l'encaissement total" }),
+    ).toBeVisible();
+
+    await page
+      .getByLabel("Note interne (invisible pour le client)")
+      .fill("[DÉMO] Livreur parti à 15 h");
+    await page.getByRole("button", { name: "Ajouter la note" }).click();
+    const history = page
+      .locator("section")
+      .filter({ has: page.getByRole("heading", { name: "Historique" }) });
+    await expect(history.getByText("[DÉMO] Livreur parti à 15 h")).toBeVisible();
+    await expect(history.getByText("Commande : confirmée")).toBeVisible();
+    await expect(history.getByText("Logistique : en livraison")).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("annulation : motif obligatoire, stock libéré", async ({ page }) => {
+    const order = await createDemoOrder();
+    await loginAs(page, "commandes", `/admin/commandes/${order.number}`);
+    await page.getByRole("button", { name: "Annuler la commande" }).click();
+    const dialog = page.getByRole("dialog", { name: "Annuler la commande ?" });
+    await dialog.getByRole("button", { name: "Confirmer" }).click();
+    await expect(dialog.getByRole("alert")).toContainText("Indiquez le motif");
+    await dialog.getByLabel("Motif (obligatoire)").fill("[DÉMO] Doublon signalé par le client");
+    await dialog.getByRole("button", { name: "Confirmer" }).click();
+    await expect(page.getByText("Annulée", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("Motif : [DÉMO] Doublon signalé par le client")).toBeVisible();
+    await expect(
+      page.getByText("Aucune action disponible pour votre rôle à cette étape."),
+    ).toBeVisible();
+  });
+
+  test("deux onglets sur la même commande : le second est averti, rien n'est écrasé", async ({
+    page: first,
+    context,
+  }) => {
+    const order = await createDemoOrder();
+    await loginAs(first, "commandes", `/admin/commandes/${order.number}`);
+    const second = await context.newPage();
+    try {
+      await second.goto(`/admin/commandes/${order.number}`);
+      await first.getByRole("button", { name: "Confirmer la commande" }).click();
+      await expect(first.getByRole("button", { name: "Commencer la préparation" })).toBeVisible();
+
+      // Page du second agent restée sur l'ancienne version.
+      await second.getByRole("button", { name: "Confirmer la commande" }).click();
+      await expect(
+        second.getByRole("status").filter({ hasText: "modifiée entre-temps" }),
+      ).toBeVisible();
+      await expect(second.getByRole("button", { name: "Commencer la préparation" })).toBeVisible();
+    } finally {
+      await second.close();
+    }
+  });
+
+  test("tableau de bord : files cliquables vers la liste filtrée", async ({ page }) => {
+    await createDemoOrder();
+    await loginAs(page, "gestion");
+    await expect(page.getByRole("heading", { name: "Vue d'ensemble" })).toBeVisible();
+    await expectNoA11yViolations(page);
+    await page
+      .getByRole("link", { name: /^À confirmer/ })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/admin\/commandes\?file=a-confirmer$/);
+    await expect(page.locator('a[aria-current="page"]', { hasText: "À confirmer" })).toBeVisible();
+    await expectNoA11yViolations(page);
+  });
+});
+
+test.describe("console d'équipe — stock", () => {
+  test("réception justifiée appliquée ; sortie au-delà du disponible refusée", async ({ page }) => {
+    const { sku } = await createDemoOrder();
+    await loginAs(page, "gestion", `/admin/stock`);
+    await page.getByLabel("Rechercher un article").fill(sku);
+    await page.getByRole("button", { name: "Rechercher" }).click();
+    const row = page.getByRole("row").filter({ hasText: sku });
+    await expect(row).toHaveCount(1);
+    const before = Number(await row.getByRole("cell").nth(2).innerText());
+
+    await row.getByRole("button", { name: /Ajuster/ }).click();
+    const dialog = page.getByRole("dialog", { name: "Ajuster le stock" });
+    await dialog.getByLabel("Quantité").fill("2");
+    await dialog.getByLabel("Justification (obligatoire)").fill("[DÉMO] Réception de test");
+    await dialog.getByRole("button", { name: "Ajouter au stock" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(row.getByRole("cell").nth(2)).toHaveText(String(before + 2));
+
+    await row.getByRole("button", { name: /Ajuster/ }).click();
+    await dialog.getByLabel("Casse ou perte").check();
+    await dialog.getByLabel("Quantité").fill("9999");
+    await dialog.getByLabel("Justification (obligatoire)").fill("[DÉMO] Sortie impossible");
+    await dialog.getByRole("button", { name: "Retirer du stock" }).click();
+    await expect(dialog.getByRole("alert")).toContainText("dépasserait le stock disponible");
+    await expectNoA11yViolations(page);
+  });
+});

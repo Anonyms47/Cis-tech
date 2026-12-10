@@ -80,6 +80,31 @@ Le numéro réel de CIS-TECH **n'est enregistré nulle part** dans le code ni la
 le schéma ne peut pas le reconnaître, c'est une règle d'exploitation (ne jamais le saisir ici) ; `ENABLE_LAB` interdit en production ; production indexable seulement
 hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMIT_REDIS_REST_TOKEN`.
 
+## Console d'équipe (phase 7, D-035 à D-037)
+
+- **Connexion** : en démonstration, seuls les comptes `@demo.cis-tech.invalid` membres actifs
+  sont résolus (`private.demo_staff_lookup`, `service_role` uniquement) ; mot de passe
+  d'environnement `DEMO_STAFF_PASSWORD` comparé à temps constant ; message d'échec unique.
+  Hors démonstration, l'identité vient de Supabase Auth (`getClaims`) — non branché (BL-01).
+- **Session** : cookie `cis_staff_session` signé HMAC (`SESSION_SECRET`), HttpOnly,
+  SameSite=Lax, `Secure` en HTTPS, 8 h. Le rôle n'est **pas** dans le cookie : il est relu par
+  `public.staff_context()` à chaque requête (désactivation immédiate).
+- **Limitation** : 20 tentatives / 15 min par adresse, 5 / 15 min par adresse + compte
+  (pseudonymisé SHA-256), actions d'équipe 60 / min.
+- **Autorisation** : garde de page (`staffPageAccess`), garde d'action (`requirePermission`),
+  puis RLS et fonctions `SECURITY DEFINER` qui revérifient la permission en base.
+- **Commandes** : `UPDATE` direct limité à la colonne `assigned_to` (membre actif) ; toute
+  transition passe par `order_transition` avec verrou de version ; notes internes dans le
+  journal d'événements, jamais visibles du client.
+- **Stock** : `adjust_stock` exige `inventory.adjust`, un motif, une note, une clé
+  d'idempotence, et refuse d'entamer le stock réservé.
+- **Redirection après connexion** : chemins `/admin…` uniquement (pas de `//`, `\`,
+  caractères de contrôle) — testé.
+- **En-têtes** : `/admin` répond `X-Robots-Tag: noindex, nofollow` et
+  `Cache-Control: private, no-store`.
+- **CSRF** : Server Actions en POST avec contrôle d'origine de Next.js + cookie SameSite=Lax.
+- Risque résiduel : MFA de l'équipe non mise en œuvre (exige Supabase Auth réel).
+
 ## Risques résiduels
 
 1. **`style-src 'unsafe-inline'`** conservé (styles injectés par Next et Motion). Risque faible

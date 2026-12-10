@@ -147,7 +147,12 @@ export const RATE_LIMIT_RULES = {
   search: { limit: 60, windowMs: 60_000, onStoreError: "allow" },
   cartQuote: { limit: 60, windowMs: 60_000, onStoreError: "allow" },
   orderTracking: { limit: 10, windowMs: 10 * 60_000, onStoreError: "deny" },
+  /** Par adresse ET par compte visé (D-035) : bloque le bourrage d'identifiants sur un compte. */
   staffLogin: { limit: 5, windowMs: 15 * 60_000, onStoreError: "deny" },
+  /** Par adresse, tous comptes confondus : bloque le balayage de comptes depuis une même origine. */
+  staffLoginIp: { limit: 20, windowMs: 15 * 60_000, onStoreError: "deny" },
+  /** Actions de la console d'équipe (transitions, ajustements) : anti-rafale. */
+  staffAction: { limit: 60, windowMs: 60_000, onStoreError: "allow" },
   labTool: { limit: 20, windowMs: 60_000, onStoreError: "allow" },
 } as const satisfies Record<string, RateLimitRule>;
 
