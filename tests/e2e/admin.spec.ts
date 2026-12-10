@@ -2,7 +2,13 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 import { localEnv } from "./support/local-env";
-import { createDemoOrder, loginAs, pickInStockSku, withFreshAddress } from "./support/staff";
+import {
+  createDemoOrder,
+  loginAs,
+  pickInStockSku,
+  pickIsolatedSku,
+  withFreshAddress,
+} from "./support/staff";
 
 /**
  * Console d'équipe (CIS Control) en démonstration : comptes FICTIFS, commandes fictives.
@@ -11,6 +17,10 @@ import { createDemoOrder, loginAs, pickInStockSku, withFreshAddress } from "./su
  */
 
 async function expectNoA11yViolations(page: Page) {
+  // Mesurer l'état stable, pas une transition de couleur en cours (WebKit, CI).
+  await page.evaluate(() =>
+    Promise.all(document.getAnimations().map((animation) => animation.finished)),
+  );
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
     .analyze();
@@ -260,8 +270,10 @@ test.describe("console d'équipe — affectation", () => {
 });
 
 test.describe("console d'équipe — stock", () => {
-  test("réception justifiée appliquée ; sortie au-delà du disponible refusée", async ({ page }) => {
-    const { sku } = await createDemoOrder();
+  test("réception justifiée appliquée ; sortie au-delà du disponible refusée", async ({
+    page,
+  }, testInfo) => {
+    const sku = await pickIsolatedSku(testInfo.project.name);
     await loginAs(page, "gestion", `/admin/stock`);
     await page.getByLabel("Rechercher un article").fill(sku);
     await page.getByRole("button", { name: "Rechercher" }).click();

@@ -77,3 +77,39 @@ export async function pickInStockSku(min = 3): Promise<string> {
     await sql.end();
   }
 }
+
+const PROJECT_SLOTS = [
+  "desktop-chromium",
+  "desktop-firefox",
+  "desktop-webkit",
+  "mobile-android",
+  "mobile-iphone",
+];
+
+/**
+ * Article RÉSERVÉ à un test de stock pour un navigateur donné : les autres tests prennent
+ * l'article le plus fourni (`order by available desc`), celui-ci exclut les dix plus fournis et
+ * décale selon le projet, pour que deux navigateurs en parallèle ne modifient jamais le même.
+ */
+export async function pickIsolatedSku(projectName: string): Promise<string> {
+  const slot = Math.max(0, PROJECT_SLOTS.indexOf(projectName));
+  const sql = postgres(localEnv("DATABASE_URL"), { max: 1, onnotice: () => undefined });
+  try {
+    return await sql.begin(async (tx) => {
+      await tx`select set_config('request.jwt.claims', '{"role":"service_role"}', true)`;
+      await tx.unsafe("set local role service_role");
+      const [row] = await tx<{ sku: string }[]>`
+        select v.sku from public.product_variants v
+        join public.products p on p.id = v.product_id
+        join public.inventory_levels il on il.variant_id = v.id
+        where p.status = 'active' and v.status = 'active' and il.available >= 1
+          and v.id not in (
+            select variant_id from public.inventory_levels order by available desc limit 10)
+        order by v.sku offset ${slot} limit 1`;
+      if (!row) throw new Error("aucun article en stock pour le test");
+      return row.sku;
+    });
+  } finally {
+    await sql.end();
+  }
+}

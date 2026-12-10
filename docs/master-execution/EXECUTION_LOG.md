@@ -179,3 +179,10 @@ Date UTC : 2026-12-10 | Commit de départ : `b3da627`.
   et iPhone : exécutés uniquement par la CI après envoi.
 - Contrôle visuel à 1440, 1024 et 390 px : aucun débordement, aucune erreur console ; référence
   de commande empêchée de passer à la ligne dans le tableau.
+- Cinquième CI (`840de9d`) : 4 jobs verts (base de données : 34 tests d'intégration) ; E2E
+  278 réussis, 6 ignorés volontairement, 1 échec WebKit sur le test de stock existant, dû aux
+  tests eux-mêmes : (1) analyse d'accessibilité pendant la transition de couleur d'un bouton,
+  (2) même article partagé par tous les tests et les 5 navigateurs en parallèle (disponible
+  modifié par une réservation concurrente). Corrections : attente de la fin des animations
+  avant l'analyse, article dédié par navigateur pour le test de stock (`pickIsolatedSku`).
+  Local : E2E 112 réussis, 2 ignorés volontairement.
