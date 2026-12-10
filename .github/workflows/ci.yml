@@ -42,6 +42,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      # Node et pnpm : la dernière étape exécute les tests d'intégration TypeScript ↔ PostgreSQL.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       # PostgreSQL 16 est préinstallé sur l'image ubuntu-24.04 (binaires non démarrés).
       - run: bash scripts/db/test-migrations.sh
 

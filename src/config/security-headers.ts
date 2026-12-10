@@ -15,12 +15,20 @@
 
 export interface SecurityHeaderOptions {
   isDev: boolean;
+  /**
+   * Application servie en HTTPS (URL publique en `https:`). HSTS et `upgrade-insecure-requests`
+   * n'ont de sens qu'en HTTPS : WebKit applique ce dernier même à `http://localhost`, ce qui
+   * casse un serveur local de recette. Le schéma d'environnement impose HTTPS hors localhost.
+   */
+  httpsOnly: boolean;
   supabaseUrl?: string | undefined;
   allowIndexing: boolean;
 }
 
 export interface CspOptions {
   isDev: boolean;
+  /** Voir `SecurityHeaderOptions.httpsOnly`. */
+  httpsOnly: boolean;
   supabaseUrl?: string | undefined;
   /** Nonce de la requête (base64, ≥ 128 bits d'aléa). */
   nonce: string;
@@ -43,7 +51,12 @@ function supabaseOrigins(supabaseUrl: string | undefined): { http: string[]; ws:
   return { http: [origin], ws: [origin.replace(/^http/, "ws")] };
 }
 
-export function buildContentSecurityPolicy({ isDev, supabaseUrl, nonce }: CspOptions): string {
+export function buildContentSecurityPolicy({
+  isDev,
+  httpsOnly,
+  supabaseUrl,
+  nonce,
+}: CspOptions): string {
   if (!/^[A-Za-z0-9+/]{22}==$/.test(nonce)) throw new Error("Nonce CSP invalide.");
   const supabase = supabaseOrigins(supabaseUrl);
   const directives: Record<string, string[]> = {
@@ -70,7 +83,7 @@ export function buildContentSecurityPolicy({ isDev, supabaseUrl, nonce }: CspOpt
     "frame-src": ["'none'"],
   };
   const policy = Object.entries(directives).map(([name, values]) => `${name} ${values.join(" ")}`);
-  if (!isDev) policy.push("upgrade-insecure-requests");
+  if (!isDev && httpsOnly) policy.push("upgrade-insecure-requests");
   return policy.join("; ");
 }
 
@@ -86,7 +99,7 @@ export function buildSecurityHeaders(options: SecurityHeaderOptions): HeaderEntr
     },
     { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   ];
-  if (!options.isDev) {
+  if (!options.isDev && options.httpsOnly) {
     headers.push({
       key: "Strict-Transport-Security",
       value: "max-age=63072000; includeSubDomains",

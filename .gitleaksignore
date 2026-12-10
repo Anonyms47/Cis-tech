@@ -1,0 +1,10 @@
+# Faux positifs gitleaks examinés un par un (règle generic-api-key), 2026-12-10.
+# Une entrée est une empreinte exacte (commit:fichier:règle:ligne) : toute nouvelle
+# occurrence, même identique, reste détectée. Ne jamais ignorer un vrai secret : le révoquer.
+#
+# Clé d'idempotence factice d'un test unitaire (« abcdefghijklmnop1234 »), pas un secret.
+4b8e613ee90d42dd35ad222ffd32a88f5d132447:tests/unit/quick-sale-rules.test.ts:generic-api-key:15
+# Clé d'idempotence factice d'un test unitaire (« 0123456789abcdef »), pas un secret.
+a2f816faed08d055a95f8f3a004be64f9a9eb4fd:tests/unit/stock-rules.test.ts:generic-api-key:11
+# Mot de passe factice servant à tester l'analyse de l'en-tête Basic Auth, jamais utilisé ailleurs.
+87646a55d26accf989327e0ec9f50159c90922df:tests/unit/basic-auth.test.ts:generic-api-key:6

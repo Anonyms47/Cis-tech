@@ -80,6 +80,27 @@ describe("schéma d'environnement", () => {
     expect(env.APP_ENV).toBe("preview");
   });
 
+  it("impose HTTPS hors poste local en préproduction et en production", () => {
+    const preview = {
+      APP_ENV: "preview",
+      PREVIEW_BASIC_AUTH_USER: "demo",
+      PREVIEW_BASIC_AUTH_PASSWORD: "x".repeat(24),
+    };
+    expect(() => parseEnv({ ...preview, NEXT_PUBLIC_APP_URL: "http://demo.example.com" })).toThrow(
+      /HTTPS/,
+    );
+    expect(() =>
+      parseEnv({ APP_ENV: "production", NEXT_PUBLIC_APP_URL: "http://cis.example.com", ...STORE }),
+    ).toThrow(/HTTPS/);
+    // Recette locale d'un build de production (tests de bout en bout).
+    expect(parseEnv({ ...preview, NEXT_PUBLIC_APP_URL: "http://localhost:3100" }).APP_ENV).toBe(
+      "preview",
+    );
+    expect(parseEnv({ ...preview, NEXT_PUBLIC_APP_URL: "https://demo.example.com" }).APP_ENV).toBe(
+      "preview",
+    );
+  });
+
   it("gère l'accès au laboratoire selon l'environnement", () => {
     expect(isLabEnabled(makeEnv())).toBe(true);
     const preview = {

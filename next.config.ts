@@ -37,6 +37,7 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: buildSecurityHeaders({
           isDev,
+          httpsOnly: env.NEXT_PUBLIC_APP_URL.startsWith("https:"),
           supabaseUrl: env.NEXT_PUBLIC_SUPABASE_URL,
           allowIndexing: isIndexingAllowed(env),
         }),

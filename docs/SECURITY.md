@@ -105,6 +105,16 @@ hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMI
 - **CSRF** : Server Actions en POST avec contrôle d'origine de Next.js + cookie SameSite=Lax.
 - Risque résiduel : MFA de l'équipe non mise en œuvre (exige Supabase Auth réel).
 
+## HTTPS et en-têtes de transport (D-043)
+
+- `Strict-Transport-Security` et `upgrade-insecure-requests` ne sont émis que si
+  `NEXT_PUBLIC_APP_URL` est en `https:` ; le schéma d'environnement **refuse** une préproduction
+  ou une production en HTTP hors `localhost`. La recette locale (build de production en
+  `http://localhost`) n'en reçoit donc pas, ce que vérifie un test de bout en bout.
+- Zod est configuré en mode `jitless` dans le navigateur : aucune tentative d'`eval` sous la CSP.
+- gitleaks : les faux positifs sont déclarés un par un dans `.gitleaksignore` (empreinte exacte,
+  justification) ; un vrai secret se révoque, il ne s'ignore pas.
+
 ## Risques résiduels
 
 1. **`style-src 'unsafe-inline'`** conservé (styles injectés par Next et Motion). Risque faible

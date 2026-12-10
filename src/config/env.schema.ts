@@ -101,6 +101,16 @@ export const envSchema = z
       issue("ALLOW_INDEXING", "Seule la production peut autoriser l'indexation.");
     }
 
+    // HSTS et upgrade-insecure-requests dépendent de l'URL : hors poste local, HTTPS obligatoire.
+    const appUrl = new URL(env.NEXT_PUBLIC_APP_URL);
+    const isLocalHost = ["localhost", "127.0.0.1", "[::1]"].includes(appUrl.hostname);
+    if (env.APP_ENV !== "development" && appUrl.protocol !== "https:" && !isLocalHost) {
+      issue(
+        "NEXT_PUBLIC_APP_URL",
+        "La préproduction et la production doivent être servies en HTTPS.",
+      );
+    }
+
     if (env.APP_ENV === "production" && env.ENABLE_LAB) {
       issue("ENABLE_LAB", "Le laboratoire technique est interdit en production.");
     }

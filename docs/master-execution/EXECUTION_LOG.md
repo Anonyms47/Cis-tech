@@ -135,3 +135,19 @@ l'usage des logos et photos en démonstration privée.
   `40_search_catalog`), intégration 30/30.
 - Bloqué : raccordement de l'application (Postgres injoignable depuis ce conteneur, mot de passe
   à saisir par l'utilisateur) ; dépôt GitHub (création impossible depuis cette session).
+
+## Entrée 7 — Dépôt GitHub privé et première CI multi-navigateurs (BL-02, BL-03, BL-04)
+
+Date UTC : 2026-12-10 | Commit de départ : `bca9e55`.
+
+- Dépôt `Anonyms47/cis-tech` (privé) raccordé ; historique vérifié avant envoi (aucun fichier
+  `.env` ni clé : seules des valeurs factices de test) ; `main` poussée.
+- Première CI : qualité et build réussis ; base de données : tous les tests SQL et de
+  concurrence réussis, intégration en échec (pnpm absent du job) ; gitleaks : 3 faux positifs
+  (clés d'idempotence et mot de passe factices de tests) ; E2E : 213 réussis, 56 échoués.
+- Causes des échecs E2E : WebKit appliquait `upgrade-insecure-requests` à `http://localhost` ;
+  Firefox signalait la détection d'`eval` de Zod bloquée par la CSP et le défi Basic Auth 401 ;
+  les 5 navigateurs partageaient une même clé de limitation de débit (« Trop de tentatives » sur
+  Android : la limitation fonctionnait) ; préchargements RSC annulés comptés comme erreurs.
+- Corrections : voir D-043. Tests locaux : `pnpm check` (298 unitaires), `pnpm test:db`,
+  E2E Chromium + Android 108 réussis, 2 ignorés volontairement.

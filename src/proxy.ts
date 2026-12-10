@@ -56,6 +56,7 @@ export function proxy(request: NextRequest) {
   const nonce = createNonce();
   const csp = buildContentSecurityPolicy({
     isDev: process.env.NODE_ENV === "development",
+    httpsOnly: env.NEXT_PUBLIC_APP_URL.startsWith("https:"),
     supabaseUrl: env.NEXT_PUBLIC_SUPABASE_URL,
     nonce,
   });

@@ -24,12 +24,32 @@ const isInstalled = (name: keyof typeof browsers) => {
   }
 };
 
+/**
+ * Chaque projet simule un visiteur distinct (adresse de la plage de documentation RFC 5737) :
+ * sans cela, les cinq navigateurs exécutés en parallèle partageraient la même clé de
+ * limitation de débit et déclencheraient « Trop de tentatives » à tort. Les limites de
+ * l'application ne sont pas relâchées ; les tests qui les éprouvent fixent leur propre adresse.
+ */
+const visitor = (n: number) => ({ extraHTTPHeaders: { "x-forwarded-for": `203.0.113.${n}` } });
+
 const allProjects: (Project & { browser: keyof typeof browsers })[] = [
-  { name: "desktop-chromium", browser: "chromium", use: { ...devices["Desktop Chrome"] } },
-  { name: "desktop-firefox", browser: "firefox", use: { ...devices["Desktop Firefox"] } },
-  { name: "desktop-webkit", browser: "webkit", use: { ...devices["Desktop Safari"] } },
-  { name: "mobile-android", browser: "chromium", use: { ...devices["Pixel 7"] } },
-  { name: "mobile-iphone", browser: "webkit", use: { ...devices["iPhone 15"] } },
+  {
+    name: "desktop-chromium",
+    browser: "chromium",
+    use: { ...devices["Desktop Chrome"], ...visitor(11) },
+  },
+  {
+    name: "desktop-firefox",
+    browser: "firefox",
+    use: { ...devices["Desktop Firefox"], ...visitor(12) },
+  },
+  {
+    name: "desktop-webkit",
+    browser: "webkit",
+    use: { ...devices["Desktop Safari"], ...visitor(13) },
+  },
+  { name: "mobile-android", browser: "chromium", use: { ...devices["Pixel 7"], ...visitor(14) } },
+  { name: "mobile-iphone", browser: "webkit", use: { ...devices["iPhone 15"], ...visitor(15) } },
 ];
 
 const projects = process.env.CI ? allProjects : allProjects.filter((p) => isInstalled(p.browser));
@@ -47,7 +67,9 @@ export default defineConfig({
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
     baseURL: BASE_URL,
-    httpCredentials: E2E_CREDENTIALS,
+    // « always » : Firefox et WebKit n'envoient sinon les identifiants qu'après un défi 401,
+    // compté à tort comme une erreur réseau par les tests.
+    httpCredentials: { ...E2E_CREDENTIALS, send: "always" },
     locale: "fr-SN",
     timezoneId: "Africa/Dakar",
     trace: "off",

@@ -8,9 +8,15 @@ function watchPage(page: Page) {
     if (msg.type() === "error") problems.push(`console: ${msg.text()}`);
   });
   page.on("pageerror", (error) => problems.push(`exception: ${error.message}`));
-  page.on("requestfailed", (req) =>
-    problems.push(`réseau: ${req.url()} (${req.failure()?.errorText})`),
-  );
+  page.on("requestfailed", (req) => {
+    // Préchargement de page (RSC) annulé par le routeur Next.js lui-même quand la navigation
+    // change ou que la page se ferme : comportement normal, pas une erreur réseau.
+    const cancelled = /ERR_ABORTED|NS_BINDING_ABORTED|cancelled/i.test(
+      req.failure()?.errorText ?? "",
+    );
+    if (cancelled && new URL(req.url()).searchParams.has("_rsc")) return;
+    problems.push(`réseau: ${req.url()} (${req.failure()?.errorText})`);
+  });
   page.on("response", (res) => {
     if (res.status() >= 400) problems.push(`HTTP ${res.status()}: ${res.url()}`);
   });
@@ -42,7 +48,11 @@ test.describe("socle technique", () => {
     expect(headers["x-content-type-options"]).toBe("nosniff");
     expect(headers["x-frame-options"]).toBe("DENY");
     expect(headers["x-robots-tag"]).toContain("noindex");
-    expect(headers["strict-transport-security"]).toContain("max-age=");
+    // Recette servie en http://localhost : HSTS et upgrade-insecure-requests seraient faux ici
+    // (WebKit forcerait HTTPS). En HTTPS, leur présence est vérifiée par les tests unitaires
+    // et HTTPS est imposé hors localhost par le schéma d'environnement.
+    expect(headers["strict-transport-security"]).toBeUndefined();
+    expect(headers["content-security-policy"]).not.toContain("upgrade-insecure-requests");
     expect(headers["x-powered-by"]).toBeUndefined();
   });
 
