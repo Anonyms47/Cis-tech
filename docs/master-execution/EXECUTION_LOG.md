@@ -190,3 +190,9 @@ Date UTC : 2026-12-10 | Commit de départ : `b3da627`.
   attente d'animation rejetée (`AbortError`, transition interrompue) et préchargements RSC
   annulés signalés par WebKit comme exceptions de page. L'isolation du stock a fonctionné.
   Corrections : D-047. Local : `pnpm check` (301 unitaires), E2E 112 réussis, 2 ignorés.
+- Septième CI (`44fa19f`) : **5 jobs verts**, E2E 277 réussis, 6 ignorés volontairement,
+  2 réussis au second essai : contraste mesuré pendant une transition démarrée après le rendu
+  observé (WebKit) ; bourrage d'identifiants validé sur le message de l'essai précédent
+  (iPhone). Corrections : attente de stabilité du rendu (hors animations infinies) et attente
+  de la réponse serveur à chaque essai (D-047). Local : 112 réussis ; console répétée 3 fois :
+  102 réussis, aucun échec.

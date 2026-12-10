@@ -18,12 +18,30 @@ import {
  * base, verrou de version), pas seulement l'affichage.
  */
 
+/**
+ * Attend qu'aucune animation ou transition finie ne soit en cours, en laissant d'abord passer deux
+ * images : une transition peut démarrer juste APRÈS le rendu observé par le test (bouton
+ * réactivé au rendu suivant). `allSettled` : une transition interrompue n'est pas une erreur.
+ */
+async function waitForStableRendering(page: Page) {
+  await page.evaluate(async () => {
+    const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+    for (let round = 0; round < 20; round += 1) {
+      await frame();
+      await frame();
+      // Les animations infinies (indicateur de chargement) ne se terminent jamais : ignorées.
+      const running = document
+        .getAnimations()
+        .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity);
+      if (running.length === 0) return;
+      await Promise.allSettled(running.map((animation) => animation.finished));
+    }
+  });
+}
+
 async function expectNoA11yViolations(page: Page) {
   // Mesurer l'état stable, pas une transition de couleur en cours (WebKit, CI).
-  // `allSettled` : une transition interrompue (WebKit) rejette `finished` sans être une erreur.
-  await page.evaluate(() =>
-    Promise.allSettled(document.getAnimations().map((animation) => animation.finished)),
-  );
+  await waitForStableRendering(page);
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
     .analyze();
@@ -87,7 +105,15 @@ test.describe("console d'équipe — accès", () => {
         .getByLabel("Adresse e-mail professionnelle")
         .fill("direction@demo.cis-tech.invalid");
       await page.getByLabel("Mot de passe").fill(`essai-${attempt}`);
+      // Le message est identique d'un essai à l'autre : attendre la réponse du serveur à CET
+      // essai, sinon le message précédent validerait l'assertion avant que l'essai soit compté.
+      const answered = page.waitForResponse(
+        (response) =>
+          response.request().method() === "POST" &&
+          response.request().headers()["next-action"] !== undefined,
+      );
       await page.getByRole("button", { name: "Se connecter" }).click();
+      await answered;
       await expect(page.locator("#login-error")).toHaveText(
         attempt <= 5 ? "Adresse ou mot de passe incorrect." : /Trop de tentatives/,
       );
