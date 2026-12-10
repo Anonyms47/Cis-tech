@@ -9,8 +9,10 @@ import {
   listProducts,
   listProductsBySlugs,
   listProductsForDevice,
+  recordSearchMiss,
 } from "@/features/catalog/server/catalog";
 import { CATALOG_PAGE_SIZE } from "@/features/catalog/types";
+import { asService, asVisitor, withActor } from "@/server/db/client";
 
 describe("catalogue public (rôle anon, RLS)", () => {
   it("liste uniquement des produits publiés, paginés", async () => {
@@ -96,5 +98,27 @@ describe("favoris et compatibilités (rôle anon)", () => {
       const products = await listProductsForDevice(device.slug);
       expect(products).toHaveLength(device.productCount);
     }
+  });
+});
+
+describe("journal des recherches sans résultat (D-042)", () => {
+  it("est alimenté par le serveur et reste fermé au visiteur", async () => {
+    // Sans chiffres : une suite de 7 chiffres ou plus est écartée comme un possible téléphone.
+    const term = `zz terme test ${Math.random()
+      .toString(36)
+      .replace(/[^a-z]/g, "")}`;
+    await recordSearchMiss(term);
+    const [row] = await withActor(
+      asService,
+      (tx) => tx<{ occurrences: number }[]>`
+        select occurrences from public.search_misses where term = ${term}`,
+    );
+    expect(row?.occurrences).toBe(1);
+
+    await expect(
+      withActor(asVisitor, (tx) => tx`select public.record_search_miss(${term})`),
+    ).rejects.toMatchObject({ code: "42501" });
+
+    await withActor(asService, (tx) => tx`delete from public.search_misses where term = ${term}`);
   });
 });

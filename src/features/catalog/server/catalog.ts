@@ -3,7 +3,7 @@ import "server-only";
 import { cache } from "react";
 
 import { toXof, type Xof } from "@/lib/commerce/money";
-import { asVisitor, withActor, type Tx } from "@/server/db/client";
+import { asService, asVisitor, withActor, type Tx } from "@/server/db/client";
 
 import {
   CATALOG_PAGE_SIZE,
@@ -436,7 +436,8 @@ export async function getSpotlightProduct(
 /** Journalise une recherche sans résultat (terme normalisé, sans donnée personnelle). */
 export async function recordSearchMiss(term: string): Promise<void> {
   try {
-    await withActor(asVisitor, async (tx) => {
+    // Réservée au serveur (migration 20261210120000) : jamais appelable depuis le navigateur.
+    await withActor(asService, async (tx) => {
       await tx`select public.record_search_miss(${term})`;
     });
   } catch {

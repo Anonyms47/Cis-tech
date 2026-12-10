@@ -53,9 +53,10 @@ select tests.assert(
 
 rollback;
 
--- Journal des recherches infructueuses (écritures validées en rôle anon).
+-- Journal des recherches infructueuses (écritures par le serveur uniquement).
 begin;
-set local role anon;
+select tests.login(null, 'service_role');
+set local role service_role;
 select public.record_search_miss('');
 select public.record_search_miss(null);
 select public.record_search_miss(' a ');
@@ -63,6 +64,9 @@ select public.record_search_miss('client@example.com');
 select public.record_search_miss('+221 77 000 00 00');
 select public.record_search_miss('Câble Lightning Rouge');
 select public.record_search_miss('cable   lightning rouge');
+reset role;
+select tests.login(null, 'anon');
+set local role anon;
 select tests.assert((select count(*) = 0 from public.search_misses),
   'recherches infructueuses : non lisibles par un visiteur');
 commit;

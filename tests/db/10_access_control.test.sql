@@ -51,16 +51,18 @@ select tests.assert((select count(*) = 0 from public.customers), 'anon : aucun c
 select tests.assert((select count(*) = 0 from public.promo_codes), 'anon : codes promo non énumérables');
 select tests.assert((select bool_and(is_public) from public.settings), 'anon : seuls les paramètres publics');
 select tests.assert(
-  (select availability = 'in_stock' from public.get_variant_availability(
+  (select availability = 'in_stock' from public.get_storefront_availability(
      array(select id from public.product_variants where sku = 'DEMO-EAR-001'))),
   'anon : disponibilité exposée sans quantité');
 select tests.assert(
-  (select count(*) = 0 from public.get_variant_availability(
+  (select count(*) = 0 from public.get_storefront_availability(
      array(select id from public.product_variants where sku = 'TEST-DRAFT-001'))),
   'anon : aucune disponibilité pour un produit non publié');
 select tests.assert_fails($$insert into public.products (slug, name) values ('pirate', 'x')$$, '42501', 'anon : création de produit refusée');
 select tests.assert_fails($$select public.has_permission('orders.read')$$, '42501', 'anon : RPC has_permission refusée');
 select tests.assert_fails($$select private.purge_demo_data()$$, '42501', 'anon : purge refusée');
+select tests.assert_fails($$select public.record_search_miss('terme')$$, '42501', 'anon : journal des recherches réservé au serveur');
+select tests.assert_fails($$select * from public.get_variant_availability('{}')$$, '42501', 'anon : ancienne fonction de disponibilité fermée');
 rollback;
 
 -- ---- Client A ----

@@ -112,3 +112,26 @@ Phase : 7 | Date UTC : 2026-12-10 | Commit de départ : `a2f816f`.
   E2E complet 108 réussis, 2 ignorés volontairement (Chromium desktop, Android simulé).
 - Non exécutés : Firefox, WebKit, iPhone (BL-02) ; Supabase réel (BL-01).
 - Non développé (règles absentes) : remise commerciale, vente sans client, reçu, scan.
+
+## Entrée 6 — Projet Supabase réel et réduction de la surface d'API (BL-01, SE-02)
+
+Phase : 12 (transverse) | Date UTC : 2026-12-10 | Commit de départ : `4b8e613`.
+Autorisation : accord de l'utilisateur (Drifty) pour un projet Supabase, un dépôt GitHub privé et
+l'usage des logos et photos en démonstration privée.
+
+- Projet `cis-tech-demo` créé (offre gratuite, 0 $, Paris) ; 20 migrations appliquées par MCP.
+- Fidélité : empreintes identiques (colonnes, 90 politiques, RLS de 41 tables, 45 déclencheurs,
+  37 fonctions) ; 2 contraintes résolues vers `citext` (documenté, D-041).
+- Test réel en transaction annulée : profil créé par `handle_new_user`, `auth.uid()`, vente rapide
+  clôturée et idempotente, prix relu en base, refus 42501 (mise à jour directe, service client,
+  visiteur), isolation client, audit et mouvements de stock. Aucune donnée laissée.
+- Audit de sécurité Supabase : 13 alertes. Correction (migration `20261210120000`) :
+  `record_search_miss` réservée au serveur, ancienne `get_variant_availability` fermée ; 9 alertes
+  restantes voulues (permission vérifiée à l'intérieur), D-042.
+- Audit de performance : 7 index de clés étrangères ajoutés (`20261210120100`).
+- API REST attaquée en visiteur avec la clé publique : RPC sensibles 401/42501, tables privées
+  vides, insertion refusée par RLS, paramètre `orders.real_orders_enabled` inchangé (vérifié).
+- Tests : `pnpm test:db` (dont 2 nouvelles assertions de refus et changement de rôle réel dans
+  `40_search_catalog`), intégration 30/30.
+- Bloqué : raccordement de l'application (Postgres injoignable depuis ce conteneur, mot de passe
+  à saisir par l'utilisateur) ; dépôt GitHub (création impossible depuis cette session).

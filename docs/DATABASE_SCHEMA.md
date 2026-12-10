@@ -58,7 +58,8 @@ Choix notables :
 ## Politiques d'accès (RLS activée sur toutes les tables)
 
 - **Public (anon)** : catalogue _publié_ seulement, zones de livraison actives, paramètres
-  publics, disponibilité par niveau (`get_variant_availability`, sans quantités).
+  publics, disponibilité par niveau (`get_storefront_availability`, sans quantités ;
+  l'ancienne `get_variant_availability` est réservée au serveur depuis D-042).
 - **Client** : sa fiche, ses adresses, ses commandes et lignes, ses favoris ; création de
   retours/garanties sur ses propres commandes, statut initial imposé.
 - **Équipe** : selon permissions (`private.has_permission`). Anti-escalade : nul ne modifie sa
@@ -87,12 +88,32 @@ quotidiennes + PITR à activer en production ; export `supabase db dump` avant c
 
 À générer après création du projet : `pnpm exec supabase gen types typescript --linked > src/types/database.ts`.
 
+## Vérifications effectuées sur un vrai projet Supabase (2026-12-10)
+
+Projet de démonstration `cis-tech-demo` (D-041). Résultats observés :
+
+| Vérification                                           | Méthode                                                                                    | Résultat                                                                                                                                                    |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fidélité du schéma                                     | Empreintes SQL comparées base locale / Supabase                                            | Identique (41 tables, 90 politiques, 45 déclencheurs, 37 fonctions) ; 2 contraintes résolues vers `citext` (sans effet)                                     |
+| Déclencheur `handle_new_user` sur le vrai `auth.users` | Transaction annulée                                                                        | Profil créé automatiquement                                                                                                                                 |
+| `auth.uid()`, rôles réels, contexte d'équipe           | Transaction annulée                                                                        | Corrects (`order_operator`)                                                                                                                                 |
+| Vente rapide complète                                  | `quick_sale` sous l'identité d'un agent                                                    | Commande clôturée, livrée, payée ; prix relu en base (prix fourni ignoré) ; `is_demo` ; rejeu idempotent                                                    |
+| Refus d'accès                                          | Mise à jour directe d'une commande, vente par le service client, `place_order` en visiteur | Tous refusés (42501)                                                                                                                                        |
+| Isolation                                              | Client sans commande, visiteur                                                             | 0 commande visible ; stock invisible au service client                                                                                                      |
+| Audit et stock                                         | Après la vente                                                                             | 7 étapes attribuées à l'agent ; 3 mouvements de stock ; 9 lignes d'audit                                                                                    |
+| API REST publique (PostgREST)                          | `curl` avec la clé publique                                                                | RPC sensibles refusées (401/42501) ; tables privées vides ; insertion de produit refusée par RLS ; modification d'un paramètre sans effet (vérifié en base) |
+| Audit de sécurité Supabase                             | `get_advisors`                                                                             | 13 alertes → 9, toutes voulues (D-042)                                                                                                                      |
+| Audit de performance Supabase                          | `get_advisors`                                                                             | 7 clés étrangères indexées ; index « inutilisés » et politiques multiples : informatif sur une base vide                                                    |
+
+Aucune donnée ne reste dans le projet après ces tests (transactions annulées).
+
 ## Vérifications restant à faire sur une vraie pile Supabase
 
 Les migrations sont conservées telles quelles. Les tests actuels (`pnpm test:db`) s'exécutent sur
 **PostgreSQL 16 avec un stub** reproduisant `auth.uid()`, `auth.jwt()`, les rôles `anon` /
 `authenticated` / `service_role` et `storage.objects`. Ils prouvent la logique SQL, **pas** le
-comportement de Supabase. À rejouer dès qu'un projet (ou `supabase start`, qui exige Docker) existe :
+comportement de Supabase. Les lignes ci-dessous restent à faire une fois l'application raccordée au
+projet de démonstration (D-041) :
 
 | Domaine                     | Vérification attendue                                                                                                                                                                     |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

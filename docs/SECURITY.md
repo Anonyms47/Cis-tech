@@ -121,8 +121,13 @@ hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMI
 6. **Basic Auth** de préproduction : à doubler par la protection de déploiement de l'hébergeur.
 7. **ESLint 9** hors support (outil de dev).
 8. Rafraîchissement de session Supabase dans `proxy.ts` à ajouter avec l'authentification.
-9. Tests RLS, stockage et concurrence réalisés sur PostgreSQL 16 avec un **stub** de Supabase :
-   ce n'est **pas** une validation de Supabase (voir `docs/DATABASE_SCHEMA.md`).
+9. Tests RLS, stockage et concurrence réalisés sur PostgreSQL 16 avec un **stub** de Supabase.
+   Depuis D-041, le schéma, les droits et un parcours de vente ont été vérifiés sur un **vrai
+   projet Supabase**, et son API REST attaquée en visiteur (voir `docs/DATABASE_SCHEMA.md`) ;
+   Auth réelle de bout en bout, stockage, concurrence via le pooler et restauration restent à faire.
+10. **Fonctions `SECURITY DEFINER` exposées à `authenticated`** (alerte Supabase 0029) : voulu,
+    chacune vérifie `private.has_permission` ; toute nouvelle fonction exposée doit faire de même
+    et être couverte par un test négatif (D-042).
 
 ## Exigences pour les phases suivantes
 
