@@ -53,6 +53,8 @@ export interface ProductCard {
   defaultVariantId: string;
   image: ProductImage | null;
   availability: Availability;
+  /** Produit fictif créé dans la console de démonstration (jamais un produit de CIS-TECH). */
+  isDemo: boolean;
 }
 
 export interface ProductVariant {
@@ -77,7 +79,12 @@ export interface ProductDetail extends ProductCard {
     status: "confirmed" | "incompatible" | "unknown";
     evidence: string;
   }[];
-  source: { url: string; observedAt: Date } | null;
+  /**
+   * Relevé sur le site officiel. `editedFields` : champs relevés puis modifiés par l'équipe
+   * (clés de provenance : name, priceXOF, description, category, warranty, variants) ; ils ne
+   * sont plus présentés comme relevés.
+   */
+  source: { url: string; observedAt: Date; editedFields: string[] } | null;
 }
 
 export interface CategoryNode {

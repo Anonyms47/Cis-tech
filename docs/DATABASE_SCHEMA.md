@@ -67,6 +67,10 @@ Choix notables :
 - **Documents (`order_documents`)** : lecture `orders.read` ; émission/annulation par
   `order_document_issue` / `order_document_void` (`orders.manage`) ; immuables (déclencheur),
   numérotation transactionnelle `private.document_sequences`.
+- **Catalogue (D-049)** : lecture `catalog.read` (brouillons, archivés), coûts `margins.view` ;
+  aucune écriture directe : `catalog_product_create`, `catalog_product_update`,
+  `catalog_product_set_status`, `catalog_variant_save`, `catalog_variant_set_cost`, avec
+  verrou `products.version` ; `products.staff_edited_fields` trace les champs relevés modifiés.
 - **Aucune écriture client sur `orders`** : la création passera par une fonction serveur qui
   recalcule les prix depuis le catalogue (module « commande »).
 

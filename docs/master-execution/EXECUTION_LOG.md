@@ -224,3 +224,29 @@ Date UTC : 2026-12-10 | Commit de départ : `3c86f8d`.
   appliquées par MCP (accord de Drifty du 2026-12-10). Vérifié en transaction annulée : accès
   refusés (42501) à un compte sans rôle, RLS et déclencheur présents. Audit de sécurité :
   4 nouvelles alertes voulues (RPC à contrôle de permission interne). Aucune donnée créée.
+
+## Entrée 10 — Gestion du catalogue par l'équipe (AD-02, D-049)
+
+Date UTC : 2026-12-10 | Commit de départ : `6699ecd`.
+
+- Migration `20261211100000_catalog_admin.sql` : écriture directe fermée sur produits,
+  variantes et coûts ; fonctions `catalog_product_create`, `catalog_product_update`,
+  `catalog_product_set_status`, `catalog_variant_save`, `catalog_variant_set_cost` ; colonnes
+  `products.version` et `products.staff_edited_fields` ; paramètre
+  `catalog.real_edits_enabled` (faux).
+- Console : `/admin/catalogue` (liste filtrable), `/admin/catalogue/nouveau`,
+  `/admin/catalogue/[id]` (variantes et prix, coût et marge pour la direction, publication avec
+  points à vérifier, provenance) ; entrée « Catalogue » dans la navigation.
+- Boutique : badge « Produit fictif [DÉMO] » sur les cartes et la fiche ; mention de provenance
+  qui ne présente plus comme relevé un champ modifié ; le Finder ignore les produits fictifs.
+- Défauts trouvés et corrigés pendant le travail : `text[] || 'texte'` interprété comme un
+  tableau (→ `array_append`) ; saisie « 12.5 » lue comme 125 F CFA (point refusé) ; débordement
+  horizontal sur mobile de la fiche (grille sans `minmax(0,1fr)` et textes pour lecteurs d'écran
+  positionnés hors du conteneur défilant).
+- Test `10_access_control` mis à jour : l'éditeur ne peut plus créer un produit par écriture
+  directe, il passe par `catalog_product_create`.
+- Résultats locaux : `pnpm check` (324 unitaires, aucun secret), `pnpm audit --prod` sans
+  vulnérabilité, `pnpm test:db` tout réussi (90 : 46 assertions ; 41 tests d'intégration),
+  E2E Chromium + Android 120 réussis, 2 ignorés volontairement ; contrôle visuel à 1440 et
+  390 px sans débordement ni erreur de console.
+- Non appliqué au projet Supabase de démonstration (accord à demander).

@@ -18,6 +18,7 @@ function card(name: string, price: number, extra: Partial<ProductCard> = {}): Pr
     defaultVariantId: `${name}-v`,
     image: null,
     availability: { state: "in_stock", simulated: true },
+    isDemo: false,
     ...extra,
   };
 }
@@ -63,6 +64,19 @@ describe("CIS Finder (déterministe)", () => {
     expect(picks.map((p) => p.product.name)).toEqual(["A"]);
     expect(overBudget.map((p) => p.product.name)).toEqual(["B", "C"]);
     expect(overBudget[0]?.reasons[0]).toMatch(/^Au-dessus de ton budget/);
+  });
+
+  it("ne recommande jamais un produit fictif créé dans la console", () => {
+    const fictif = card("Casque fictif", 1000, { isDemo: true });
+    const { picks, overBudget, candidateCount } = recommend([...POOL, fictif], {
+      need: "audio",
+      budget: null,
+      priority: "prix",
+    });
+    expect([...picks, ...overBudget].map((p) => p.product.name)).not.toContain("Casque fictif");
+    expect(candidateCount).toBe(
+      recommend(POOL, { need: "audio", budget: null, priority: "prix" }).candidateCount,
+    );
   });
 
   it("cite la compatibilité comme déclaration du vendeur, sans l'inventer", () => {

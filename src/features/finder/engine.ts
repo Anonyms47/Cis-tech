@@ -153,7 +153,8 @@ export function recommend(
   candidates: readonly ProductCard[],
   answers: FinderAnswers,
 ): FinderResult {
-  const orderable = candidates.filter(isOrderable);
+  // Un produit fictif créé dans la console de démonstration n'est jamais recommandé (D-049).
+  const orderable = candidates.filter((p) => isOrderable(p) && !p.isDemo);
   const inBudget =
     answers.budget === null
       ? orderable

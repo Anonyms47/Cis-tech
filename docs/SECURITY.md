@@ -101,6 +101,11 @@ hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMI
   `service_role` ; PDF servi par une route privée (session d'équipe vérifiée, RLS,
   `Cache-Control: private, no-store`, `X-Robots-Tag: noindex`, limitation de débit). Le PDF
   contient des données personnelles du client : il n'est jamais public ni mis en cache partagé.
+- **Catalogue (D-049)** : aucune écriture directe sur produits, variantes et coûts (droits
+  retirés à `anon` et `authenticated`) ; création, modification, publication, variantes et
+  coûts par fonctions `catalog_*` avec verrou de version ; coût d'achat lisible et modifiable
+  seulement avec `margins.view` ; création fictive tant que `catalog.real_edits_enabled` est
+  faux ; un prix barré n'est accepté que s'il est supérieur au prix (pas de fausse promotion).
 - **Stock** : `adjust_stock` exige `inventory.adjust`, un motif, une note, une clé
   d'idempotence, et refuse d'entamer le stock réservé.
 - **Redirection après connexion** : chemins `/admin…` uniquement (pas de `//`, `\`,

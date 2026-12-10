@@ -1,18 +1,26 @@
 "use client";
 
-import { Boxes, ClipboardList, LayoutDashboard, ScanLine, type LucideIcon } from "lucide-react";
+import {
+  Boxes,
+  ClipboardList,
+  LayoutDashboard,
+  Package,
+  ScanLine,
+  type LucideIcon,
+} from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/utils/cn";
 
-export type AdminNavKey = "overview" | "orders" | "sale" | "stock";
+export type AdminNavKey = "overview" | "orders" | "sale" | "catalog" | "stock";
 
 const ITEMS: Record<AdminNavKey, { href: Route; label: string; icon: LucideIcon }> = {
   overview: { href: "/admin", label: "Vue d'ensemble", icon: LayoutDashboard },
   orders: { href: "/admin/commandes", label: "Commandes", icon: ClipboardList },
   sale: { href: "/admin/vente-rapide", label: "Vente", icon: ScanLine },
+  catalog: { href: "/admin/catalogue", label: "Catalogue", icon: Package },
   stock: { href: "/admin/stock", label: "Stock", icon: Boxes },
 };
 
@@ -21,6 +29,7 @@ const COLUMNS: Record<number, string> = {
   2: "grid-cols-2",
   3: "grid-cols-3",
   4: "grid-cols-4",
+  5: "grid-cols-5",
 };
 
 function isCurrent(href: string, pathname: string): boolean {

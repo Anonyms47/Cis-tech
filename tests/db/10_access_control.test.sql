@@ -114,8 +114,10 @@ set local role authenticated;
 select tests.assert((select count(*) = :all_products and count(*) filter (where status = 'draft') > 0 from public.products), 'éditeur : voit aussi les brouillons');
 select tests.assert((select count(*) = 0 from public.orders), 'éditeur : pas d''accès aux commandes');
 select tests.assert((select count(*) = 0 from public.variant_costs), 'éditeur : pas d''accès aux marges');
-insert into public.products (slug, name) values ('nouveau-produit-test', 'Nouveau (test)');
-select tests.assert((select count(*) = 1 from public.products where slug = 'nouveau-produit-test'), 'éditeur : peut créer un produit');
+select tests.assert_fails($$insert into public.products (slug, name) values ('pirate-editeur', 'x')$$,
+  '42501', 'éditeur : écriture directe du catalogue refusée (fonctions contrôlées, D-049)');
+select public.catalog_product_create('{"name": "Nouveau (test)", "price_xof": 1000}'::jsonb);
+select tests.assert((select count(*) = 1 from public.products where slug = 'nouveau-test'), 'éditeur : peut créer un produit');
 insert into storage.objects (bucket_id, name) values ('product-media', 'produits/test.webp');
 select tests.assert_fails($$select public.apply_stock_movement(
   (select id from public.product_variants where sku = 'DEMO-EAR-001'), 5, 'adjustment')$$,

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { Badge } from "@/components/ui/badge";
 import type { ProductCard as ProductCardData } from "@/features/catalog/types";
 import { formatXof } from "@/lib/commerce/money";
 import { cn } from "@/lib/utils/cn";
@@ -52,6 +53,11 @@ export function ProductCard({
         />
       </div>
       <div className="flex flex-col gap-1">
+        {product.isDemo ? (
+          <Badge tone="demo" className="self-start">
+            Produit fictif [DÉMO]
+          </Badge>
+        ) : null}
         {product.categoryName ? (
           <p className="text-[0.6875rem] font-semibold tracking-wide text-fg-subtle uppercase">
             {product.categoryName}

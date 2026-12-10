@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -466,6 +468,84 @@ test.describe("console d'équipe — vente rapide", () => {
     await loginAs(page, "service-client", "/admin");
     await expect(page.getByRole("link", { name: "Vente" })).toHaveCount(0);
     await page.goto("/admin/vente-rapide");
+    await expect(page.getByRole("heading", { name: "Accès non autorisé" })).toBeVisible();
+  });
+});
+
+test.describe("console d'équipe — catalogue", () => {
+  test("brouillon fictif créé, publié, variante ajoutée, puis archivé ; la boutique le marque fictif", async ({
+    page,
+  }, testInfo) => {
+    const name = `[DÉMO] Trépied E2E ${testInfo.project.name} ${randomUUID().slice(0, 6)}`;
+    await loginAs(page, "catalogue", "/admin/catalogue/nouveau");
+    await expectNoA11yViolations(page);
+
+    await page.getByRole("button", { name: "Créer le brouillon" }).click();
+    await expect(page.getByText("Le nom est obligatoire.")).toBeVisible();
+
+    await page.getByLabel("Nom du produit").fill(name);
+    await page.getByLabel("Catégorie").selectOption({ label: "Trépieds" });
+    await page.getByLabel("Prix (F CFA)").fill("12 500");
+    await page.getByRole("button", { name: "Créer le brouillon" }).click();
+    await expect(page).toHaveURL(/\/admin\/catalogue\/[0-9a-f-]{36}\?cree=1$/);
+    await expect(page.getByText("Brouillon créé (fictif, démonstration)")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+
+    await page.getByRole("button", { name: "Publier sur la boutique" }).click();
+    await expect(
+      page.getByRole("button", { name: "Retirer de la vente (brouillon)" }),
+    ).toBeVisible();
+
+    // Prix barré inférieur : refusé (aucune fausse promotion), puis corrigé.
+    await page.getByRole("button", { name: "Ajouter une variante" }).click();
+    const dialog = page.getByRole("dialog", { name: "Ajouter une variante" });
+    await dialog.getByLabel("Nom de la variante").fill("Noir");
+    await dialog.getByLabel("Prix (F CFA)").fill("13 000");
+    await dialog.getByLabel("Prix barré (F CFA)").fill("12 000");
+    await dialog.getByRole("button", { name: "Ajouter" }).click();
+    await expect(
+      dialog.getByText("Le prix barré doit être réel et supérieur au prix"),
+    ).toBeVisible();
+    await dialog.getByLabel("Prix barré (F CFA)").fill("15 000");
+    await dialog.getByRole("button", { name: "Ajouter" }).click();
+    await expect(dialog).toBeHidden();
+    const variants = page.getByRole("table", { name: /^Variantes de/ });
+    await expect(variants.getByRole("rowheader", { name: /^Noir/ })).toBeVisible();
+    await expectNoA11yViolations(page);
+
+    const productUrl = page.url();
+    await page.getByRole("link", { name: "Voir sur la boutique" }).click();
+    await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+    await expect(page.getByText("Produit fictif [DÉMO] créé dans la console")).toBeVisible();
+    const storefrontUrl = page.url();
+
+    await page.goto(productUrl);
+    await page.getByRole("button", { name: "Archiver" }).click();
+    await page
+      .getByRole("dialog", { name: "Archiver ce produit ?" })
+      .getByRole("button", { name: "Archiver" })
+      .click();
+    await expect(page.getByRole("button", { name: "Restaurer en brouillon" })).toBeVisible();
+    await expect(page.getByLabel("Nom du produit")).toBeDisabled();
+
+    const response = await page.goto(storefrontUrl);
+    expect(response?.status()).toBe(404);
+  });
+
+  test("service client : consultation seule, création refusée", async ({ page }) => {
+    await loginAs(page, "service-client", "/admin/catalogue");
+    await expect(page.getByRole("heading", { level: 1, name: "Catalogue" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Nouveau produit" })).toHaveCount(0);
+    await page
+      .getByRole("table", { name: "Produits du catalogue" })
+      .getByRole("link")
+      .first()
+      .click();
+    await expect(page.getByRole("heading", { name: "Variantes et prix" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Enregistrer" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Ajouter une variante" })).toHaveCount(0);
+    await expect(page.getByLabel("Nom du produit")).toBeDisabled();
+    await page.goto("/admin/catalogue/nouveau");
     await expect(page.getByRole("heading", { name: "Accès non autorisé" })).toBeVisible();
   });
 });

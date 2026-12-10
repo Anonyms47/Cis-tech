@@ -55,6 +55,7 @@ type CardRow = {
   default_variant_id: string;
   image: ImageRow | null;
   published_at: Date;
+  is_demo: boolean;
 };
 
 export async function availabilityFor(tx: Tx, variantIds: string[]) {
@@ -89,11 +90,12 @@ function toCard(row: CardRow, availability: Map<string, Availability>): ProductC
       state: "unknown",
       simulated: false,
     },
+    isDemo: row.is_demo,
   };
 }
 
 const CARD_COLUMNS = (tx: Tx) => tx`
-  p.id, p.slug, p.name, p.published_at,
+  p.id, p.slug, p.name, p.published_at, p.is_demo,
   c.name as category_name, c.slug as category_slug, u.slug as universe_slug,
   pv.price_min, pv.price_max, pv.variant_count, pv.default_variant_id,
   (select to_jsonb(i) from (
@@ -206,9 +208,13 @@ export const getCategoryTree = cache(async (): Promise<CategoryNode[]> =>
 export const getProductBySlug = cache(async (slug: string): Promise<ProductDetail | null> =>
   withActor(asVisitor, async (tx) => {
     const [row] = await tx<
-      (CardRow & { description: string | null; warranty_months: number | null })[]
+      (CardRow & {
+        description: string | null;
+        warranty_months: number | null;
+        staff_edited_fields: string[];
+      })[]
     >`
-        select ${CARD_COLUMNS(tx)}, p.description, p.warranty_months
+        select ${CARD_COLUMNS(tx)}, p.description, p.warranty_months, p.staff_edited_fields
         from public.products p ${CARD_JOINS(tx)}
         where p.slug = ${slug}`;
     if (!row) return null;
@@ -265,7 +271,13 @@ export const getProductBySlug = cache(async (slug: string): Promise<ProductDetai
         status: c.status as "confirmed" | "incompatible" | "unknown",
         evidence: c.evidence,
       })),
-      source: source ? { url: source.source_url, observedAt: source.observed_at } : null,
+      source: source
+        ? {
+            url: source.source_url,
+            observedAt: source.observed_at,
+            editedFields: row.staff_edited_fields,
+          }
+        : null,
     };
   }),
 );

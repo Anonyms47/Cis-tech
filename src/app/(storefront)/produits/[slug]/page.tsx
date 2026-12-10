@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/commerce/product-card";
 import { Container } from "@/components/layout/container";
 import { ProductPurchase } from "@/components/storefront/product-purchase";
 import { parseDescription } from "@/features/catalog/description";
+import { editedFieldsText, observedFieldsText } from "@/features/catalog/provenance";
 import { catalogHref } from "@/features/catalog/query-params";
 import { getProductBySlug, getRelatedProducts } from "@/features/catalog/server/catalog";
 import { formatDate } from "@/lib/locale/dates";
@@ -75,6 +76,12 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
           </ol>
         </nav>
 
+        {product.isDemo ? (
+          <p className="mb-6 rounded-md bg-demo px-4 py-2.5 text-sm text-on-demo">
+            Produit fictif [DÉMO] créé dans la console de démonstration : il ne fait pas partie du
+            catalogue de CIS-TECH.
+          </p>
+        ) : null}
         <ProductPurchase product={product} initialSku={sku} />
       </Container>
 
@@ -102,8 +109,8 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
           )}
           {product.source ? (
             <p className="text-xs text-fg-subtle">
-              Nom, prix, description et photos relevés le {formatDate(product.source.observedAt)}{" "}
-              sur{" "}
+              {observedFieldsText(product.source.editedFields)} le{" "}
+              {formatDate(product.source.observedAt)} sur{" "}
               <a
                 href={product.source.url}
                 rel="noopener noreferrer external"
@@ -112,7 +119,9 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
               >
                 le site public de CIS-TECH<span className="sr-only"> (nouvel onglet)</span>
               </a>
-              .
+              {editedFieldsText(product.source.editedFields)
+                ? `. Modifié depuis par l'équipe (démonstration) : ${editedFieldsText(product.source.editedFields)}.`
+                : "."}
             </p>
           ) : null}
         </section>
