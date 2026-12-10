@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { parseEnv, type Env } from "@/config/env.schema";
+import { isAccessGated, parseEnv, type Env } from "@/config/env.schema";
 import { buildContentSecurityPolicy, createNonce } from "@/config/security-headers";
 import { isAuthorized } from "@/lib/security/basic-auth";
 
@@ -38,9 +38,7 @@ export function proxy(request: NextRequest) {
   // Le schéma garantit que ces identifiants existent lorsque APP_ENV=preview.
   const user = env.PREVIEW_BASIC_AUTH_USER;
   const password = env.PREVIEW_BASIC_AUTH_PASSWORD;
-  const gateEnabled = env.APP_ENV === "preview" || Boolean(user && password);
-
-  if (gateEnabled && user && password && !isGateExempt(request.nextUrl.pathname)) {
+  if (isAccessGated(env) && user && password && !isGateExempt(request.nextUrl.pathname)) {
     if (!isAuthorized(request.headers.get("authorization"), { user, password })) {
       return new NextResponse("Accès restreint — démonstration privée.", {
         status: 401,

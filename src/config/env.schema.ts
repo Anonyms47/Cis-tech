@@ -219,6 +219,15 @@ export function isIndexingAllowed(env: Env): boolean {
   return env.APP_ENV === "production" && !env.DEMO_MODE && env.ALLOW_INDEXING;
 }
 
+/**
+ * Accès protégé par mot de passe (Basic Auth) : toujours en préproduction, et partout où des
+ * identifiants de préproduction sont configurés. Source unique pour le proxy et le layout.
+ */
+export function isAccessGated(env: Env): boolean {
+  // Le schéma refuse une préproduction sans identifiants : leur présence suffit.
+  return Boolean(env.PREVIEW_BASIC_AUTH_USER && env.PREVIEW_BASIC_AUTH_PASSWORD);
+}
+
 /** Laboratoire technique : développement toujours, préproduction sur option, jamais en production. */
 export function isLabEnabled(env: Env): boolean {
   if (env.APP_ENV === "production") return false;

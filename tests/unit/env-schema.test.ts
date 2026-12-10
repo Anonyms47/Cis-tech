@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   isIndexingAllowed,
   isDemoStaffAuthEnabled,
+  isAccessGated,
   isDistributedRateLimitConfigured,
   isLabEnabled,
   isSupabaseConfigured,
@@ -99,6 +100,20 @@ describe("schéma d'environnement", () => {
     expect(parseEnv({ ...preview, NEXT_PUBLIC_APP_URL: "https://demo.example.com" }).APP_ENV).toBe(
       "preview",
     );
+  });
+
+  it("signale l'accès protégé par mot de passe (proxy et manifeste)", () => {
+    expect(isAccessGated(makeEnv())).toBe(false);
+    expect(
+      isAccessGated(
+        makeEnv({
+          APP_ENV: "preview",
+          PREVIEW_BASIC_AUTH_USER: "u",
+          PREVIEW_BASIC_AUTH_PASSWORD: "p".repeat(20),
+        }),
+      ),
+    ).toBe(true);
+    expect(isAccessGated(makeEnv({ APP_ENV: "production", ...STORE }))).toBe(false);
   });
 
   it("gère l'accès au laboratoire selon l'environnement", () => {

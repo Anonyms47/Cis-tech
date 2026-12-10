@@ -109,6 +109,9 @@ test.describe("socle technique", () => {
       const response = await request.get(icon);
       expect(response.status(), icon).toBe(200);
     }
+    // Préproduction protégée : manifeste servi (avec identifiants) mais non déclaré (D-045).
+    const html = await (await request.get("/")).text();
+    expect(html).not.toMatch(/rel="manifest"/);
   });
 
   test("404 générique", async ({ page }) => {

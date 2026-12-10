@@ -156,3 +156,5 @@ Date UTC : 2026-12-10 | Commit de départ : `bca9e55`.
   désactivé ; iPhone : débordement de 19 px sur `/lab`). Corrections : D-044. Une page de la
   boutique scannée à 393 px ne déborde nulle part. Incident local : un serveur de vérification
   resté actif servait un CSS périmé et faussait les tests ; arrêté, suite relancée : 108 réussis.
+- Troisième CI (`8cfd49e`) : 4 jobs verts ; E2E 265 réussis, 4 échecs WebKit (manifeste 401 :
+  le chargeur de manifeste de WebKit ne répond pas au défi Basic Auth). Correction : D-045.

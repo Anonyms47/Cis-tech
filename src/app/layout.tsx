@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { MotionProvider } from "@/components/animations/motion-provider";
 import { DemoBanner } from "@/components/shared/demo-banner";
 import { SkipLink } from "@/components/shared/skip-link";
-import { isIndexingAllowed } from "@/config/env.schema";
+import { isAccessGated, isIndexingAllowed } from "@/config/env.schema";
 import { getServerEnv } from "@/config/env.server";
 import { LOCALE } from "@/config/locale";
 import { SITE } from "@/config/site";
@@ -54,10 +54,17 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const env = getServerEnv();
   return (
     <html lang={LOCALE.htmlLang} className={`${manrope.variable} ${spaceGrotesk.variable}`}>
-      <head>
-        {/* Identifiants envoyés : la préproduction protégée par Basic Auth (voir le manifeste). */}
-        <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />
-      </head>
+      {/*
+        Manifeste PWA déclaré seulement si l'accès est libre. Derrière la Basic Auth de
+        préproduction, installer l'application n'a pas de sens, et le chargeur de manifeste
+        de WebKit annule la requête au lieu de répondre au défi (401 en console). Le fichier
+        reste servi, et protégé, à /manifest.webmanifest.
+      */}
+      {isAccessGated(env) ? null : (
+        <head>
+          <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />
+        </head>
+      )}
       <body>
         <SkipLink />
         {env.DEMO_MODE ? <DemoBanner /> : null}
