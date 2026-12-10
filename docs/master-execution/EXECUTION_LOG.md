@@ -38,3 +38,26 @@ Phase : 3 (import) + 6 (fondations base) | Date UTC : 2026-12-09 | Commit de dé
 - Non exécutés : vraie pile Supabase (BL-01), navigateurs hors Chromium (BL-02).
 - Point de reprise : base locale persistante (`pnpm db:dev`), couche d'accès aux données
   (D-026), adaptateur d'authentification (D-028), puis pages de la boutique.
+
+## Entrée 3 — Boutique : panier, commande invitée, suivi, Finder, collections, favoris
+
+Phase : 4 (boutique) + 5 (Finder) + 6 (tunnel) | Date UTC : 2026-12-10 | Commit de départ : `959cd59`.
+
+- Exigences traitées : UX-04, ST-01, ST-04, CO-01, CO-02 (voir `TRACEABILITY.csv`).
+- Modifications principales : chiffrage serveur du panier (`src/features/cart/server/quote.ts`),
+  tunnel `/commande` en 3 étapes, `placeGuestOrder` → `private.place_order`, jeton de suivi
+  HMAC, `/confirmation` (message WhatsApp IN-06, numéros publics bloqués), `/suivi`, `/panier`,
+  `/favoris`, `/collections`, `/collections/[slug]`, `/finder`, `/a-propos` ; D-032 à D-034.
+- Anomalies trouvées et corrigées :
+  - en préproduction, l'optimiseur d'images relit les fichiers locaux SANS en-têtes → toutes
+    les photos en 401 ; exception limitée aux photos publiques du catalogue (D-032), testée ;
+  - les tests d'intégration tournaient après la purge des données fictives → rechargement ;
+  - contraste insuffisant (atténuation par opacité) dans le récapitulatif → supprimée ;
+  - liens de navigation vers des pages absentes (404) → pages construites ;
+  - coques AirPods rangées dans « Accessoires » par la source → règle « Protéger » documentée.
+- Tests exécutés : 262 tests unitaires et composants ; `pnpm test:db` (SQL + 17 tests
+  d'intégration) ; `pnpm test:e2e` → 78 réussis, 2 ignorés volontairement (Chromium desktop
+  et Android simulé) ; lint, types, format, scan de secrets.
+- Non exécutés : Firefox, WebKit, iPhone (BL-02) ; vraie pile Supabase (BL-01).
+- Point de reprise : comparateur, « Mon appareil », administration (phase 7) avec
+  l'adaptateur d'authentification D-028.

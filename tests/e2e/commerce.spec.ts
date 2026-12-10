@@ -109,3 +109,51 @@ test.describe("commerce (démonstration)", () => {
     await expect(page.getByRole("heading", { name: "Ton panier est vide" })).toBeVisible();
   });
 });
+
+test.describe("parcours de découverte", () => {
+  test("Finder : questions puis 3 recommandations expliquées, dans le budget", async ({ page }) => {
+    await page.goto("/finder");
+    await page.getByRole("link", { name: /^Écouter/ }).click();
+    await expect(
+      page.getByRole("heading", { name: "Quel est ton budget maximum ?" }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: /^Peu importe/ }).click();
+    await page.getByRole("link", { name: /^Le petit prix/ }).click();
+    const picks = page.getByTestId("finder-picks").locator(":scope > li");
+    await expect(picks).toHaveCount(3);
+    await expect(picks.first()).toContainText("Pourquoi ce choix");
+    await expectNoA11yViolations(page);
+  });
+
+  test("Finder : protéger ses AirPods demande l'appareil et cite la déclaration du vendeur", async ({
+    page,
+  }) => {
+    await page.goto("/finder?besoin=coques");
+    await page.getByRole("link", { name: /^AirPods Pro 2/ }).click();
+    await page.getByRole("link", { name: /^Peu importe/ }).click();
+    await page.getByRole("link", { name: /^Le petit prix/ }).click();
+    await expect(page.getByTestId("finder-picks")).toContainText("déclaration du vendeur");
+  });
+
+  test("collections, favoris et à propos répondent sans erreur", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("/collections");
+    await page.getByTestId("collections-grid").getByRole("link").first().click();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    // Ajout d'un favori depuis la collection, retrouvé dans /favoris.
+    const productLink = page.locator("main a[href^='/produits/']").first();
+    const name = (await productLink.textContent())?.trim() ?? "";
+    await page
+      .getByRole("button", { name: /favoris/i })
+      .first()
+      .click();
+    await page.goto("/favoris");
+    await expect(page.getByTestId("favorites-grid")).toContainText(name.slice(0, 12));
+    await expectNoA11yViolations(page);
+    await page.goto("/a-propos");
+    await expect(page.getByText("annonce non vérifiée").first()).toBeVisible();
+    await expectNoA11yViolations(page);
+    expect(errors).toEqual([]);
+  });
+});

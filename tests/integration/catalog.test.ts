@@ -5,7 +5,10 @@ import {
   getCollection,
   getProductBySlug,
   listCollections,
+  listDeviceModels,
   listProducts,
+  listProductsBySlugs,
+  listProductsForDevice,
 } from "@/features/catalog/server/catalog";
 import { CATALOG_PAGE_SIZE } from "@/features/catalog/types";
 
@@ -74,5 +77,24 @@ describe("catalogue public (rôle anon, RLS)", () => {
     const first = collections[0];
     const detail = first ? await getCollection(first.slug) : null;
     expect(detail?.products.length).toBe(first?.productCount);
+  });
+});
+
+describe("favoris et compatibilités (rôle anon)", () => {
+  it("relit les favoris dans l'ordre demandé et ignore les slugs inconnus ou non publiés", async () => {
+    const { items } = await listProducts({});
+    const [a, b] = items;
+    if (!a || !b) throw new Error("catalogue vide");
+    const cards = await listProductsBySlugs([b.slug, "inconnu", "brouillon-test", a.slug]);
+    expect(cards.map((c) => c.slug)).toEqual([b.slug, a.slug]);
+  });
+
+  it("ne liste que des appareils ayant des compatibilités déclarées", async () => {
+    const devices = await listDeviceModels();
+    expect(devices.length).toBeGreaterThan(0);
+    for (const device of devices) {
+      const products = await listProductsForDevice(device.slug);
+      expect(products).toHaveLength(device.productCount);
+    }
   });
 });

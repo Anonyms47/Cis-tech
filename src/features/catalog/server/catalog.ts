@@ -443,3 +443,61 @@ export async function recordSearchMiss(term: string): Promise<void> {
     // Statistique non critique : un échec ne doit jamais bloquer l'affichage.
   }
 }
+
+/** Cartes de produits publiés, dans l'ordre des slugs demandés (favoris locaux). */
+export async function listProductsBySlugs(slugs: readonly string[]): Promise<ProductCard[]> {
+  if (slugs.length === 0) return [];
+  return withActor(asVisitor, async (tx) => {
+    const rows = await tx<CardRow[]>`
+      select ${CARD_COLUMNS(tx)}
+      from public.products p ${CARD_JOINS(tx)}
+      where p.slug = any(${[...slugs]}::text[])`;
+    const availability = await availabilityFor(
+      tx,
+      rows.map((r) => r.default_variant_id),
+    );
+    const bySlug = new Map(rows.map((r) => [r.slug, toCard(r, availability)]));
+    return slugs.flatMap((slug) => bySlug.get(slug) ?? []);
+  });
+}
+
+/** Modèles d'appareils ayant au moins une compatibilité déclarée, par famille. */
+export async function listDeviceModels(): Promise<
+  { slug: string; name: string; family: string | null; productCount: number }[]
+> {
+  return withActor(asVisitor, async (tx) => {
+    const rows = await tx<
+      { slug: string; name: string; family: string | null; product_count: number }[]
+    >`
+      select dm.slug, dm.name, dm.family, count(distinct p.id)::integer as product_count
+        from public.device_models dm
+        join public.product_compatibility pc on pc.device_model_id = dm.id and pc.status = 'confirmed'
+        join public.products p on p.id = pc.product_id
+       group by dm.id
+       order by dm.family nulls last, dm.name`;
+    return rows.map((r) => ({
+      slug: r.slug,
+      name: r.name,
+      family: r.family,
+      productCount: r.product_count,
+    }));
+  });
+}
+
+/** Produits publiés déclarés compatibles avec un modèle d'appareil (déclaration vendeur). */
+export async function listProductsForDevice(deviceSlug: string): Promise<ProductCard[]> {
+  return withActor(asVisitor, async (tx) => {
+    const rows = await tx<CardRow[]>`
+      select ${CARD_COLUMNS(tx)}
+      from public.products p ${CARD_JOINS(tx)}
+      where exists (select 1 from public.product_compatibility pc
+                      join public.device_models dm on dm.id = pc.device_model_id
+                     where pc.product_id = p.id and pc.status = 'confirmed' and dm.slug = ${deviceSlug})
+      order by pv.price_min, p.name`;
+    const availability = await availabilityFor(
+      tx,
+      rows.map((r) => r.default_variant_id),
+    );
+    return rows.map((r) => toCard(r, availability));
+  });
+}
