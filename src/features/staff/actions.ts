@@ -6,7 +6,12 @@ import { z } from "zod";
 
 import { AppError, toPublicError } from "@/lib/errors";
 import { logger } from "@/lib/logger";
-import { closeStaffSession, openDemoStaffSession } from "@/server/auth/staff";
+import {
+  closeStaffSession,
+  openDemoStaffSession,
+  openSupabaseStaffSession,
+  staffLoginAvailability,
+} from "@/server/auth/staff";
 import { enforceRateLimit } from "@/server/security/rate-limit";
 
 import { safeAdminPath } from "./redirect";
@@ -24,6 +29,8 @@ const INVALID = "Adresse ou mot de passe incorrect.";
 export async function staffLoginAction(_prev: LoginState, form: FormData): Promise<LoginState> {
   const email = String(form.get("email") ?? "").slice(0, 200);
   const next = safeAdminPath(form.get("suite"));
+  // `redirect` lève une exception : il est appelé hors du try.
+  let needsSecondFactor = false;
   try {
     const parsed = loginSchema.safeParse({ email, password: form.get("password") });
     // Deux compteurs : par adresse (balayage) et par adresse + compte visé (bourrage).
@@ -32,12 +39,22 @@ export async function staffLoginAction(_prev: LoginState, form: FormData): Promi
       throw new AppError("RATE_LIMITED");
     }
     if (!parsed.success) return { status: "error", message: INVALID, email };
-    const ok = await openDemoStaffSession(parsed.data.email, parsed.data.password);
-    if (!ok) {
-      logger.warn("staff.login_failed");
-      return { status: "error", message: INVALID, email };
+    if (staffLoginAvailability() === "supabase") {
+      const outcome = await openSupabaseStaffSession(parsed.data.email, parsed.data.password);
+      if (outcome === "invalid") {
+        logger.warn("staff.login_failed");
+        return { status: "error", message: INVALID, email };
+      }
+      logger.info("staff.login_password_ok", { mfa: outcome });
+      needsSecondFactor = outcome !== "done";
+    } else {
+      const ok = await openDemoStaffSession(parsed.data.email, parsed.data.password);
+      if (!ok) {
+        logger.warn("staff.login_failed");
+        return { status: "error", message: INVALID, email };
+      }
     }
-    logger.info("staff.login_succeeded");
+    if (!needsSecondFactor) logger.info("staff.login_succeeded");
   } catch (error) {
     const publicError = toPublicError(error);
     if (publicError.code === "RATE_LIMITED") {
@@ -56,6 +73,9 @@ export async function staffLoginAction(_prev: LoginState, form: FormData): Promi
     }
     logger.error("staff.login_error");
     return { status: "error", message: publicError.message, email };
+  }
+  if (needsSecondFactor) {
+    redirect(`/admin/connexion/double-authentification?suite=${encodeURIComponent(next)}` as Route);
   }
   redirect(next as Route);
 }

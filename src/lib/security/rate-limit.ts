@@ -151,6 +151,8 @@ export const RATE_LIMIT_RULES = {
   staffLogin: { limit: 5, windowMs: 15 * 60_000, onStoreError: "deny" },
   /** Par adresse, tous comptes confondus : bloque le balayage de comptes depuis une même origine. */
   staffLoginIp: { limit: 20, windowMs: 15 * 60_000, onStoreError: "deny" },
+  /** Double authentification : 6 chiffres, donc peu d'essais par fenêtre (D-058). */
+  staffMfa: { limit: 8, windowMs: 15 * 60_000, onStoreError: "deny" },
   /** Actions de la console d'équipe (transitions, ajustements) : anti-rafale. */
   staffAction: { limit: 60, windowMs: 60_000, onStoreError: "allow" },
   /** Recherche globale de la console (Ctrl/Cmd+K) : frappe débouncée, plafond large. */

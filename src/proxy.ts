@@ -1,3 +1,4 @@
+import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { isAccessGated, parseEnv, type Env } from "@/config/env.schema";
@@ -32,7 +33,41 @@ export function isGateExempt(pathname: string): boolean {
   return PUBLIC_CATALOG_IMAGE.test(pathname);
 }
 
-export function proxy(request: NextRequest) {
+const isAdminPath = (pathname: string) => pathname === "/admin" || pathname.startsWith("/admin/");
+
+/**
+ * Rafraîchit la session Supabase Auth de la console avant le rendu (D-058) : le jeton expiré
+ * est renouvelé ici, les Server Components ne pouvant pas écrire de cookies. Les cookies
+ * renouvelés sont posés sur la requête (rendu en cours) et renvoyés au navigateur.
+ */
+async function refreshStaffSession(
+  request: NextRequest,
+  envValue: Env,
+): Promise<{ name: string; value: string; options: Record<string, unknown> }[]> {
+  const url = envValue.NEXT_PUBLIC_SUPABASE_URL;
+  const key = envValue.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key || !isAdminPath(request.nextUrl.pathname)) return [];
+  const written: { name: string; value: string; options: Record<string, unknown> }[] = [];
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll: () => request.cookies.getAll(),
+      setAll: (cookiesToSet) => {
+        for (const { name, value, options } of cookiesToSet) {
+          request.cookies.set(name, value);
+          written.push({ name, value, options: { ...options } });
+        }
+      },
+    },
+  });
+  try {
+    await supabase.auth.getClaims();
+  } catch {
+    // Service d'authentification indisponible : la page refusera l'accès, rien à renouveler.
+  }
+  return written;
+}
+
+export async function proxy(request: NextRequest) {
   env ??= parseEnv(process.env);
 
   // Le schéma garantit que ces identifiants existent lorsque APP_ENV=preview.
@@ -51,6 +86,8 @@ export function proxy(request: NextRequest) {
     }
   }
 
+  const refreshed = await refreshStaffSession(request, env);
+
   const nonce = createNonce();
   const csp = buildContentSecurityPolicy({
     isDev: process.env.NODE_ENV === "development",
@@ -65,8 +102,9 @@ export function proxy(request: NextRequest) {
   // Chemin demandé, pour le retour après connexion de la console (valeur client écrasée).
   requestHeaders.set("x-cis-path", `${request.nextUrl.pathname}${request.nextUrl.search}`);
   const response = NextResponse.next({ request: { headers: requestHeaders } });
+  for (const { name, value, options } of refreshed) response.cookies.set(name, value, options);
   response.headers.set("Content-Security-Policy", csp);
-  if (request.nextUrl.pathname === "/admin" || request.nextUrl.pathname.startsWith("/admin/")) {
+  if (isAdminPath(request.nextUrl.pathname)) {
     // Console d'équipe : jamais indexée ni conservée par un cache partagé.
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
     response.headers.set("Cache-Control", "private, no-store");

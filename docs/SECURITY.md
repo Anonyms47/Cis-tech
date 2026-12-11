@@ -85,7 +85,13 @@ hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMI
 - **Connexion** : en démonstration, seuls les comptes `@demo.cis-tech.invalid` membres actifs
   sont résolus (`private.demo_staff_lookup`, `service_role` uniquement) ; mot de passe
   d'environnement `DEMO_STAFF_PASSWORD` comparé à temps constant ; message d'échec unique.
-  Hors démonstration, l'identité vient de Supabase Auth (`getClaims`) — non branché (BL-01).
+  Hors démonstration, l'identité vient de Supabase Auth (`getClaims`) avec **double
+  authentification obligatoire** (D-058) : mot de passe (aal1) puis code TOTP d'une application
+  d'authentification (aal2). Sans aal2, `identify()` renvoie null et toute page `/admin` redirige
+  vers la connexion. Un compte sans ligne active dans `staff_members` est déconnecté dès le mot
+  de passe, avec le même message d'échec. Inscription TOTP limitée (`staffMfa`, 8 / 15 min) ;
+  QR code ré-encodé côté serveur (`toSvgDataUri`, toute autre forme refusée). Le proxy
+  rafraîchit les cookies Supabase sur `/admin` (`getClaims`). Vérifié contre le vrai Supabase.
 - **Session** : cookie `cis_staff_session` signé HMAC (`SESSION_SECRET`), HttpOnly,
   SameSite=Lax, `Secure` en HTTPS, 8 h. Le rôle n'est **pas** dans le cookie : il est relu par
   `public.staff_context()` à chaque requête (désactivation immédiate).
@@ -169,6 +175,12 @@ hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMI
 11. **Photos en base (D-055)** : adapté au volume d'une démonstration (2 Mo par fichier au plus,
     12 photos par produit) ; au-delà, prévoir Supabase Storage privé avec URL signées ou un CDN,
     et surveiller la taille de la base sur l'offre gratuite.
+12. **Inscriptions publiques Supabase Auth ouvertes** (`disable_signup: false` sur le projet de
+    démonstration) : un inconnu peut créer un compte, mais sans ligne dans `staff_members` il
+    n'obtient aucun droit (RLS + `identify()`). À fermer dans les réglages Auth avant toute
+    production ; les comptes d'équipe seront créés par invitation.
+13. **Récupération en cas de perte du téléphone** : pas encore de codes de secours ; un
+    propriétaire devra réinitialiser le facteur depuis le tableau de bord Supabase.
 
 ## Exigences pour les phases suivantes
 

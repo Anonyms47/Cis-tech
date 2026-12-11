@@ -75,13 +75,24 @@ async function loadContext(
   };
 }
 
+/**
+ * Identité Supabase de la requête et niveau d'assurance : `aal2` seulement après le code de
+ * l'application d'authentification (double authentification obligatoire pour l'équipe, SE-02).
+ */
+export async function readSupabaseIdentity(): Promise<{ userId: string; aal2: boolean } | null> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.auth.getClaims();
+  const sub = data?.claims.sub;
+  if (error || !sub) return null;
+  return { userId: sub, aal2: data.claims.aal === "aal2" };
+}
+
 async function identify(): Promise<{ userId: string; source: StaffSession["source"] } | null> {
   const env = getServerEnv();
   if (isSupabaseConfigured(env)) {
-    const supabase = await createSupabaseServerClient();
-    const { data, error } = await supabase.auth.getClaims();
-    const sub = data?.claims.sub;
-    return !error && sub ? { userId: sub, source: "supabase" } : null;
+    // Sans double authentification validée, aucune page ni action de la console.
+    const identity = await readSupabaseIdentity();
+    return identity?.aal2 ? { userId: identity.userId, source: "supabase" } : null;
   }
   if (!isDemoStaffAuthEnabled(env) || !env.SESSION_SECRET) return null;
   const token = (await cookies()).get(STAFF_SESSION_COOKIE)?.value;
@@ -147,6 +158,31 @@ export async function openDemoStaffSession(email: string, password: string): Pro
     maxAge: SESSION_TTL_SECONDS,
   });
   return true;
+}
+
+export type SupabaseLoginOutcome = "invalid" | "enroll" | "verify" | "done";
+
+/**
+ * Connexion de l'équipe par Supabase Auth. Renvoie `invalid` pour TOUT échec (adresse ou mot de
+ * passe faux, compte sans rôle d'équipe actif) : la réponse ne révèle rien. Un compte qui n'est
+ * pas membre actif de l'équipe est déconnecté aussitôt.
+ */
+export async function openSupabaseStaffSession(
+  email: string,
+  password: string,
+): Promise<SupabaseLoginOutcome> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  const userId = data.user?.id;
+  if (error || !userId) return "invalid";
+  const context = await loadContext(userId, "supabase").catch(() => null);
+  if (!context) {
+    await supabase.auth.signOut();
+    return "invalid";
+  }
+  const { data: level } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (level?.currentLevel === "aal2") return "done";
+  return level?.nextLevel === "aal2" ? "verify" : "enroll";
 }
 
 export async function closeStaffSession(): Promise<void> {

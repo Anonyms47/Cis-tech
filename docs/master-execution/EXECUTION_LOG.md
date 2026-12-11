@@ -441,3 +441,16 @@ Date UTC : 2026-12-11 | Commit de départ : `5c29aa9`.
   contact, aucune modification du site officiel, aucune dépense.
 - Migration `catalog_media` installée sur `cis-tech-demo` (27 migrations sur 27) ; refus vérifiés
   dans une transaction annulée, 3 alertes attendues de l'audit (détail dans `DATABASE_SCHEMA.md`).
+
+## Entrée 21 — Connexion réelle de l'équipe avec double authentification (D-058)
+
+- Supabase Auth branché pour la console hors démonstration : mot de passe puis code TOTP
+  obligatoire (aal2). Proxy : rafraîchissement des cookies Supabase sur `/admin`.
+- Test de bout en bout contre le **vrai projet Supabase** `cis-tech-demo` (compte fictif
+  `test-mfa@demo.cis-tech.invalid`, supprimé ensuite) : mot de passe accepté → écran de double
+  authentification ; `/admin` en aal1 → 307 vers la connexion ; inscription TOTP (QR + clé) ;
+  code faux refusé (« Code incorrect ou expiré ») ; code juste → console ; reconnexion sans
+  réinscription ; 0 erreur console.
+- Défaut trouvé et corrigé : le QR code renvoyé par Supabase (SVG brut en data URI) faisait
+  planter `next/image` ; il est ré-encodé en base64 côté serveur (4 tests unitaires).
+- Risques notés : inscriptions publiques ouvertes sur le projet de démo, pas de codes de secours.

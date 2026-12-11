@@ -87,11 +87,13 @@ export default async function StaffLoginPage({
               ) : null}
             </>
           ) : availability === "supabase" ? (
-            <p role="status" className="mt-4 rounded-md bg-warning-bg px-4 py-3 text-sm text-fg">
-              Supabase est configuré : la connexion passe par Supabase Auth. Son formulaire sera
-              branché avec le projet Supabase réel (blocage BL-01) ; aucune connexion de secours
-              n&apos;est proposée.
-            </p>
+            <div className="mt-8">
+              <LoginForm next={next} />
+              <p className="mt-4 text-sm text-fg-muted">
+                Après le mot de passe, un code à 6 chiffres de votre application
+                d&apos;authentification est demandé.
+              </p>
+            </div>
           ) : (
             <p role="status" className="mt-4 rounded-md bg-warning-bg px-4 py-3 text-sm text-fg">
               Aucune méthode de connexion n&apos;est configurée dans cet environnement. Consultez
