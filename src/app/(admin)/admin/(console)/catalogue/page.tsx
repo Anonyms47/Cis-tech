@@ -1,11 +1,11 @@
-import { FileUp, Plus, Search } from "lucide-react";
+import { Download, FileUp, Plus, Search } from "lucide-react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 
 import { ProductStatusPill } from "@/components/admin/catalog/status-pill";
 import { ForbiddenNotice, PageHeader } from "@/components/admin/ui";
 import { Badge } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, buttonStyles } from "@/components/ui/button";
 import {
   CATALOG_FILTER_LABELS,
   CATALOG_FILTERS,
@@ -53,6 +53,7 @@ export default async function AdminCatalogPage({ searchParams }: { searchParams:
   const categoryParam = first(raw.categorie) ?? "";
   const categoryId = UUID.test(categoryParam) ? categoryParam : null;
   const q = first(raw.q)?.trim().slice(0, 80) || null;
+  const exportHref = `/admin/catalogue/export${href(filter, categoryId, q).slice("/admin/catalogue".length)}`;
   const page = Math.max(1, Math.min(500, Number.parseInt(first(raw.page) ?? "1", 10) || 1));
   const [{ rows, total, counts }, categories] = await Promise.all([
     listAdminProducts(session.userId, { filter, categoryId, q, page }),
@@ -67,18 +68,25 @@ export default async function AdminCatalogPage({ searchParams }: { searchParams:
         title="Catalogue"
         description="Produits relevés sur le site officiel et brouillons de l'équipe. Toute création est fictive en démonstration."
         actions={
-          canWrite ? (
-            <div className="flex flex-wrap gap-2">
-              <ButtonLink href="/admin/catalogue/import" variant="secondary">
-                <FileUp aria-hidden="true" className="size-4" />
-                Importer
-              </ButtonLink>
-              <ButtonLink href="/admin/catalogue/nouveau">
-                <Plus aria-hidden="true" className="size-4" />
-                Nouveau produit
-              </ButtonLink>
-            </div>
-          ) : null
+          <div className="flex flex-wrap gap-2">
+            {/* Lien direct (pas de navigation client) : fichier servi par une route privée. */}
+            <a href={exportHref} download className={buttonStyles({ variant: "secondary" })}>
+              <Download aria-hidden="true" className="size-4" />
+              Exporter
+            </a>
+            {canWrite ? (
+              <>
+                <ButtonLink href="/admin/catalogue/import" variant="secondary">
+                  <FileUp aria-hidden="true" className="size-4" />
+                  Importer
+                </ButtonLink>
+                <ButtonLink href="/admin/catalogue/nouveau">
+                  <Plus aria-hidden="true" className="size-4" />
+                  Nouveau produit
+                </ButtonLink>
+              </>
+            ) : null}
+          </div>
         }
       />
       <div className="px-4 sm:px-8">

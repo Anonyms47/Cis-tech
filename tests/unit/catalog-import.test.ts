@@ -7,6 +7,7 @@ import {
   sanitizeMapping,
   templateCsv,
   toCsv,
+  unneutralizeCell,
 } from "@/features/catalog/import/format";
 import {
   buildImportPlan,
@@ -260,5 +261,27 @@ describe("import du catalogue — plan (D-051)", () => {
       snapshot({ status: "archived" }),
     );
     expect(plan.rows[0]?.errors[0]?.message).toContain("Produit archivé");
+  });
+});
+
+describe("aller-retour export → import", () => {
+  it("retire seulement l'apostrophe ajoutée devant un caractère déclencheur", () => {
+    expect(unneutralizeCell("'- puce")).toBe("- puce");
+    expect(unneutralizeCell("'=SOMME(A1)")).toBe("=SOMME(A1)");
+    expect(unneutralizeCell("'déjà entre apostrophes")).toBe("'déjà entre apostrophes");
+    expect(unneutralizeCell("texte")).toBe("texte");
+  });
+
+  it("une cellule exportée puis relue redevient identique", () => {
+    const values = [
+      "- Câble tressé",
+      "=1+1",
+      "+221",
+      "@marque",
+      'Dit "pro"; 2 m',
+      "Ligne 1\nLigne 2",
+    ];
+    const [row] = parseCsv(toCsv([values]).replace(/^﻿/, ""));
+    expect(row?.map(unneutralizeCell)).toEqual(values);
   });
 });

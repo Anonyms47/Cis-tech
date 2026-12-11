@@ -30,7 +30,7 @@ export interface AdminProductRow {
   updatedAt: Date;
 }
 
-function filterCondition(tx: Tx, filter: CatalogFilter) {
+export function filterCondition(tx: Tx, filter: CatalogFilter) {
   switch (filter) {
     case "publies":
       return tx`p.status = 'active'`;

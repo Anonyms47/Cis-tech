@@ -157,6 +157,8 @@ export const RATE_LIMIT_RULES = {
   staffSearch: { limit: 120, windowMs: 60_000, onStoreError: "allow" },
   /** Rendu PDF des documents de commande (coût CPU) : par agent et par adresse. */
   documentRender: { limit: 30, windowMs: 60_000, onStoreError: "allow" },
+  /** Export CSV du catalogue (requête complète) : par agent et par adresse. */
+  catalogExport: { limit: 10, windowMs: 60_000, onStoreError: "allow" },
   labTool: { limit: 20, windowMs: 60_000, onStoreError: "allow" },
 } as const satisfies Record<string, RateLimitRule>;
 

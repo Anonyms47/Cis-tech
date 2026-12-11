@@ -324,3 +324,21 @@ Date UTC : 2026-12-11 | Commit de départ : `03fb9cb`.
 - Migration `catalog_import` installée sur le projet Supabase de démonstration (accord de
   l'utilisateur), vérifiée dans une transaction annulée ; audit : 3 alertes attendues
   (`docs/DATABASE_SCHEMA.md`). Les 24 migrations du dépôt y sont installées.
+
+## Entrée 14 — CI n°13 verte, export du catalogue (AD-02, D-052)
+
+Date UTC : 2026-12-11 | Commit de départ : `f8f474b`.
+
+- CI n°13 (commit `f8f474b`) : 5 jobs verts, E2E sur 5 navigateurs **324 réussis, 6 ignorés
+  volontairement, aucun test instable** : le test d'import passe sur WebKit et iPhone.
+- Export CSV du catalogue : route privée `/admin/catalogue/export`, bouton « Exporter » qui
+  reprend les filtres de la liste ; colonnes du modèle d'import puis colonnes en lecture seule
+  selon les droits (stock, coût).
+- Défaut corrigé à cette occasion : l'import gardait l'apostrophe ajoutée par l'export devant une
+  cellule commençant par `= + - @` ; une description commençant par « - » aurait été modifiée par
+  un aller-retour. L'import retire désormais cette apostrophe, et seulement celle-là.
+- Résultats locaux : `pnpm check` (344 unitaires, aucun secret), `pnpm test:db` (57 tests
+  d'intégration, dont 5 pour l'export avec un aller-retour sur tout le catalogue sans aucun
+  changement), E2E Chromium + Android **132 réussis, 2 ignorés volontairement**. Contrôle visuel
+  1440 et 390 px : aucun débordement, aucune erreur console.
+- Aucune migration : rien à installer sur Supabase.

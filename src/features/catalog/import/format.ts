@@ -200,6 +200,14 @@ export function csvCell(value: string | number | null | undefined): string {
   return /[";\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
+/**
+ * Inverse de la neutralisation de `csvCell` : « '- texte » relu depuis un export redevient
+ * « - texte ». Seule une apostrophe suivie d'un caractère déclencheur est retirée.
+ */
+export function unneutralizeCell(value: string): string {
+  return /^'[=+\-@\t\r]/.test(value) ? value.slice(1) : value;
+}
+
 export function toCsv(rows: readonly (readonly (string | number | null | undefined)[])[]): string {
   // BOM : Excel reconnaît l'UTF-8 (accents) ; « ; » : séparateur des tableurs en français.
   return `﻿${rows.map((r) => r.map(csvCell).join(";")).join("\r\n")}\r\n`;

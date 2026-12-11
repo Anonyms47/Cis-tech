@@ -111,6 +111,9 @@ hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMI
   Lots lisibles seulement avec `catalog.write` (RLS), aucune écriture directe. Rapport CSV servi par
   une route privée (`no-store`, `noindex`), formules neutralisées. Journal : compteurs seulement,
   jamais le contenu du fichier.
+- **Export du catalogue (D-052)** : route privée (`catalog.read`, limitation de débit, `no-store`,
+  `noindex`) ; coûts seulement avec `margins.view` et stock seulement avec `inventory.read`, décidés
+  côté serveur et doublés par RLS ; formules neutralisées ; journal sans contenu ni filtres.
 - **Recherche globale (D-050)** : Server Action limitée (`staffSearch`), validée par Zod, session relue en base ; chaque groupe de résultats exige sa permission de lecture et passe par RLS (une session falsifiée ne voit aucune commande, testé) ; raccourcis filtrés côté serveur ; terme recherché jamais journalisé.
 - **Catalogue (D-049)** : aucune écriture directe sur produits, variantes et coûts (droits
   retirés à `anon` et `authenticated`) ; création, modification, publication, variantes et

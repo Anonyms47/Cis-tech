@@ -10,6 +10,7 @@ import { asUser, type Tx, withActor } from "@/server/db/client";
 import {
   type ColumnMapping,
   guessMapping,
+  unneutralizeCell,
   IMPORT_MAX_BYTES,
   IMPORT_MAX_ROWS,
   IMPORT_MAX_UNZIPPED_BYTES,
@@ -57,7 +58,9 @@ function tidy(table: unknown[][]): { headers: string[]; rows: string[][] } {
     throw new ImportFileError(`${IMPORT_MAX_ROWS} lignes au plus par import.`);
   }
   const cleaned = table
-    .map((row) => row.slice(0, MAX_COLUMNS).map((cell) => cellText(cell).slice(0, MAX_CELL)))
+    .map((row) =>
+      row.slice(0, MAX_COLUMNS).map((cell) => unneutralizeCell(cellText(cell).slice(0, MAX_CELL))),
+    )
     .filter((row) => row.some((cell) => cell.trim() !== ""));
   // Plafond global : un classeur peut répéter une même chaîne partagée dans des milliers de
   // cellules (petit fichier, énorme contenu) ; au-delà, refus avant tout traitement.

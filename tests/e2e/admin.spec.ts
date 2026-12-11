@@ -628,6 +628,27 @@ test.describe("console d'équipe — import du catalogue", () => {
     await expect(page.getByText("Brouillon", { exact: true }).first()).toBeVisible();
   });
 
+  test("export CSV : colonnes selon le rôle, filtres de la liste respectés", async ({ page }) => {
+    await loginAs(page, "direction", "/admin/catalogue?statut=publies");
+    const exportLink = page.getByRole("link", { name: "Exporter" });
+    await expect(exportLink).toHaveAttribute("href", "/admin/catalogue/export?statut=publies");
+    const owner = await page.request.get((await exportLink.getAttribute("href")) ?? "");
+    expect(owner.status()).toBe(200);
+    expect(owner.headers()["content-disposition"]).toMatch(/^attachment; filename="catalogue-/);
+    expect(owner.headers()["cache-control"]).toContain("no-store");
+    const [ownerHeader, ...ownerRows] = (await owner.text()).replace(/^\uFEFF/, "").split("\r\n");
+    expect(ownerHeader).toContain("cout_xof");
+    expect(ownerHeader).toContain("disponible");
+    expect(ownerRows.filter(Boolean).every((line) => line.includes(";publie;"))).toBe(true);
+
+    await page.context().clearCookies();
+    await loginAs(page, "service-client", "/admin/catalogue");
+    const support = await page.request.get("/admin/catalogue/export");
+    const supportHeader = (await support.text()).replace(/^\uFEFF/, "").split("\r\n")[0];
+    expect(supportHeader).not.toContain("cout_xof");
+    expect(supportHeader).not.toContain("disponible");
+  });
+
   test("service client : import refusé, modèle refusé", async ({ page }) => {
     await loginAs(page, "service-client", "/admin/catalogue");
     await expect(page.getByRole("link", { name: "Importer" })).toHaveCount(0);
