@@ -118,6 +118,226 @@
   }
 }
 
+/*
+ * Commandes « Signal » (D-061). Géométrie : deux angles coupés à 45° (haut droit, bas gauche),
+ * repris de l'octogone de l'emblème. Le fond et son balayage sont des pseudo-éléments découpés :
+ * le bouton lui-même n'est jamais rogné, l'indicateur de focus reste entier.
+ * Au survol, la couleur Signal (accent) balaie la plaque de gauche à droite (transform seul).
+ */
+@layer components {
+  .btn {
+    --cut: 9px;
+    --bw: 1.5px;
+    --fill: transparent;
+    --fill-hover: var(--color-surface-muted);
+    --fg: var(--color-text);
+    --fg-hover: var(--color-text);
+    --frame: transparent;
+    position: relative;
+    isolation: isolate;
+    color: var(--fg);
+    background: none;
+    transition:
+      color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-instant) var(--ease-standard);
+  }
+  .btn::before,
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--cut)) 0,
+      100% var(--cut),
+      100% 100%,
+      var(--cut) 100%,
+      0 calc(100% - var(--cut))
+    );
+  }
+  /* Plaque + cadre (cadre dessiné en dégradés : les arêtes coupées gardent leur trait). */
+  .btn::before {
+    background:
+      linear-gradient(var(--frame), var(--frame)) 0 0 / calc(100% - var(--cut)) var(--bw) no-repeat,
+      linear-gradient(var(--frame), var(--frame)) 100% 100% / var(--bw) calc(100% - var(--cut))
+        no-repeat,
+      linear-gradient(var(--frame), var(--frame)) 100% 100% / calc(100% - var(--cut)) var(--bw)
+        no-repeat,
+      linear-gradient(var(--frame), var(--frame)) 0 0 / var(--bw) calc(100% - var(--cut)) no-repeat,
+      linear-gradient(
+          to top right,
+          transparent calc(50% - var(--bw) / 2),
+          var(--frame) 0 calc(50% + var(--bw) / 2),
+          transparent 0
+        )
+        100% 0 / var(--cut) var(--cut) no-repeat,
+      linear-gradient(
+          to top right,
+          transparent calc(50% - var(--bw) / 2),
+          var(--frame) 0 calc(50% + var(--bw) / 2),
+          transparent 0
+        )
+        0 100% / var(--cut) var(--cut) no-repeat,
+      var(--fill);
+  }
+  /* Balayage Signal : transform uniquement (composité par le GPU). */
+  .btn::after {
+    background: var(--fill-hover);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--duration-base) var(--ease-enter);
+  }
+  .btn > svg {
+    transition: transform var(--duration-base) var(--ease-enter);
+  }
+  .btn:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"]) {
+    color: var(--fg-hover);
+  }
+  @media (hover: hover) {
+    .btn:hover:not(:disabled, [aria-disabled="true"])::after {
+      transform: scaleX(1);
+    }
+    .btn:hover:not(:disabled, [aria-disabled="true"]) > svg:last-child:not(:first-child) {
+      transform: translateX(3px);
+    }
+  }
+  .btn:focus-visible:not(:disabled, [aria-disabled="true"])::after {
+    transform: scaleX(1);
+  }
+  .btn:active:not(:disabled, [aria-disabled="true"]) {
+    transform: translateY(1px);
+  }
+  .btn:is(:disabled, [aria-disabled="true"]) {
+    --fill: var(--color-disabled-bg);
+    --frame: transparent;
+    --fg: var(--color-disabled-text);
+    pointer-events: none;
+  }
+
+  .btn-primary {
+    --fill: var(--color-interactive);
+    --fg: var(--color-on-interactive);
+    --fill-hover: var(--color-accent);
+    --fg-hover: var(--color-on-accent);
+  }
+  .btn-secondary {
+    --frame: var(--color-border-strong);
+    --fill-hover: var(--color-interactive);
+    --fg-hover: var(--color-on-interactive);
+  }
+  .btn-ghost {
+    --cut: 6px;
+  }
+  /* Puce de navigation courante (univers sélectionné…) : plaque pleine. */
+  .btn[aria-current="page"] {
+    --fill: var(--color-interactive);
+    --fg: var(--color-on-interactive);
+    --frame: transparent;
+  }
+  .btn-danger {
+    --fill: var(--color-danger);
+    --fg: var(--color-surface);
+    --fill-hover: var(--color-text);
+    --fg-hover: var(--color-background);
+  }
+
+  /*
+   * Liste déroulante native (clavier, lecteurs d'écran et sélecteur système du téléphone
+   * conservés), habillée du même cadre coupé et d'un chevron en losange.
+   */
+  .select-frame {
+    --cut: 8px;
+    --bw: 1.5px;
+    --frame: var(--color-border-strong);
+    --fill: var(--color-surface);
+    --fill-hover: transparent;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+  }
+  .select-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--cut)) 0,
+      100% var(--cut),
+      100% 100%,
+      var(--cut) 100%,
+      0 calc(100% - var(--cut))
+    );
+    background:
+      linear-gradient(var(--frame), var(--frame)) 0 0 / calc(100% - var(--cut)) var(--bw) no-repeat,
+      linear-gradient(var(--frame), var(--frame)) 100% 100% / var(--bw) calc(100% - var(--cut))
+        no-repeat,
+      linear-gradient(var(--frame), var(--frame)) 100% 100% / calc(100% - var(--cut)) var(--bw)
+        no-repeat,
+      linear-gradient(var(--frame), var(--frame)) 0 0 / var(--bw) calc(100% - var(--cut)) no-repeat,
+      linear-gradient(
+          to top right,
+          transparent calc(50% - var(--bw) / 2),
+          var(--frame) 0 calc(50% + var(--bw) / 2),
+          transparent 0
+        )
+        100% 0 / var(--cut) var(--cut) no-repeat,
+      linear-gradient(
+          to top right,
+          transparent calc(50% - var(--bw) / 2),
+          var(--frame) 0 calc(50% + var(--bw) / 2),
+          transparent 0
+        )
+        0 100% / var(--cut) var(--cut) no-repeat,
+      var(--fill);
+  }
+  .select-frame:hover,
+  .select-frame:focus-within {
+    --frame: var(--color-text);
+  }
+  .select-frame:has(select[aria-invalid="true"]) {
+    --frame: var(--color-danger);
+  }
+  .select-frame select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    padding-inline-end: 2.75rem;
+    cursor: pointer;
+  }
+  .select-frame select:focus-visible {
+    outline: none;
+  }
+  .select-frame:has(select:focus-visible) {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
+  }
+  /* Chevron : losange ouvert, pivote quand le champ a le focus. */
+  .select-frame::after {
+    content: "";
+    position: absolute;
+    right: 1.1rem;
+    top: 50%;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform var(--duration-base) var(--ease-enter);
+    pointer-events: none;
+  }
+  .select-frame:focus-within::after {
+    transform: translateY(-30%) rotate(225deg);
+  }
+}
+
 @layer utilities {
   /*
    * Chanfrein octogonal — géométrie de l'emblème CIS-TECH (angles coupés à 45°).

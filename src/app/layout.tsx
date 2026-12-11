@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 
-import { MotionProvider } from "@/components/animations/motion-provider";
 import { DemoBanner } from "@/components/shared/demo-banner";
 import { SkipLink } from "@/components/shared/skip-link";
 import { isAccessGated, isIndexingAllowed } from "@/config/env.schema";
@@ -70,7 +69,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body>
         <SkipLink />
         {env.DEMO_MODE ? <DemoBanner /> : null}
-        <MotionProvider>{children}</MotionProvider>
+        {children}
       </body>
     </html>
   );

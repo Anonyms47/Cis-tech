@@ -37,7 +37,7 @@ export default async function CollectionsPage() {
               <span className="flex flex-col justify-between gap-6">
                 <span className="font-display text-xl font-semibold">{collection.name}</span>
                 <span className="inline-flex items-center gap-1.5 text-sm text-fg-muted">
-                  {collection.productCount} produit{collection.productCount > 1 ? "s" : ""}
+                  Voir la collection
                   <ArrowUpRight aria-hidden="true" className="size-4" />
                 </span>
               </span>

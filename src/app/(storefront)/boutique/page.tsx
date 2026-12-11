@@ -109,7 +109,7 @@ export default async function ShopPage({ searchParams }: PageProps) {
         </nav>
         {query.q ? <p className="text-sm text-fg-muted">Résultats de recherche pour</p> : null}
         <h1 className="font-display text-4xl font-medium break-words">{heading}</h1>
-        <p className="tabular text-sm text-fg-muted" aria-live="polite">
+        <p className="sr-only" aria-live="polite">
           {listing.total} produit{listing.total > 1 ? "s" : ""}
         </p>
       </header>
@@ -121,7 +121,7 @@ export default async function ShopPage({ searchParams }: PageProps) {
             <Link
               href={catalogHref({ ...query, universe: undefined, category: undefined, page: 1 })}
               aria-current={!universe ? "page" : undefined}
-              className="inline-flex h-11 items-center rounded-full border border-line-strong px-4 text-sm whitespace-nowrap aria-[current=page]:border-fg aria-[current=page]:bg-interactive aria-[current=page]:text-on-interactive"
+              className="btn btn-secondary inline-flex h-11 items-center px-4 text-sm whitespace-nowrap"
             >
               Tout
             </Link>
@@ -131,10 +131,9 @@ export default async function ShopPage({ searchParams }: PageProps) {
               <Link
                 href={catalogHref({ ...query, universe: u.slug, category: undefined, page: 1 })}
                 aria-current={universe?.slug === u.slug ? "page" : undefined}
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm whitespace-nowrap aria-[current=page]:border-fg aria-[current=page]:bg-interactive aria-[current=page]:text-on-interactive"
+                className="btn btn-secondary inline-flex h-11 items-center px-4 text-sm whitespace-nowrap"
               >
                 {u.name}
-                <span className="tabular text-xs opacity-70">{u.productCount}</span>
               </Link>
             </li>
           ))}
@@ -365,7 +364,6 @@ function FilterForm({
                 className="size-4 accent-[var(--color-interactive)]"
               />
               <span className="flex-1">{c.name}</span>
-              <span className="tabular text-xs text-fg-subtle">{c.productCount}</span>
             </label>
           ))}
         </fieldset>

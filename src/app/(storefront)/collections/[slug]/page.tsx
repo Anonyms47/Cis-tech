@@ -56,9 +56,6 @@ export default async function CollectionPage({ params }: PageProps) {
         {collection.description ? (
           <p className="text-fg-muted sm:text-lg">{collection.description}</p>
         ) : null}
-        <p className="text-sm text-fg-muted">
-          {products.length} produit{products.length > 1 ? "s" : ""}
-        </p>
       </header>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 xl:grid-cols-4">
         {products.map((product, index) => (

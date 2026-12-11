@@ -15,27 +15,29 @@ export function SortSelect({ value, withRelevance }: { value: string; withReleva
     withRelevance ? o.value !== "selection" : o.value !== "pertinence",
   );
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-3">
       <label htmlFor={id} className="text-sm text-fg-muted">
         Trier par
       </label>
-      <select
-        id={id}
-        value={value}
-        onChange={(event) => {
-          const next = new URLSearchParams(params.toString());
-          next.set("tri", event.target.value);
-          next.delete("page");
-          router.push(`${pathname}?${next.toString()}`, { scroll: false });
-        }}
-        className="h-11 rounded-md border border-line-strong bg-surface px-3 text-[16px] sm:text-sm"
-      >
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
+      <span className="select-frame">
+        <select
+          id={id}
+          value={value}
+          onChange={(event) => {
+            const next = new URLSearchParams(params.toString());
+            next.set("tri", event.target.value);
+            next.delete("page");
+            router.push(`${pathname}?${next.toString()}`, { scroll: false });
+          }}
+          className="h-11 pl-3.5 text-[16px] font-medium sm:text-sm"
+        >
+          {options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      </span>
     </div>
   );
 }

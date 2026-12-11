@@ -25,7 +25,7 @@ export function generateMetadata(): Metadata {
 }
 
 /** Version publique (hors démonstration) : les annonces de CIS-TECH, sans mention de source. */
-function PublicAbout({ productCount }: { productCount: number }) {
+function PublicAbout() {
   return (
     <>
       <section data-surface="dark" className="bg-background text-fg">
@@ -37,9 +37,8 @@ function PublicAbout({ productCount }: { productCount: number }) {
             {SITE.tagline}.
           </h1>
           <p className="max-w-2xl text-fg-muted sm:text-lg">
-            {SITE.brandName} propose à Dakar une sélection de {productCount} accessoires
-            technologiques : écouteurs et casques, batteries externes, chargeurs, lampes selfie,
-            coques et gadgets.
+            {SITE.brandName} propose à Dakar une sélection d&apos;accessoires technologiques :
+            écouteurs et casques, batteries externes, chargeurs, lampes selfie, coques et gadgets.
           </p>
         </Container>
       </section>
@@ -77,12 +76,12 @@ const SIMULATED = [
 ];
 
 export default async function AboutPage() {
+  if (!getServerEnv().DEMO_MODE) return <PublicAbout />;
   const [observedAt, listing, collections] = await Promise.all([
     getCatalogObservedAt(),
     listProducts({}),
     listCollections(),
   ]);
-  if (!getServerEnv().DEMO_MODE) return <PublicAbout productCount={listing.total} />;
   return (
     <>
       <section data-surface="dark" className="bg-background text-fg">

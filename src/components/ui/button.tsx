@@ -6,25 +6,20 @@ import { cn } from "@/lib/utils/cn";
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";
 
+// Habillage « Signal » (angles coupés, balayage au survol) : voir `.btn` dans globals.css.
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap select-none " +
-  "transition-[background-color,color,border-color,transform] duration-150 ease-standard " +
-  "interactive:active:scale-[0.98] motion-reduce:active:scale-100 " +
-  "disabled:pointer-events-none disabled:bg-disabled disabled:text-disabled-fg disabled:border-transparent " +
-  "aria-disabled:pointer-events-none aria-disabled:bg-disabled aria-disabled:text-disabled-fg";
+  "btn inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap select-none";
 
 const variants: Record<ButtonVariant, string> = {
-  primary:
-    "bg-interactive text-on-interactive interactive:hover:bg-interactive-hover interactive:active:bg-interactive-active",
-  secondary:
-    "border border-line-strong bg-transparent text-fg interactive:hover:border-fg interactive:hover:bg-surface-muted",
-  ghost: "bg-transparent text-fg interactive:hover:bg-surface-muted",
-  danger: "bg-danger text-white interactive:hover:opacity-90",
+  primary: "btn-primary font-semibold",
+  secondary: "btn-secondary",
+  ghost: "btn-ghost",
+  danger: "btn-danger font-semibold",
 };
 
 // Hauteur minimale de 44 px dès la taille « md » (cible tactile confortable).
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-9 px-3 text-sm",
+  sm: "h-9 px-3.5 text-sm",
   md: "h-11 px-5 text-sm",
   lg: "h-13 px-7 text-base",
 };

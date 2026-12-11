@@ -424,22 +424,21 @@ export function CheckoutFlow({
                 }
               >
                 {(props) => (
-                  <select
-                    {...props}
-                    value={form.zoneId}
-                    onChange={(e) => update("zoneId", e.target.value)}
-                    className={cn(
-                      "h-11 w-full rounded-md border bg-surface px-3 text-base text-fg",
-                      errors["delivery.zoneId"] ? "border-danger" : "border-line-strong",
-                    )}
-                  >
-                    <option value="">Choisir…</option>
-                    {zones.map((z) => (
-                      <option key={z.id} value={z.id}>
-                        {z.name}
-                      </option>
-                    ))}
-                  </select>
+                  <span className="select-frame w-full">
+                    <select
+                      {...props}
+                      value={form.zoneId}
+                      onChange={(e) => update("zoneId", e.target.value)}
+                      className="h-11 px-3 text-base text-fg"
+                    >
+                      <option value="">Choisir…</option>
+                      {zones.map((z) => (
+                        <option key={z.id} value={z.id}>
+                          {z.name}
+                        </option>
+                      ))}
+                    </select>
+                  </span>
                 )}
               </Field>
               <div>

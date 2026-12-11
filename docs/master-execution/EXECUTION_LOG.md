@@ -466,3 +466,15 @@ Date UTC : 2026-12-11 | Commit de départ : `5c29aa9`.
   d'intégration), E2E 138 réussis, 2 ignorés comme avant.
 - Commandes réelles toujours désactivées côté serveur : aucune commande ne peut être enregistrée
   sur le site public tant que CIS-TECH n'a pas fourni son équipe et son numéro de réception.
+
+## Entrée 23 — Commandes « Signal », menu plein écran, cache catalogue (D-061, D-062)
+
+- Compteurs de produits retirés (accueil, boutique, collections, menus, À propos).
+- Boutons, puces et listes déroulantes redessinés ; menu mobile plein écran animé ;
+  méga-menu « Boutique » animé (transform/opacity seulement).
+- Cache des lectures publiques du catalogue (60 s, invalidé par la console et les commandes) ;
+  Motion retiré du chargement de toutes les pages publiques.
+- Contrôles : `pnpm check` (356 tests unitaires), `pnpm test:db` (66 tests d'intégration),
+  E2E 138 réussis, 2 ignorés comme avant ; captures 1440 px et Pixel 7 vérifiées.
+- Incident de test : un serveur de développement lancé à la main occupait le port des E2E et
+  faussait 7 tests de restriction d'accès ; arrêté, la suite complète passe.

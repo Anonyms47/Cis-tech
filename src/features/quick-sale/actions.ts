@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+
+import { invalidatePublicCatalog } from "@/server/cache/public-cache";
 import { z } from "zod";
 
 import { getServerEnv } from "@/config/env.server";
@@ -55,6 +57,7 @@ export async function quickSaleAction(input: unknown): Promise<QuickSaleResult> 
     if (!outcome.ok) return { ok: false, message: outcome.message };
     revalidatePath("/admin/commandes");
     revalidatePath("/admin/stock");
+    invalidatePublicCatalog();
     revalidatePath("/admin");
     logger.info("admin.quick_sale", {
       channel: parsed.data.channel,

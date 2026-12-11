@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+
+import { invalidatePublicCatalog } from "@/server/cache/public-cache";
 import { z } from "zod";
 
 import { AppError, toPublicError } from "@/lib/errors";
@@ -82,6 +84,7 @@ export async function applyImportAction(input: unknown): Promise<ImportActionRes
     if (!outcome.ok) return outcome;
     revalidatePath("/admin/catalogue");
     revalidatePath("/", "layout");
+    invalidatePublicCatalog();
     logger.info("admin.catalog_import_applied", {
       created: outcome.report.counts.create,
       updated: outcome.report.counts.update,

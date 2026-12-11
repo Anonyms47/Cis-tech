@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+
+import { invalidatePublicCatalog } from "@/server/cache/public-cache";
 import { z } from "zod";
 
 import { AppError, toPublicError } from "@/lib/errors";
@@ -70,6 +72,7 @@ function revalidateCatalog(productId?: string, slug?: string) {
   if (slug) revalidatePath(`/produits/${slug}`);
   // Listes, univers, collections, recherche et accueil lisent le catalogue publié.
   revalidatePath("/", "layout");
+  invalidatePublicCatalog();
 }
 
 function failure(error: unknown, event: string): CatalogActionResult {
@@ -217,6 +220,7 @@ export async function saveBrandAction(input: unknown): Promise<CatalogActionResu
     revalidatePath("/admin/catalogue/marques");
     // Une marque renommée ou désactivée change l'affichage des fiches qui la citent.
     revalidatePath("/", "layout");
+    invalidatePublicCatalog();
     logger.info("admin.catalog_brand_saved", { created: brandId === null, demo: outcome.isDemo });
     return { ok: true, id: outcome.id, isDemo: outcome.isDemo };
   } catch (error) {
@@ -300,6 +304,7 @@ export async function saveDeviceAction(input: unknown): Promise<CatalogActionRes
     revalidatePath("/admin/catalogue/appareils");
     // Un modèle renommé change les fiches, le Finder et la recherche par appareil.
     revalidatePath("/", "layout");
+    invalidatePublicCatalog();
     logger.info("admin.catalog_device_saved", { created: deviceId === null, demo: outcome.isDemo });
     return { ok: true, id: outcome.id, isDemo: outcome.isDemo };
   } catch (error) {
@@ -340,6 +345,7 @@ export async function setCompatibilityAction(input: unknown): Promise<CatalogAct
     if (!outcome.ok) return fromOutcome(outcome);
     // La recherche par appareil et le Finder lisent les compatibilités.
     revalidatePath("/", "layout");
+    invalidatePublicCatalog();
     logger.info("admin.catalog_compatibility_set", { status: status ?? "removed" });
     return { ok: true, version: outcome.version };
   } catch (error) {

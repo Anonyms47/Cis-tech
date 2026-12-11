@@ -2,6 +2,8 @@ import "server-only";
 
 import { cache } from "react";
 
+import { publicCache, reviveDate } from "@/server/cache/public-cache";
+
 import { toXof, type Xof } from "@/lib/commerce/money";
 import { asService, asVisitor, withActor, type Tx } from "@/server/db/client";
 
@@ -117,7 +119,7 @@ const CARD_JOINS = (tx: Tx) => tx`
     where v.product_id = p.id and v.status = 'active'
   ) pv on pv.variant_count > 0`;
 
-export async function listProducts(query: CatalogQuery): Promise<ProductListing> {
+async function listProductsUncached(query: CatalogQuery): Promise<ProductListing> {
   const page = Math.max(1, query.page ?? 1);
   const offset = (page - 1) * CATALOG_PAGE_SIZE;
   const term = query.q?.trim() ?? "";
@@ -171,7 +173,7 @@ export async function listProducts(query: CatalogQuery): Promise<ProductListing>
 }
 
 /** Arborescence univers → catégories, avec le nombre réel de produits publiés. */
-export const getCategoryTree = cache(async (): Promise<CategoryNode[]> =>
+const getCategoryTreeUncached = async (): Promise<CategoryNode[]> =>
   withActor(asVisitor, async (tx) => {
     const rows = await tx<
       {
@@ -206,10 +208,9 @@ export const getCategoryTree = cache(async (): Promise<CategoryNode[]> =>
           })),
       }))
       .filter((u) => u.productCount > 0);
-  }),
-);
+  });
 
-export const getProductBySlug = cache(async (slug: string): Promise<ProductDetail | null> =>
+const getProductBySlugUncached = async (slug: string): Promise<ProductDetail | null> =>
   withActor(asVisitor, async (tx) => {
     const [row] = await tx<
       (CardRow & {
@@ -292,11 +293,10 @@ export const getProductBySlug = cache(async (slug: string): Promise<ProductDetai
           }
         : null,
     };
-  }),
-);
+  });
 
 /** Produits de la même catégorie (repli : même univers), hors produit courant. */
-export async function getRelatedProducts(product: ProductCard, limit = 4): Promise<ProductCard[]> {
+async function getRelatedProductsUncached(product: ProductCard, limit = 4): Promise<ProductCard[]> {
   return withActor(asVisitor, async (tx) => {
     const rows = await tx<CardRow[]>`
       select ${CARD_COLUMNS(tx)}
@@ -313,7 +313,7 @@ export async function getRelatedProducts(product: ProductCard, limit = 4): Promi
   });
 }
 
-export async function listCollections(): Promise<CollectionSummary[]> {
+async function listCollectionsUncached(): Promise<CollectionSummary[]> {
   return withActor(asVisitor, async (tx) => {
     const rows = await tx<
       {
@@ -348,7 +348,7 @@ export async function listCollections(): Promise<CollectionSummary[]> {
   });
 }
 
-export async function getCollection(
+async function getCollectionUncached(
   slug: string,
 ): Promise<{ collection: CollectionSummary; products: ProductCard[] } | null> {
   return withActor(asVisitor, async (tx) => {
@@ -380,7 +380,7 @@ export async function getCollection(
 }
 
 /** Sélection éditoriale : un produit avec photo par univers, du plus récent au plus ancien. */
-export async function getHomeSelection(limit = 8): Promise<ProductCard[]> {
+async function getHomeSelectionUncached(limit = 8): Promise<ProductCard[]> {
   return withActor(asVisitor, async (tx) => {
     const rows = await tx<CardRow[]>`
       select * from (
@@ -399,7 +399,7 @@ export async function getHomeSelection(limit = 8): Promise<ProductCard[]> {
 }
 
 /** Prix observés : utilisés pour borner le filtre budget (aucune valeur inventée). */
-export async function getPriceBounds(): Promise<{ min: Xof; max: Xof } | null> {
+async function getPriceBoundsUncached(): Promise<{ min: Xof; max: Xof } | null> {
   return withActor(asVisitor, async (tx) => {
     const [row] = await tx<{ min: number | null; max: number | null }[]>`
       select min(price_xof) as min, max(price_xof) as max from public.product_variants where status = 'active'`;
@@ -409,20 +409,20 @@ export async function getPriceBounds(): Promise<{ min: Xof; max: Xof } | null> {
 }
 
 /** Date du dernier relevé du catalogue sur le site officiel (affichée, jamais présumée). */
-export const getCatalogObservedAt = cache(async (): Promise<Date | null> =>
+const getCatalogObservedAtUncached = async (): Promise<Date | null> =>
   withActor(asVisitor, async (tx) => {
     const [row] = await tx<{ observed_at: Date | null }[]>`
         select max(observed_at) as observed_at from public.product_sources`;
     return row?.observed_at ?? null;
-  }),
-);
+  });
 
 /** Par univers : nombre réel de produits et un visuel représentatif (produit photographié le plus cher). */
-export const getUniverseShowcase = cache(
-  async (): Promise<(CategoryNode & { image: ProductImage | null })[]> => {
-    const tree = await getCategoryTree();
-    return withActor(asVisitor, async (tx) => {
-      const rows = await tx<{ universe_slug: string; image: ImageRow | null }[]>`
+const getUniverseShowcaseUncached = async (): Promise<
+  (CategoryNode & { image: ProductImage | null })[]
+> => {
+  const tree = await getCategoryTree();
+  return withActor(asVisitor, async (tx) => {
+    const rows = await tx<{ universe_slug: string; image: ImageRow | null }[]>`
         select distinct on (u.slug) u.slug as universe_slug,
                (select to_jsonb(i) from (
                   select storage_path, alt_text, width, height, presentation from public.product_images
@@ -434,14 +434,13 @@ export const getUniverseShowcase = cache(
                       where v.product_id = p.id and v.status = 'active') pv on true
         where exists (select 1 from public.product_images pi where pi.product_id = p.id)
         order by u.slug, pv.price desc nulls last, p.name`;
-      const images = new Map(rows.map((r) => [r.universe_slug, r.image ? toImage(r.image) : null]));
-      return tree.map((u) => ({ ...u, image: images.get(u.slug) ?? null }));
-    });
-  },
-);
+    const images = new Map(rows.map((r) => [r.universe_slug, r.image ? toImage(r.image) : null]));
+    return tree.map((u) => ({ ...u, image: images.get(u.slug) ?? null }));
+  });
+};
 
 /** Produit mis en avant : le plus cher du catalogue disposant d'une photo et d'une description. */
-export async function getSpotlightProduct(
+async function getSpotlightProductUncached(
   excludeIds: string[] = [],
 ): Promise<ProductDetail | null> {
   const slug = await withActor(asVisitor, async (tx) => {
@@ -471,7 +470,7 @@ export async function recordSearchMiss(term: string): Promise<void> {
 }
 
 /** Cartes de produits publiés, dans l'ordre des slugs demandés (favoris locaux). */
-export async function listProductsBySlugs(slugs: readonly string[]): Promise<ProductCard[]> {
+async function listProductsBySlugsUncached(slugs: readonly string[]): Promise<ProductCard[]> {
   if (slugs.length === 0) return [];
   return withActor(asVisitor, async (tx) => {
     const rows = await tx<CardRow[]>`
@@ -491,7 +490,7 @@ export async function listProductsBySlugs(slugs: readonly string[]): Promise<Pro
  * Modèles d'appareils ayant au moins une compatibilité confirmée, par famille. Les
  * vérifications fictives de démonstration ne guident jamais le choix (D-054).
  */
-export async function listDeviceModels(): Promise<
+async function listDeviceModelsUncached(): Promise<
   { slug: string; name: string; family: string | null; productCount: number }[]
 > {
   return withActor(asVisitor, async (tx) => {
@@ -515,7 +514,7 @@ export async function listDeviceModels(): Promise<
 }
 
 /** Produits publiés confirmés compatibles avec un modèle d'appareil (hors fictif). */
-export async function listProductsForDevice(deviceSlug: string): Promise<ProductCard[]> {
+async function listProductsForDeviceUncached(deviceSlug: string): Promise<ProductCard[]> {
   return withActor(asVisitor, async (tx) => {
     const rows = await tx<CardRow[]>`
       select ${CARD_COLUMNS(tx)}
@@ -532,3 +531,53 @@ export async function listProductsForDevice(deviceSlug: string): Promise<Product
     return rows.map((r) => toCard(r, availability));
   });
 }
+
+/*
+ * Lectures publiques mises en cache (D-062) : identiques pour tous les visiteurs, partagées
+ * entre requêtes pendant une minute et invalidées par la console (`revalidatePath`). React
+ * `cache()` évite en plus les doubles appels au sein d'un même rendu.
+ */
+export const getCategoryTree = cache(
+  publicCache(getCategoryTreeUncached, "catalog:getCategoryTree"),
+);
+export const getProductBySlug = cache(
+  publicCache(getProductBySlugUncached, "catalog:getProductBySlug", (product) =>
+    product?.source
+      ? {
+          ...product,
+          source: {
+            ...product.source,
+            observedAt: reviveDate(product.source.observedAt) ?? new Date(0),
+          },
+        }
+      : product,
+  ),
+);
+export const getCatalogObservedAt = cache(
+  publicCache(getCatalogObservedAtUncached, "catalog:getCatalogObservedAt", reviveDate),
+);
+export const getUniverseShowcase = cache(
+  publicCache(getUniverseShowcaseUncached, "catalog:getUniverseShowcase"),
+);
+export const listProducts = publicCache(listProductsUncached, "catalog:listProducts");
+export const getRelatedProducts = publicCache(
+  getRelatedProductsUncached,
+  "catalog:getRelatedProducts",
+);
+export const listCollections = publicCache(listCollectionsUncached, "catalog:listCollections");
+export const getCollection = publicCache(getCollectionUncached, "catalog:getCollection");
+export const getHomeSelection = publicCache(getHomeSelectionUncached, "catalog:getHomeSelection");
+export const getPriceBounds = publicCache(getPriceBoundsUncached, "catalog:getPriceBounds");
+export const getSpotlightProduct = publicCache(
+  getSpotlightProductUncached,
+  "catalog:getSpotlightProduct",
+);
+export const listProductsBySlugs = publicCache(
+  listProductsBySlugsUncached,
+  "catalog:listProductsBySlugs",
+);
+export const listDeviceModels = publicCache(listDeviceModelsUncached, "catalog:listDeviceModels");
+export const listProductsForDevice = publicCache(
+  listProductsForDeviceUncached,
+  "catalog:listProductsForDevice",
+);

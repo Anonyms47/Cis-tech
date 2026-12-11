@@ -4,6 +4,7 @@ import { cartLinesSchema, type CartQuote } from "@/features/cart/types";
 import { quoteLines } from "@/features/cart/server/quote";
 import { AppError, toPublicError } from "@/lib/errors";
 import { logger } from "@/lib/logger";
+import { invalidatePublicCatalog } from "@/server/cache/public-cache";
 import { enforceRateLimit } from "@/server/security/rate-limit";
 
 import type { PlaceOrderResult } from "./schema";
@@ -34,7 +35,10 @@ export async function placeOrderAction(input: unknown): Promise<PlaceOrderResult
         message: "Trop de tentatives. Patiente une minute avant de réessayer.",
       };
     }
-    return await placeGuestOrder(input);
+    const result = await placeGuestOrder(input);
+    // Une commande réserve du stock : la disponibilité affichée en boutique est relue.
+    if (result.ok) invalidatePublicCatalog();
+    return result;
   } catch (error) {
     const publicError = toPublicError(error);
     if (publicError.code === "DEMO_RESTRICTED") {

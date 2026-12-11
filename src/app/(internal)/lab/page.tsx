@@ -17,6 +17,7 @@ import { formatDateTime } from "@/lib/locale/dates";
 
 import { InteractionDemo } from "./interaction-demo";
 import { MotionDemo } from "./motion-demo";
+import { MotionProvider } from "@/components/animations/motion-provider";
 
 export const metadata: Metadata = {
   title: "Laboratoire technique",
@@ -209,7 +210,9 @@ export default function LabPage() {
         </LabSection>
 
         <LabSection id="lab-motion" title="Mouvement">
-          <MotionDemo />
+          <MotionProvider>
+            <MotionDemo />
+          </MotionProvider>
         </LabSection>
 
         <LabSection id="lab-responsive" title="Responsive">

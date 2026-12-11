@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 
+import { invalidatePublicCatalog } from "@/server/cache/public-cache";
+
 import { AppError, toPublicError } from "@/lib/errors";
 import { logger } from "@/lib/logger";
 import { requirePermission } from "@/server/auth/require-permission";
@@ -36,6 +38,7 @@ export async function adjustStockAction(input: unknown): Promise<AdjustStockResu
       idempotencyKey: parsed.data.idempotencyKey,
     });
     revalidatePath("/admin/stock");
+    invalidatePublicCatalog();
     revalidatePath("/admin");
     if (outcome.ok) logger.info("admin.stock_adjusted", { reason: parsed.data.reason });
     return outcome;

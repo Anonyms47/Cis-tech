@@ -1,10 +1,11 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { buttonStyles } from "@/components/ui/button";
 import type { CategoryNode } from "@/features/catalog/types";
 import { cn } from "@/lib/utils/cn";
 
@@ -53,44 +54,72 @@ export function ShopMenu({ tree }: { tree: CategoryNode[] }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
-        className="inline-flex h-11 items-center gap-1 rounded-md px-3 text-sm font-medium hover:bg-surface-muted aria-expanded:bg-surface-muted"
+        className="group relative inline-flex h-11 items-center gap-1.5 px-3 text-sm font-medium"
       >
         Boutique
         <ChevronDown
           aria-hidden="true"
-          className={cn("size-4 transition-transform duration-200", open && "rotate-180")}
+          className={cn(
+            "size-4 transition-transform duration-300 ease-[var(--ease-enter)]",
+            open && "rotate-180",
+          )}
+        />
+        {/* Trait Signal sous l'entrée active (transform seul). */}
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-x-3 bottom-1.5 h-0.5 origin-left bg-accent transition-transform duration-300 ease-[var(--ease-enter)]",
+            open ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+          )}
         />
       </button>
       <div
         ref={panelRef}
         id={panelId}
-        hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-line bg-background shadow-md"
+        inert={!open}
+        className={cn(
+          "absolute inset-x-0 top-full border-b border-line bg-background shadow-md transition-[opacity,transform,visibility] ease-[var(--ease-enter)] motion-reduce:transition-none",
+          open
+            ? "visible translate-y-0 opacity-100 duration-300"
+            : "invisible -translate-y-2 opacity-0 duration-200",
+        )}
       >
         <div className="mx-auto grid max-w-[var(--container-max)] grid-cols-[1fr_minmax(16rem,22rem)] gap-10 px-[var(--gutter)] py-8">
           <div className="grid grid-cols-5 gap-6">
-            {tree.map((universe) => (
-              <section key={universe.slug} aria-labelledby={`${panelId}-${universe.slug}`}>
+            {tree.map((universe, i) => (
+              <section
+                key={universe.slug}
+                aria-labelledby={`${panelId}-${universe.slug}`}
+                style={{ transitionDelay: open ? `${60 + i * 40}ms` : "0ms" }}
+                className={cn(
+                  "group/col transition-[opacity,transform] duration-500 ease-[var(--ease-enter)] motion-reduce:transition-none",
+                  open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
+                )}
+              >
+                <span aria-hidden="true" className="tabular mb-2 block text-xs text-fg-subtle">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <h2
                   id={`${panelId}-${universe.slug}`}
-                  className="mb-3 font-display text-lg font-medium"
+                  className="relative mb-4 pb-3 font-display text-lg font-medium"
                 >
-                  <Link
-                    href={`/boutique?univers=${universe.slug}`}
-                    className="rounded-xs hover:text-accent"
-                  >
+                  <Link href={`/boutique?univers=${universe.slug}`} className="rounded-xs">
                     {universe.name}
                   </Link>
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-line" />
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-500 ease-[var(--ease-enter)] group-hover/col:scale-x-100"
+                  />
                 </h2>
                 <ul className="flex flex-col gap-1.5 text-sm">
                   {universe.children.map((c) => (
                     <li key={c.slug}>
                       <Link
                         href={`/boutique?categorie=${c.slug}`}
-                        className="flex items-baseline justify-between gap-2 rounded-xs py-1 text-fg-muted hover:text-fg"
+                        className="inline-flex py-1 text-fg-muted transition-[color,transform] duration-200 hover:translate-x-0.5 hover:text-fg"
                       >
                         <span>{c.name}</span>
-                        <span className="tabular text-xs text-fg-subtle">{c.productCount}</span>
                       </Link>
                     </li>
                   ))}
@@ -119,11 +148,9 @@ export function ShopMenu({ tree }: { tree: CategoryNode[] }) {
                 Trois questions, jusqu&apos;à trois produits du catalogue, expliqués.
               </p>
             </div>
-            <Link
-              href="/finder"
-              className="inline-flex h-11 items-center justify-center rounded-md bg-interactive px-5 text-sm font-semibold text-on-interactive hover:bg-interactive-hover"
-            >
+            <Link href="/finder" className={buttonStyles({ className: "self-start" })}>
               Lancer le Finder
+              <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
         </div>

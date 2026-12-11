@@ -39,7 +39,6 @@ export default async function HomePage() {
   // Ouverture : le produit photographié de l'univers Audio (silhouette lisible sur plaque blanche).
   const hero = selection.find((p) => p.universeSlug === "audio") ?? selection[0] ?? null;
   const spotlight = await getSpotlightProduct(hero ? [hero.id] : []);
-  const productCount = universes.reduce((n, u) => n + u.productCount, 0);
 
   return (
     <>
@@ -56,9 +55,7 @@ export default async function HomePage() {
               <br />à ton rythme.
             </h1>
             <p className="max-w-[34rem] text-[0.9375rem] text-fg-muted sm:text-lg">
-              Écouteurs, énergie, éclairage, accessoires et coques :{" "}
-              <strong className="font-semibold text-fg">{productCount} produits</strong> du
-              catalogue CIS-TECH
+              Écouteurs, énergie, éclairage, accessoires et coques : le catalogue CIS-TECH
               {demo && observedAt ? `, aux prix relevés le ${formatDate(observedAt)}` : ""}.
             </p>
             <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
@@ -145,9 +142,10 @@ export default async function HomePage() {
                       >
                         {u.name}
                       </span>
-                      <span className="tabular text-xs text-fg-muted">
-                        {u.productCount} produit{u.productCount > 1 ? "s" : ""}
-                      </span>
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="size-5 shrink-0 transition-transform duration-300 ease-enter group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
                     </span>
                   </div>
                 </Link>
