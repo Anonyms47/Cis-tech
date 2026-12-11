@@ -1,0 +1,37 @@
+# Charge le catalogue observé et les données FICTIVES de démonstration dans le projet
+# Supabase de démonstration. Déclenchement manuel uniquement ; jamais sur un projet de production.
+name: Charger la démonstration distante
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Taper DEMO pour confirmer (projet de démonstration uniquement)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  seed:
+    if: inputs.confirm == 'DEMO'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer psql
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - name: Charger les données
+        env:
+          DATABASE_URL: ${{ secrets.DEMO_SEED_DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$DATABASE_URL"
+          # Refus si des données existent déjà : chargement initial uniquement.
+          n=$(psql "$DATABASE_URL" -At -c "select count(*) from public.products")
+          if [ "$n" != "0" ]; then echo "Catalogue déjà chargé ($n produits) : rien à faire."; exit 0; fi
+          for f in supabase/seeds/10_catalog_observed.sql supabase/seeds/20_demo_operations.sql supabase/seeds/30_demo_orders.sql; do
+            echo "== $f"
+            { echo "set role service_role;"; cat "$f"; } | psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -1
+          done
+          psql "$DATABASE_URL" -At -c "select 'produits', count(*) from public.products union all select 'variantes', count(*) from public.product_variants union all select 'commandes fictives', count(*) from public.orders where is_demo"
