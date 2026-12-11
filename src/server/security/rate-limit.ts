@@ -2,9 +2,10 @@ import "server-only";
 
 import { headers } from "next/headers";
 
-import { isDistributedRateLimitConfigured } from "@/config/env.schema";
+import { isDatabaseRateLimitConfigured, isRedisRateLimitConfigured } from "@/config/env.schema";
 import { getServerEnv } from "@/config/env.server";
 import { logger } from "@/lib/logger";
+import { asService, withActor } from "@/server/db/client";
 import {
   checkRateLimit,
   MemoryRateLimitStore,
@@ -17,11 +18,28 @@ import {
 
 let store: RateLimitStore | undefined;
 
-/** Magasin distribué s'il est configuré ; mémoire sinon (développement / préproduction). */
+/** Compteurs en base (D-059) : fonction `rate_limit_hit`, rôle serveur uniquement. */
+class DatabaseRateLimitStore implements RateLimitStore {
+  async increment(key: string, windowMs: number) {
+    const rows = await withActor(
+      asService,
+      (tx) =>
+        tx<{ hit_count: number; reset_at: Date }[]>`
+        select hit_count, reset_at from public.rate_limit_hit(${key}, ${windowMs})`,
+    );
+    const row = rows[0];
+    if (!row || !Number.isInteger(row.hit_count)) throw new Error("Réponse inattendue.");
+    return { count: row.hit_count, resetAt: new Date(row.reset_at).getTime() };
+  }
+}
+
+/** Magasin distribué s'il est configuré (Redis, sinon base) ; mémoire sinon (développement). */
 function getStore(): RateLimitStore {
   if (store) return store;
   const env = getServerEnv();
-  if (isDistributedRateLimitConfigured(env)) {
+  if (isDatabaseRateLimitConfigured(env) && !isRedisRateLimitConfigured(env)) {
+    store = new DatabaseRateLimitStore();
+  } else if (isRedisRateLimitConfigured(env)) {
     store = new RedisRestRateLimitStore({
       url: env.RATE_LIMIT_REDIS_REST_URL ?? "",
       token: env.RATE_LIMIT_REDIS_REST_TOKEN ?? "",

@@ -5,14 +5,16 @@ import { SITE } from "@/config/site";
 import { getCatalogObservedAt, getCategoryTree } from "@/features/catalog/server/catalog";
 import { formatDate } from "@/lib/locale/dates";
 
-export async function SiteFooter() {
+export async function SiteFooter({ demo }: { demo: boolean }) {
   const [tree, observedAt] = await Promise.all([getCategoryTree(), getCatalogObservedAt()]);
   return (
     <footer data-surface="dark" className="bg-background pb-24 text-fg md:pb-0">
       <div className="mx-auto grid max-w-[var(--container-max)] gap-12 px-[var(--gutter)] py-16 md:grid-cols-[1.2fr_2fr]">
         <div className="flex flex-col gap-6">
           <Logo variant="full-signature" height={128} />
-          <p className="max-w-sm text-sm text-fg-muted">{SITE.disclaimer}</p>
+          <p className="max-w-sm text-sm text-fg-muted">
+            {demo ? SITE.disclaimer : `${SITE.tagline}. Accessoires tech à Dakar.`}
+          </p>
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           <div>
@@ -61,36 +63,44 @@ export async function SiteFooter() {
           </div>
           <div>
             <h2 className="mb-4 text-xs font-semibold tracking-wide text-fg-subtle uppercase">
-              Cette démonstration
+              {demo ? "Cette démonstration" : "CIS-TECH"}
             </h2>
             <ul className="flex flex-col gap-2 text-sm">
               <li>
                 <Link href="/a-propos" className="text-fg-muted hover:text-fg">
-                  À propos et sources
+                  {demo ? "À propos et sources" : "À propos"}
                 </Link>
               </li>
-              <li>
-                <a
-                  href={SITE.officialSiteUrl}
-                  rel="noopener noreferrer external"
-                  target="_blank"
-                  className="text-fg-muted hover:text-fg"
-                >
-                  Site officiel CIS-TECH<span className="sr-only"> (nouvel onglet)</span> ↗
-                </a>
-              </li>
+              {demo ? (
+                <li>
+                  <a
+                    href={SITE.officialSiteUrl}
+                    rel="noopener noreferrer external"
+                    target="_blank"
+                    className="text-fg-muted hover:text-fg"
+                  >
+                    Site officiel CIS-TECH<span className="sr-only"> (nouvel onglet)</span> ↗
+                  </a>
+                </li>
+              ) : null}
             </ul>
           </div>
         </div>
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[var(--container-max)] flex-col gap-2 px-[var(--gutter)] py-6 text-xs text-fg-subtle sm:flex-row sm:justify-between">
-          <p>
-            {observedAt
-              ? `Catalogue et prix relevés sur le site public de CIS-TECH le ${formatDate(observedAt)}.`
-              : "Catalogue non relevé."}{" "}
-            Stocks, livraisons et commandes simulés.
-          </p>
+          {demo ? (
+            <p>
+              {observedAt
+                ? `Catalogue et prix relevés sur le site public de CIS-TECH le ${formatDate(observedAt)}.`
+                : "Catalogue non relevé."}{" "}
+              Stocks, livraisons et commandes simulés.
+            </p>
+          ) : (
+            <p>
+              © {new Date().getFullYear()} {SITE.brandName}. Prix en F CFA.
+            </p>
+          )}
           <p>Conception : {SITE.agency}</p>
         </div>
       </div>

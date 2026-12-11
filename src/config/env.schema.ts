@@ -80,6 +80,11 @@ export const envSchema = z
     // Limitation de débit distribuée (D-012) — API REST « Redis over HTTP ». Serveur uniquement.
     RATE_LIMIT_REDIS_REST_URL: optionalNonEmpty.pipe(z.url({ protocol: /^https$/ }).optional()),
     RATE_LIMIT_REDIS_REST_TOKEN: optionalNonEmpty,
+    /**
+     * Magasin de limitation adossé à PostgreSQL (D-059) : alternative distribuée à Redis,
+     * utilisable seulement si DATABASE_URL est défini.
+     */
+    RATE_LIMIT_USE_DATABASE: booleanFlag(false),
   })
   .superRefine((env, ctx) => {
     const issue = (path: string, message: string) =>
@@ -138,7 +143,10 @@ export const envSchema = z
     // des opérations réelles.
     const needsDistributedStore =
       env.APP_ENV === "production" || env.ENABLE_REAL_ORDERS || env.ENABLE_REAL_PAYMENTS;
-    if (needsDistributedStore && !(hasStoreUrl && hasStoreToken)) {
+    if (env.RATE_LIMIT_USE_DATABASE && !env.DATABASE_URL) {
+      issue("RATE_LIMIT_USE_DATABASE", "RATE_LIMIT_USE_DATABASE exige DATABASE_URL.");
+    }
+    if (needsDistributedStore && !(hasStoreUrl && hasStoreToken) && !env.RATE_LIMIT_USE_DATABASE) {
       issue(
         "RATE_LIMIT_REDIS_REST_URL",
         "Un magasin de limitation de débit distribué est obligatoire en production et pour les opérations réelles.",
@@ -235,7 +243,15 @@ export function isLabEnabled(env: Env): boolean {
 }
 
 export function isDistributedRateLimitConfigured(env: Env): boolean {
+  return isRedisRateLimitConfigured(env) || isDatabaseRateLimitConfigured(env);
+}
+
+export function isRedisRateLimitConfigured(env: Env): boolean {
   return Boolean(env.RATE_LIMIT_REDIS_REST_URL && env.RATE_LIMIT_REDIS_REST_TOKEN);
+}
+
+export function isDatabaseRateLimitConfigured(env: Env): boolean {
+  return env.RATE_LIMIT_USE_DATABASE && Boolean(env.DATABASE_URL);
 }
 
 /** Comptes d'équipe fictifs (D-028) : démonstration hors production, sans Supabase Auth. */

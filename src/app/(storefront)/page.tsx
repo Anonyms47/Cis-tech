@@ -1,3 +1,4 @@
+import { getServerEnv } from "@/config/env.server";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
 const SEARCH_EXAMPLES = ["powerbank", "type c", "écouteurs", "trépied", "ring light"];
 
 export default async function HomePage() {
+  const demo = getServerEnv().DEMO_MODE;
   const [universes, selection, observedAt] = await Promise.all([
     getUniverseShowcase(),
     getHomeSelection(5),
@@ -57,7 +59,7 @@ export default async function HomePage() {
               Écouteurs, énergie, éclairage, accessoires et coques :{" "}
               <strong className="font-semibold text-fg">{productCount} produits</strong> du
               catalogue CIS-TECH
-              {observedAt ? `, aux prix relevés le ${formatDate(observedAt)}` : ""}.
+              {demo && observedAt ? `, aux prix relevés le ${formatDate(observedAt)}` : ""}.
             </p>
             <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
               <ButtonLink href="/boutique" size="lg" className="max-sm:px-3">
@@ -281,36 +283,40 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* 6 — Transparence de la démonstration : ce qui est réel, ce qui est simulé. */}
-      <section aria-labelledby="transparence-titre" className="border-t border-line py-12">
-        <Container className="grid gap-8 md:grid-cols-[1fr_3fr]">
-          <h2 id="transparence-titre" className="font-display text-xl font-medium">
-            Ce que tu vois ici
-          </h2>
-          <dl className="grid gap-6 text-sm sm:grid-cols-3">
-            <div className="flex flex-col gap-1">
-              <dt className="font-semibold">Catalogue et prix réels</dt>
-              <dd className="text-fg-muted">
-                Relevés sur le site public de CIS-TECH
-                {observedAt ? ` le ${formatDate(observedAt)}` : ""}, sans modification.
-              </dd>
-            </div>
-            <div className="flex flex-col gap-1">
-              <dt className="font-semibold">Stocks simulés</dt>
-              <dd className="text-fg-muted">
-                Le site officiel n&apos;en publie pas : chaque disponibilité affichée est marquée «
-                stock simulé ».
-              </dd>
-            </div>
-            <div className="flex flex-col gap-1">
-              <dt className="font-semibold">Commandes sans effet</dt>
-              <dd className="text-fg-muted">
-                Aucune commande, aucun paiement ni message n&apos;est transmis à CIS-TECH.
-              </dd>
-            </div>
-          </dl>
-        </Container>
-      </section>
+      {demo ? (
+        <>
+          {/* 6 — Transparence de la démonstration : ce qui est réel, ce qui est simulé. */}
+          <section aria-labelledby="transparence-titre" className="border-t border-line py-12">
+            <Container className="grid gap-8 md:grid-cols-[1fr_3fr]">
+              <h2 id="transparence-titre" className="font-display text-xl font-medium">
+                Ce que tu vois ici
+              </h2>
+              <dl className="grid gap-6 text-sm sm:grid-cols-3">
+                <div className="flex flex-col gap-1">
+                  <dt className="font-semibold">Catalogue et prix réels</dt>
+                  <dd className="text-fg-muted">
+                    Relevés sur le site public de CIS-TECH
+                    {observedAt ? ` le ${formatDate(observedAt)}` : ""}, sans modification.
+                  </dd>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <dt className="font-semibold">Stocks simulés</dt>
+                  <dd className="text-fg-muted">
+                    Le site officiel n&apos;en publie pas : chaque disponibilité affichée est
+                    marquée « stock simulé ».
+                  </dd>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <dt className="font-semibold">Commandes sans effet</dt>
+                  <dd className="text-fg-muted">
+                    Aucune commande, aucun paiement ni message n&apos;est transmis à CIS-TECH.
+                  </dd>
+                </div>
+              </dl>
+            </Container>
+          </section>
+        </>
+      ) : null}
     </>
   );
 }

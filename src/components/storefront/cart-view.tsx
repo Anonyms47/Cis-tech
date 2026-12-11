@@ -220,9 +220,7 @@ export function CartView() {
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           )}
-          <p className="text-xs text-fg-muted">
-            Sans compte · paiement à la livraison (simulé dans cette démonstration)
-          </p>
+          <p className="text-xs text-fg-muted">Sans compte · paiement à la livraison</p>
         </div>
       </aside>
     </div>

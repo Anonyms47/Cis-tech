@@ -418,7 +418,9 @@ export function CheckoutFlow({
                 hint={
                   zone
                     ? `${zone.fee === null ? "Frais à confirmer" : zone.fee === 0 ? "Livraison offerte" : `Frais : ${formatXof(toXof(zone.fee))}`}${zone.estimatedDelay ? ` · ${zone.estimatedDelay}` : ""}`
-                    : "Les zones et tarifs affichés sont fictifs dans cette démonstration."
+                    : demo
+                      ? "Les zones et tarifs affichés sont fictifs dans cette démonstration."
+                      : "Choisis ta zone : les frais et délais s'affichent ici."
                 }
               >
                 {(props) => (

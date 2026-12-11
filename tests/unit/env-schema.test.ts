@@ -181,6 +181,22 @@ describe("schéma d'environnement", () => {
       );
       expect(() => parseEnv({ APP_ENV: "production", DEMO_MODE: "false", ...store })).not.toThrow();
     });
+
+    it("accepte la base de données comme magasin distribué (D-059)", () => {
+      const db = {
+        DATABASE_URL: "postgres://app_server@127.0.0.1:54330/cistech",
+        ORDER_TOKEN_SECRET: "o".repeat(32),
+      };
+      expect(() => parseEnv({ RATE_LIMIT_USE_DATABASE: "true" })).toThrow(/exige DATABASE_URL/);
+      const env = parseEnv({
+        APP_ENV: "production",
+        DEMO_MODE: "false",
+        RATE_LIMIT_USE_DATABASE: "true",
+        ...db,
+      });
+      expect(isDistributedRateLimitConfigured(env)).toBe(true);
+      expect(isDistributedRateLimitConfigured(parseEnv(db))).toBe(false);
+    });
   });
 
   it("n'accepte qu'un numéro WhatsApp de démonstration au format E.164", () => {

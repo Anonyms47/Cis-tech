@@ -1,15 +1,17 @@
 # CLAUDE.md — Règles permanentes du projet CIS-TECH « The Next Experience »
 
-Projet Drifty : proposition **indépendante et non officielle** de plateforme e-commerce pour
-CIS-TECH (Dakar). Langue : français. Devise : XOF (F CFA, entiers). Fuseau : Africa/Dakar.
+Projet Drifty : plateforme e-commerce pour CIS-TECH (Dakar). Proposition indépendante à
+l'origine ; le 2026-12-11, Drifty a indiqué que CIS-TECH l'a confirmée et a demandé la mise en
+ligne publique sans mode démonstration (D-060). Langue : français. Devise : XOF (F CFA, entiers). Fuseau : Africa/Dakar.
 
 ## Interdits absolus
 
 - Ne jamais modifier le site officiel de CIS-TECH, son hébergement, ses DNS ou ses systèmes ;
   ne jamais tenter d'accéder à leur administration ni y connecter un service.
 - Ne jamais passer de commande réelle, contacter un client ou un responsable de CIS-TECH.
-- Ne jamais présenter le projet comme le site officiel ou comme approuvé.
-- Ne jamais déployer publiquement sans autorisation explicite.
+- Ne jamais déployer publiquement sans autorisation explicite (accordée par Drifty le 2026-12-11, D-060).
+- Ne jamais activer commandes, paiements ou notifications réels (`ENABLE_REAL_*`) sans
+  compte d'équipe, numéro de réception et accord écrit.
 - Ne jamais exposer de secret (pas de clé dans le code, les logs, les messages d'erreur,
   ni dans une variable `NEXT_PUBLIC_*`). La clé `SUPABASE_SECRET_KEY` reste serveur.
 - Ne jamais créer de faux avis clients ; ne jamais inventer prix, stocks, caractéristiques

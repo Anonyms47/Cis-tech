@@ -41,3 +41,15 @@ produit existe déjà. La connexion reste dans l'environnement Vercel. Les comma
 (`30_demo_orders.sql`) ne sont pas chargées (elles exigent le propriétaire des tables).
 Vérifié en local sur une base vide : empreintes produits/prix identiques à la base de référence.
 Retirer `SEED_DEMO_ON_BUILD` après le premier chargement.
+
+## Site public (D-060, 2026-12-11)
+
+Variables Vercel (production) : `APP_ENV=production`, `DEMO_MODE=false`,
+`ALLOW_INDEXING=true`, `RATE_LIMIT_USE_DATABASE=true`, `ENABLE_REAL_ORDERS=false`,
+`ENABLE_REAL_PAYMENTS=false`, `ENABLE_REAL_NOTIFICATIONS=false`, plus `DATABASE_URL`,
+`ORDER_TOKEN_SECRET`, `SESSION_SECRET`, `NEXT_PUBLIC_SUPABASE_*`. Pas de Basic Auth.
+
+Pour ouvrir les commandes : créer les comptes d'équipe (double authentification), saisir les
+zones et tarifs dans la console, renseigner le numéro WhatsApp de réception, puis seulement
+`ENABLE_REAL_ORDERS=true`. Domaine : ajouter le domaine au projet Vercel, puis CIS-TECH saisit
+chez son registraire les enregistrements DNS indiqués par Vercel.

@@ -112,7 +112,7 @@ export function MobileMenu({ tree }: { tree: CategoryNode[] }) {
               { href: "/finder", label: "Trouver ma tech" },
               { href: "/favoris", label: "Favoris" },
               { href: "/suivi", label: "Suivre une commande" },
-              { href: "/a-propos", label: "À propos de cette démonstration" },
+              { href: "/a-propos", label: "À propos" },
             ].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="flex min-h-12 items-center text-base font-medium">

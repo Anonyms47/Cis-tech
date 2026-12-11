@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Container } from "@/components/layout/container";
+import { getServerEnv } from "@/config/env.server";
 import { SITE } from "@/config/site";
 import {
   getCatalogObservedAt,
@@ -10,10 +11,54 @@ import {
 } from "@/features/catalog/server/catalog";
 import { formatDate } from "@/lib/locale/dates";
 
-export const metadata: Metadata = {
-  title: "À propos et sources",
-  description: "Ce qu'est cette démonstration, d'où viennent ses données et ce qui y est simulé.",
-};
+export function generateMetadata(): Metadata {
+  return getServerEnv().DEMO_MODE
+    ? {
+        title: "À propos et sources",
+        description:
+          "Ce qu'est cette démonstration, d'où viennent ses données et ce qui y est simulé.",
+      }
+    : {
+        title: "À propos",
+        description: `${SITE.brandName}, accessoires technologiques à Dakar.`,
+      };
+}
+
+/** Version publique (hors démonstration) : les annonces de CIS-TECH, sans mention de source. */
+function PublicAbout({ productCount }: { productCount: number }) {
+  return (
+    <>
+      <section data-surface="dark" className="bg-background text-fg">
+        <Container className="flex flex-col gap-6 py-12 sm:py-20">
+          <p className="flex items-center gap-3 text-xs font-semibold tracking-wide text-fg-subtle uppercase">
+            <span aria-hidden="true" className="h-px w-8 bg-accent" />À propos
+          </p>
+          <h1 className="max-w-3xl font-display text-4xl font-medium sm:text-5xl">
+            {SITE.tagline}.
+          </h1>
+          <p className="max-w-2xl text-fg-muted sm:text-lg">
+            {SITE.brandName} propose à Dakar une sélection de {productCount} accessoires
+            technologiques : écouteurs et casques, batteries externes, chargeurs, lampes selfie,
+            coques et gadgets.
+          </p>
+        </Container>
+      </section>
+      <Container className="flex flex-col gap-4 py-12 sm:py-16">
+        <h2 className="font-display text-2xl font-semibold">Nos engagements</h2>
+        <ul className="flex list-disc flex-col gap-2 pl-5 text-fg-muted">
+          {REPORTED_CLAIMS.map((claim) => (
+            <li key={claim}>{claim}</li>
+          ))}
+        </ul>
+        <p>
+          <Link href="/boutique" className="font-semibold text-fg underline underline-offset-4">
+            Découvrir la boutique
+          </Link>
+        </p>
+      </Container>
+    </>
+  );
+}
 
 /** Annonces relevées sur le site officiel : reproduites comme annonces, jamais comme faits vérifiés. */
 const REPORTED_CLAIMS = [
@@ -37,6 +82,7 @@ export default async function AboutPage() {
     listProducts({}),
     listCollections(),
   ]);
+  if (!getServerEnv().DEMO_MODE) return <PublicAbout productCount={listing.total} />;
   return (
     <>
       <section data-surface="dark" className="bg-background text-fg">

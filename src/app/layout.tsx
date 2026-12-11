@@ -22,7 +22,9 @@ export function generateMetadata(): Metadata {
       default: env.DEMO_MODE ? `${SITE.brandName} — Démonstration non officielle` : SITE.brandName,
       template: `%s · ${SITE.brandName}`,
     },
-    description: SITE.disclaimer,
+    description: env.DEMO_MODE
+      ? SITE.disclaimer
+      : `${SITE.brandName} : ${SITE.tagline}. Écouteurs, batteries, chargeurs et accessoires tech à Dakar.`,
     applicationName: SITE.brandName,
     robots: indexable
       ? { index: true, follow: true }

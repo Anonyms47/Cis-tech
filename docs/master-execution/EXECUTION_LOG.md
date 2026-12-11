@@ -454,3 +454,15 @@ Date UTC : 2026-12-11 | Commit de départ : `5c29aa9`.
 - Défaut trouvé et corrigé : le QR code renvoyé par Supabase (SVG brut en data URI) faisait
   planter `next/image` ; il est ré-encodé en base64 côté serveur (4 tests unitaires).
 - Risques notés : inscriptions publiques ouvertes sur le projet de démo, pas de codes de secours.
+
+## Entrée 22 — Bascule en site public (D-059, D-060)
+
+- Magasin de limitation de débit en base (D-059) : 10 assertions SQL (`99b_rate_limit`), test
+  unitaire de la règle d'environnement.
+- Textes « démonstration » (accueil, pied de page, À propos, fiche produit, panier, commande,
+  menu mobile, métadonnées) affichés seulement si `DEMO_MODE=true` ; page À propos publique
+  limitée aux annonces de CIS-TECH.
+- Contrôles locaux : `pnpm check` (356 tests unitaires, aucun secret), `pnpm test:db` (66 tests
+  d'intégration), E2E 138 réussis, 2 ignorés comme avant.
+- Commandes réelles toujours désactivées côté serveur : aucune commande ne peut être enregistrée
+  sur le site public tant que CIS-TECH n'a pas fourni son équipe et son numéro de réception.

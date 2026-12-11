@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/commerce/product-card";
 import { Container } from "@/components/layout/container";
 import { ProductPurchase } from "@/components/storefront/product-purchase";
+import { getServerEnv } from "@/config/env.server";
 import { parseDescription } from "@/features/catalog/description";
 import { editedFieldsText, observedFieldsText } from "@/features/catalog/provenance";
 import { catalogHref } from "@/features/catalog/query-params";
@@ -40,6 +41,7 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
   const sku = typeof sp.variante === "string" ? sp.variante : undefined;
   const related = await getRelatedProducts(product, 4);
   const description = parseDescription(product.description);
+  const demo = getServerEnv().DEMO_MODE;
 
   return (
     <>
@@ -108,7 +110,7 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
           ) : (
             <p className="text-fg-muted">Aucune description publiée par CIS-TECH.</p>
           )}
-          {product.source ? (
+          {demo && product.source ? (
             <p className="text-xs text-fg-subtle">
               {observedFieldsText(product.source.editedFields)} le{" "}
               {formatDate(product.source.observedAt)} sur{" "}
@@ -161,13 +163,17 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
             <div className="grid grid-cols-[9rem_1fr] gap-3 py-4">
               <dt className="font-semibold">Livraison</dt>
               <dd className="text-fg-muted">
-                Zones, frais et délais simulés pour la démonstration ; calculés à la commande.
+                {demo
+                  ? "Zones, frais et délais simulés pour la démonstration ; calculés à la commande."
+                  : "Zones, frais et délais calculés à la commande ou confirmés par l'équipe."}
               </dd>
             </div>
             <div className="grid grid-cols-[9rem_1fr] gap-3 py-4">
               <dt className="font-semibold">Paiement</dt>
               <dd className="text-fg-muted">
-                Paiement à la livraison (simulé). Aucun paiement en ligne.
+                {demo
+                  ? "Paiement à la livraison (simulé). Aucun paiement en ligne."
+                  : "Paiement à la livraison. Aucun paiement en ligne."}
               </dd>
             </div>
           </dl>
@@ -210,7 +216,7 @@ function CompatibilityRows({ compatibility }: { compatibility: ProductDetail["co
           <dd className="flex flex-col gap-2 text-fg-muted">
             <span>{vendor.map((c) => c.device).join(", ")}</span>
             <span className="text-xs text-fg-subtle">
-              Modèles déclarés par le vendeur ; non vérifiés par Drifty.
+              Modèles déclarés par le vendeur ; non vérifiés.
             </span>
           </dd>
         </div>

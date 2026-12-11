@@ -247,7 +247,7 @@ export function ProductPurchase({ product, initialSku }: Props) {
                 </Link>
               </span>
             ) : !purchasable && variant ? (
-              <span className="text-fg-muted">Cette variante est en rupture (stock simulé).</span>
+              <span className="text-fg-muted">Cette variante est en rupture.</span>
             ) : null}
           </p>
         </div>
