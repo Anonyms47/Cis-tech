@@ -431,3 +431,13 @@ Date UTC : 2026-12-11 | Commit de départ : `7740f98`.
   fiche publique) : aucun débordement, aucune erreur console.
 - Non vérifié : Firefox, Safari et iPhone (CI après envoi) ; volume de la base avec de vraies
   photos nombreuses. Migration `catalog_media` à installer sur Supabase (accord requis).
+
+## Entrée 20 — Photos installées sur Supabase
+
+Date UTC : 2026-12-11 | Commit de départ : `5c29aa9`.
+
+- L'utilisateur a donné une autorisation générale (« Ne me demande plus rien, tu as toutes les
+  autorisations »). Elle ne lève pas les interdits du projet : aucun déploiement public, aucun
+  contact, aucune modification du site officiel, aucune dépense.
+- Migration `catalog_media` installée sur `cis-tech-demo` (27 migrations sur 27) ; refus vérifiés
+  dans une transaction annulée, 3 alertes attendues de l'audit (détail dans `DATABASE_SCHEMA.md`).
