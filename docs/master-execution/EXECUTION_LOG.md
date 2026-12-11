@@ -342,3 +342,25 @@ Date UTC : 2026-12-11 | Commit de départ : `f8f474b`.
   changement), E2E Chromium + Android **132 réussis, 2 ignorés volontairement**. Contrôle visuel
   1440 et 390 px : aucun débordement, aucune erreur console.
 - Aucune migration : rien à installer sur Supabase.
+
+## Entrée 15 — CI n°14 verte, marques et codes-barres (AD-02, D-053)
+
+Date UTC : 2026-12-11 | Commit de départ : `946bedc`.
+
+- CI n°14 (commit `946bedc`) : 5 jobs verts, E2E sur 5 navigateurs **329 réussis, 6 ignorés
+  volontairement, aucun test instable**.
+- Marques : page `/admin/catalogue/marques` (création, renommage, désactivation), choix de la
+  marque sur la fiche produit, ligne « Marque » en boutique seulement si elle est renseignée.
+  Aucune marque pré-remplie : le site officiel n'en indique pas.
+- Codes-barres : un par variante, GTIN vérifié (clé de contrôle) et unique, ou code interne
+  EAN-13 de préfixe 20 généré par la base.
+- Défaut de test corrigé : le bouton « Enregistrer la marque » est aussi désactivé pendant
+  l'envoi, le test enchaînait donc avant le rafraîchissement et provoquait un conflit de
+  version (comportement correct de l'application : refus et message). Le test attend désormais
+  la fin de chaque action. Champ du nom de marque élargi (noms longs coupés en 1440 px).
+- Résultats locaux : `pnpm check` (344 unitaires, aucun secret), `pnpm test:db` (28 nouvelles
+  assertions SQL, 60 tests d'intégration dont 3 nouveaux), E2E Chromium + Android **134
+  réussis, 2 ignorés volontairement**. Contrôle visuel 1440 et 390 px : aucun débordement,
+  aucune erreur console.
+- Migration `catalog_brands_barcodes` à installer sur le projet Supabase de démonstration
+  (accord requis).

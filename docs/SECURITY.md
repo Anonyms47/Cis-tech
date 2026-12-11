@@ -114,6 +114,7 @@ hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMI
 - **Export du catalogue (D-052)** : route privée (`catalog.read`, limitation de débit, `no-store`,
   `noindex`) ; coûts seulement avec `margins.view` et stock seulement avec `inventory.read`, décidés
   côté serveur et doublés par RLS ; formules neutralisées ; journal sans contenu ni filtres.
+- **Marques et codes-barres (D-053)** : plus d'écriture directe sur `brands` (droits retirés à `anon` et `authenticated`) ; création, renommage, désactivation et association par fonctions `catalog_*` exigeant `catalog.write`, avec verrou de version sur le produit ; GTIN validé (clé de contrôle) et unique en base ; Server Actions validées par Zod et limitées.
 - **Recherche globale (D-050)** : Server Action limitée (`staffSearch`), validée par Zod, session relue en base ; chaque groupe de résultats exige sa permission de lecture et passe par RLS (une session falsifiée ne voit aucune commande, testé) ; raccourcis filtrés côté serveur ; terme recherché jamais journalisé.
 - **Catalogue (D-049)** : aucune écriture directe sur produits, variantes et coûts (droits
   retirés à `anon` et `authenticated`) ; création, modification, publication, variantes et

@@ -17,6 +17,7 @@ const EDITED_LABELS: Record<string, string> = {
   category: "catégorie",
   warranty: "garantie",
   variants: "variantes",
+  brand: "marque",
 };
 
 function frenchList(items: readonly string[]): string {

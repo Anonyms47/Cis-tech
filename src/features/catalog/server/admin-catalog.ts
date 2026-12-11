@@ -157,6 +157,7 @@ export interface AdminVariant {
   /** undefined : coût non visible pour ce rôle ; null : coût inconnu. */
   cost: number | null | undefined;
   costIsDemo: boolean;
+  barcode: string | null;
 }
 
 export interface AdminProduct {
@@ -167,6 +168,9 @@ export interface AdminProduct {
   version: number;
   categoryId: string | null;
   categoryName: string | null;
+  brandId: string | null;
+  brandName: string | null;
+  brandIsDemo: boolean;
   shortDescription: string | null;
   description: string | null;
   warrantyMonths: number | null;
@@ -195,6 +199,9 @@ export async function getAdminProduct(
         version: number;
         category_id: string | null;
         category_name: string | null;
+        brand_id: string | null;
+        brand_name: string | null;
+        brand_is_demo: boolean | null;
         short_description: string | null;
         description: string | null;
         warranty_months: number | null;
@@ -209,12 +216,14 @@ export async function getAdminProduct(
       }[]
     >`
       select p.id, p.slug, p.name, p.status::text as status, p.version, p.category_id,
-             c.name as category_name, p.short_description, p.description, p.warranty_months,
+             c.name as category_name, p.brand_id, b.name as brand_name, b.is_demo as brand_is_demo,
+             p.short_description, p.description, p.warranty_months,
              p.is_demo, p.published_at, p.archived_at, p.updated_at, p.staff_edited_fields,
              (select count(*)::int from public.product_images i where i.product_id = p.id) as image_count,
              s.source_url, s.observed_at
       from public.products p
       left join public.categories c on c.id = p.category_id
+      left join public.brands b on b.id = p.brand_id
       left join public.product_sources s on s.product_id = p.id
       where p.id = ${productId}::uuid`;
     if (!p) return null;
@@ -230,11 +239,12 @@ export async function getAdminProduct(
         is_default: boolean;
         cost: number | null;
         cost_is_demo: boolean | null;
+        barcode: string | null;
       }[]
     >`
       select v.id, v.sku, v.name, v.options, v.price_xof, v.compare_at_price_xof,
              v.status::text as status, v.is_default,
-             vc.cost_price_xof as cost, vc.is_demo as cost_is_demo
+             vc.cost_price_xof as cost, vc.is_demo as cost_is_demo, v.barcode
       from public.product_variants v
       left join public.variant_costs vc on vc.variant_id = v.id
       where v.product_id = ${productId}::uuid
@@ -247,6 +257,9 @@ export async function getAdminProduct(
       version: p.version,
       categoryId: p.category_id,
       categoryName: p.category_name,
+      brandId: p.brand_id,
+      brandName: p.brand_name,
+      brandIsDemo: p.brand_is_demo ?? false,
       shortDescription: p.short_description,
       description: p.description,
       warrantyMonths: p.warranty_months,
@@ -270,6 +283,7 @@ export async function getAdminProduct(
         // RLS masque les coûts sans margins.view : ne jamais présenter cela comme « inconnu ».
         cost: canSeeCosts ? (v.cost === null ? null : Number(v.cost)) : undefined,
         costIsDemo: v.cost_is_demo ?? false,
+        barcode: v.barcode,
       })),
     };
   });
@@ -308,6 +322,16 @@ const HINTS: Record<string, { message: string; field?: string; conflict?: boolea
   archived: { message: "Produit archivé : remettez-le en brouillon pour le modifier." },
   too_long: { message: "Un texte dépasse la longueur autorisée." },
   invalid_cost: { message: "Coût invalide.", field: "cost" },
+  invalid_barcode: {
+    message: "Code-barres invalide : 8, 12, 13 ou 14 chiffres avec une clé de contrôle exacte.",
+    field: "barcode",
+  },
+  barcode_taken: {
+    message: "Ce code-barres est déjà utilisé par une autre variante.",
+    field: "barcode",
+  },
+  brand_exists: { message: "Une marque porte déjà ce nom.", field: "name" },
+  invalid_brand: { message: "Choisissez une marque active de la liste.", field: "brandId" },
 };
 
 function mapError(error: unknown): CatalogFailure {
@@ -444,6 +468,108 @@ export async function setVariantCost(
       (tx) => tx`select public.catalog_variant_set_cost(${variantId}::uuid, ${cost}::bigint)`,
     );
     return { ok: true, cost };
+  } catch (error) {
+    return mapError(error);
+  }
+}
+
+// ---------------------------------------------------------------------------------------
+// Marques et codes-barres (D-053)
+// ---------------------------------------------------------------------------------------
+
+export interface BrandRow {
+  id: string;
+  slug: string;
+  name: string;
+  isActive: boolean;
+  isDemo: boolean;
+  productCount: number;
+}
+
+export async function listBrands(userId: string): Promise<BrandRow[]> {
+  return withActor(asUser(userId), async (tx) => {
+    const rows = await tx<
+      {
+        id: string;
+        slug: string;
+        name: string;
+        is_active: boolean;
+        is_demo: boolean;
+        product_count: number;
+      }[]
+    >`
+      select b.id, b.slug::text as slug, b.name, b.is_active, b.is_demo,
+             (select count(*)::int from public.products p where p.brand_id = b.id) as product_count
+      from public.brands b
+      order by b.is_active desc, private.normalize_search(b.name)`;
+    return rows.map((r) => ({
+      id: r.id,
+      slug: r.slug,
+      name: r.name,
+      isActive: r.is_active,
+      isDemo: r.is_demo,
+      productCount: r.product_count,
+    }));
+  });
+}
+
+export async function saveBrand(
+  userId: string,
+  brandId: string | null,
+  name: string,
+  isActive: boolean,
+): Promise<CatalogOutcome<{ id: string; isDemo: boolean }>> {
+  try {
+    const [row] = await withActor(
+      asUser(userId),
+      (tx) => tx<{ r: { id: string; is_demo: boolean } }[]>`
+        select public.catalog_brand_save(${brandId}::uuid, ${name}, ${isActive}) as r`,
+    );
+    if (!row) throw new Error("marque non enregistrée");
+    return { ok: true, id: row.r.id, isDemo: row.r.is_demo };
+  } catch (error) {
+    return mapError(error);
+  }
+}
+
+export async function setProductBrand(
+  userId: string,
+  productId: string,
+  expectedVersion: number,
+  brandId: string | null,
+): Promise<CatalogOutcome<{ version: number }>> {
+  try {
+    const [row] = await withActor(
+      asUser(userId),
+      (tx) => tx<{ r: { version: number } }[]>`
+        select public.catalog_product_set_brand(${productId}::uuid, ${expectedVersion}, ${brandId}::uuid) as r`,
+    );
+    if (!row) throw new Error("marque non associée");
+    return { ok: true, version: row.r.version };
+  } catch (error) {
+    return mapError(error);
+  }
+}
+
+export async function setVariantBarcode(
+  userId: string,
+  input: {
+    productId: string;
+    expectedVersion: number;
+    variantId: string;
+    barcode: string | null;
+    generate: boolean;
+  },
+): Promise<CatalogOutcome<{ version: number; barcode: string | null }>> {
+  try {
+    const [row] = await withActor(
+      asUser(userId),
+      (tx) => tx<{ r: { version: number; barcode: string | null } }[]>`
+        select public.catalog_variant_set_barcode(${input.productId}::uuid, ${input.expectedVersion},
+          ${input.variantId}::uuid, ${input.barcode}, ${input.generate}) as r`,
+    );
+    if (!row) throw new Error("code-barres non enregistré");
+    return { ok: true, version: row.r.version, barcode: row.r.barcode };
   } catch (error) {
     return mapError(error);
   }

@@ -18,8 +18,11 @@ import {
 import {
   type CatalogFailure,
   createProduct,
+  saveBrand,
   saveVariant,
+  setProductBrand,
   setProductStatus,
+  setVariantBarcode,
   setVariantCost,
   updateProduct,
 } from "./server/admin-catalog";
@@ -31,7 +34,14 @@ import {
  */
 
 export type CatalogActionResult =
-  | { ok: true; id?: string; version?: number; isDemo?: boolean; sku?: string }
+  | {
+      ok: true;
+      id?: string;
+      version?: number;
+      isDemo?: boolean;
+      sku?: string;
+      barcode?: string | null;
+    }
   | { ok: false; message: string; fieldErrors?: Record<string, string>; conflict?: boolean };
 
 function fieldErrorsOf(error: z.ZodError): Record<string, string> {
@@ -178,5 +188,90 @@ export async function setVariantCostAction(input: unknown): Promise<CatalogActio
     return { ok: true };
   } catch (error) {
     return failure(error, "admin.catalog_cost_failed");
+  }
+}
+
+// Marques et codes-barres (D-053) -------------------------------------------------------
+
+const brandSchema = z.object({
+  brandId: z.uuid().nullable(),
+  name: z.string().trim().min(1, "Le nom est obligatoire.").max(80, "80 caractères au plus."),
+  isActive: z.boolean(),
+});
+
+export async function saveBrandAction(input: unknown): Promise<CatalogActionResult> {
+  try {
+    if (!(await enforceRateLimit("staffAction")).allowed) throw new AppError("RATE_LIMITED");
+    const parsed = brandSchema.safeParse(input);
+    if (!parsed.success) return invalid(parsed.error);
+    const { userId } = await requirePermission("catalog.write");
+    const { brandId, name, isActive } = parsed.data;
+    const outcome = await saveBrand(userId, brandId, name, isActive);
+    if (!outcome.ok) return fromOutcome(outcome);
+    revalidatePath("/admin/catalogue/marques");
+    // Une marque renommée ou désactivée change l'affichage des fiches qui la citent.
+    revalidatePath("/", "layout");
+    logger.info("admin.catalog_brand_saved", { created: brandId === null, demo: outcome.isDemo });
+    return { ok: true, id: outcome.id, isDemo: outcome.isDemo };
+  } catch (error) {
+    return failure(error, "admin.catalog_brand_failed");
+  }
+}
+
+const productBrandSchema = ref.extend({ brandId: z.uuid().nullable() });
+
+export async function setProductBrandAction(input: unknown): Promise<CatalogActionResult> {
+  try {
+    if (!(await enforceRateLimit("staffAction")).allowed) throw new AppError("RATE_LIMITED");
+    const parsed = productBrandSchema.safeParse(input);
+    if (!parsed.success) throw new AppError("VALIDATION");
+    const { userId } = await requirePermission("catalog.write");
+    const { productId, version, slug, brandId } = parsed.data;
+    const outcome = await setProductBrand(userId, productId, version, brandId);
+    revalidateCatalog(productId, slug);
+    if (!outcome.ok) return fromOutcome(outcome);
+    logger.info("admin.catalog_brand_assigned", { cleared: brandId === null });
+    return { ok: true, version: outcome.version };
+  } catch (error) {
+    return failure(error, "admin.catalog_brand_assign_failed");
+  }
+}
+
+const barcodeSchema = ref.extend({
+  variantId: z.uuid(),
+  barcode: z
+    .string()
+    .trim()
+    .max(32)
+    .regex(/^[0-9\s-]*$/, "Chiffres uniquement (espaces et tirets acceptés).")
+    .nullable(),
+  generate: z.boolean(),
+});
+
+export async function setVariantBarcodeAction(input: unknown): Promise<CatalogActionResult> {
+  try {
+    if (!(await enforceRateLimit("staffAction")).allowed) throw new AppError("RATE_LIMITED");
+    const parsedRef = ref.safeParse(input);
+    if (!parsedRef.success) throw new AppError("VALIDATION");
+    const parsed = barcodeSchema.safeParse(input);
+    if (!parsed.success) return invalid(parsed.error);
+    const { userId } = await requirePermission("catalog.write");
+    const { productId, version, slug, variantId, barcode, generate } = parsed.data;
+    const outcome = await setVariantBarcode(userId, {
+      productId,
+      expectedVersion: version,
+      variantId,
+      barcode: barcode === "" ? null : barcode,
+      generate,
+    });
+    revalidateCatalog(productId, slug);
+    if (!outcome.ok) return fromOutcome(outcome);
+    logger.info("admin.catalog_barcode_set", {
+      generated: generate,
+      cleared: outcome.barcode === null,
+    });
+    return { ok: true, version: outcome.version, barcode: outcome.barcode };
+  } catch (error) {
+    return failure(error, "admin.catalog_barcode_failed");
   }
 }

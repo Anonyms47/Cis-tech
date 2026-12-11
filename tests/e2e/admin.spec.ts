@@ -554,6 +554,53 @@ test.describe("console d'équipe — catalogue", () => {
   });
 });
 
+test.describe("console d'équipe — marques et codes-barres", () => {
+  test("marque fictive créée puis associée ; code-barres interne généré puis retiré", async ({
+    page,
+  }, testInfo) => {
+    const suffix = `${testInfo.project.name} ${randomUUID().slice(0, 6)}`;
+    const brand = `[DÉMO] Marque E2E ${suffix}`;
+    await loginAs(page, "catalogue", "/admin/catalogue");
+    await page.getByRole("link", { name: "Marques" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Marques" })).toBeVisible();
+    await waitForConsole(page);
+    await expectNoA11yViolations(page);
+    await page.getByLabel("Nom de la nouvelle marque").fill(brand);
+    await page.getByRole("button", { name: "Créer la marque" }).click();
+    await expect(page.getByText("Marque créée (fictive, démonstration).")).toBeVisible();
+    await expect(page.getByLabel(`Nom de la marque ${brand}`)).toBeVisible();
+
+    await page.goto("/admin/catalogue/nouveau");
+    await waitForConsole(page);
+    await page.getByLabel("Nom du produit").fill(`[DÉMO] Produit marque E2E ${suffix}`);
+    await page.getByLabel("Prix (F CFA)").fill("8 000");
+    await page.getByRole("button", { name: "Créer le brouillon" }).click();
+    await expect(page).toHaveURL(/\/admin\/catalogue\/[0-9a-f-]{36}\?cree=1$/);
+    await waitForConsole(page);
+
+    await page.getByLabel("Marque", { exact: true }).selectOption({ label: `${brand} [DÉMO]` });
+    await page.getByRole("button", { name: "Enregistrer la marque" }).click();
+    // Le bouton est aussi désactivé pendant l'envoi : attendre la fin de l'action et du
+    // rafraîchissement (nouvelle version du produit) avant l'étape suivante.
+    await expect(page.locator("[aria-busy=true]")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Enregistrer la marque" })).toBeDisabled();
+
+    await page.getByRole("button", { name: /^Générer un code interne/ }).click();
+    const barcode = page.getByLabel(/^Code-barres de /);
+    await expect(barcode).toHaveValue(/^20\d{11}$/);
+    await expect(page.locator("[aria-busy=true]")).toHaveCount(0);
+    await expectNoA11yViolations(page);
+    await page.getByRole("button", { name: /^Retirer/ }).click();
+    await expect(barcode).toHaveValue("");
+    await expect(page.locator("[aria-busy=true]")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /^Générer un code interne/ })).toBeVisible();
+
+    await barcode.fill("4006381333932");
+    await page.getByRole("button", { name: /^Enregistrer le code-barres/ }).click();
+    await expect(page.getByText(/clé de contrôle exacte/)).toBeVisible();
+  });
+});
+
 test.describe("console d'équipe — import du catalogue", () => {
   test("CSV : aperçu sans écriture, rejet expliqué, confirmation, rapport téléchargeable", async ({
     page,

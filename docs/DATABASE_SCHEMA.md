@@ -46,6 +46,8 @@ Choix notables :
 | Traçabilité du stock      | `public.apply_stock_movement` : variation + journal dans la même transaction                                                                         |
 | Zone active ⇒ tarif connu | `CHECK (not is_active or fee_xof is not null)`                                                                                                       |
 | Historique des statuts    | trigger `order_status_history`                                                                                                                       |
+| Codes-barres valides      | `CHECK private.gtin_valid(barcode)` (GTIN-8/12/13/14, clé mod 10) + index unique partiel ; code interne EAN-13 préfixe 20 par séquence               |
+| Marques uniques           | index unique sur `private.normalize_search(btrim(name))` (accents et casse ignorés) ; `brands.is_demo`                                               |
 | Audit                     | triggers sur 18 tables ; valeurs complètes sauf tables à données personnelles (noms de colonnes seulement) ; append-only                             |
 
 ## Suppression et archivage

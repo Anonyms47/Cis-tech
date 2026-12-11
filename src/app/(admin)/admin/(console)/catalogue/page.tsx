@@ -1,4 +1,4 @@
-import { Download, FileUp, Plus, Search } from "lucide-react";
+import { Download, FileUp, Plus, Search, Tags } from "lucide-react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 
@@ -69,6 +69,10 @@ export default async function AdminCatalogPage({ searchParams }: { searchParams:
         description="Produits relevés sur le site officiel et brouillons de l'équipe. Toute création est fictive en démonstration."
         actions={
           <div className="flex flex-wrap gap-2">
+            <ButtonLink href="/admin/catalogue/marques" variant="secondary">
+              <Tags aria-hidden="true" className="size-4" />
+              Marques
+            </ButtonLink>
             {/* Lien direct (pas de navigation client) : fichier servi par une route privée. */}
             <a href={exportHref} download className={buttonStyles({ variant: "secondary" })}>
               <Download aria-hidden="true" className="size-4" />

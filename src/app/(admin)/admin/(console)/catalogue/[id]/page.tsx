@@ -3,6 +3,7 @@ import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { BarcodeEditor, BrandPicker } from "@/components/admin/catalog/brand-barcode";
 import { ProductForm } from "@/components/admin/catalog/product-form";
 import { ProductStatusControls } from "@/components/admin/catalog/product-status";
 import { ProductStatusPill } from "@/components/admin/catalog/status-pill";
@@ -15,6 +16,7 @@ import {
   type AdminProduct,
   type AdminVariant,
   getAdminProduct,
+  listBrands,
   listCategoryOptions,
 } from "@/features/catalog/server/admin-catalog";
 import { formatXof, toXof } from "@/lib/commerce/money";
@@ -41,9 +43,10 @@ export default async function AdminProductPage({
   const { id } = await params;
   if (!UUID.test(id)) notFound();
   const canSeeCosts = session.permissions.has("margins.view");
-  const [product, categories] = await Promise.all([
+  const [product, categories, brands] = await Promise.all([
     getAdminProduct(session.userId, id, canSeeCosts),
     listCategoryOptions(session.userId),
+    listBrands(session.userId),
   ]);
   if (!product) notFound();
   const created = (await searchParams).cree === "1";
@@ -121,6 +124,10 @@ export default async function AdminProductPage({
               <VariantsTable product={product} canSeeCosts={canSeeCosts} editable={editable} />
             </Panel>
 
+            <Panel title="Codes-barres (facultatifs)">
+              <BarcodesSection product={product} editable={editable} />
+            </Panel>
+
             <Panel title="Informations">
               <ProductForm
                 mode="edit"
@@ -150,6 +157,29 @@ export default async function AdminProductPage({
                 checklist={checklist}
                 canWrite={canWrite}
               />
+            </Panel>
+
+            <Panel title="Marque">
+              {editable ? (
+                <BrandPicker
+                  product={{ productId: product.id, slug: product.slug, version: product.version }}
+                  brands={brands
+                    .filter((b) => b.isActive)
+                    .map((b) => ({ id: b.id, name: b.name, isDemo: b.isDemo }))}
+                  current={product.brandId}
+                />
+              ) : (
+                <p className="text-sm text-fg">
+                  {product.brandName ?? "Inconnue"}
+                  {product.brandIsDemo ? " [DÉMO]" : ""}
+                </p>
+              )}
+              <Link
+                href="/admin/catalogue/marques"
+                className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-interactive underline-offset-4 hover:underline"
+              >
+                {canWrite ? "Gérer les marques" : "Voir les marques"}
+              </Link>
             </Panel>
 
             <Panel title="Provenance">
@@ -357,5 +387,42 @@ function VariantRow({
         </td>
       ) : null}
     </tr>
+  );
+}
+
+function BarcodesSection({ product, editable }: { product: AdminProduct; editable: boolean }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-sm text-fg-muted">
+        Code fabricant (GTIN/EAN, clé de contrôle vérifiée) s&apos;il figure sur l&apos;emballage,
+        ou code interne de préfixe 20 réservé à l&apos;usage du magasin.
+      </p>
+      <ul className="flex flex-col divide-y divide-line">
+        {product.variants.map((variant) => {
+          const label =
+            variant.name === "Standard" ? product.name : `${product.name} — ${variant.name}`;
+          return (
+            <li key={variant.id} className="flex flex-col gap-2 py-3 lg:flex-row lg:items-start">
+              <div className="min-w-0 lg:w-48 lg:pt-2.5">
+                <p className="truncate text-sm font-medium text-fg">{variant.name}</p>
+                <p className="text-xs text-fg-muted">{variant.sku}</p>
+              </div>
+              {editable ? (
+                <BarcodeEditor
+                  product={{ productId: product.id, slug: product.slug, version: product.version }}
+                  variantId={variant.id}
+                  label={label}
+                  barcode={variant.barcode}
+                />
+              ) : (
+                <p className="font-mono text-sm text-fg lg:pt-2.5">
+                  {variant.barcode ?? <span className="font-sans text-fg-muted">Aucun</span>}
+                </p>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

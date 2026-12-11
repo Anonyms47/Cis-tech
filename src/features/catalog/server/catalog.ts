@@ -212,9 +212,13 @@ export const getProductBySlug = cache(async (slug: string): Promise<ProductDetai
         description: string | null;
         warranty_months: number | null;
         staff_edited_fields: string[];
+        brand_name: string | null;
+        brand_is_demo: boolean | null;
       })[]
     >`
-        select ${CARD_COLUMNS(tx)}, p.description, p.warranty_months, p.staff_edited_fields
+        select ${CARD_COLUMNS(tx)}, p.description, p.warranty_months, p.staff_edited_fields,
+               (select b.name from public.brands b where b.id = p.brand_id and b.is_active) as brand_name,
+               (select b.is_demo from public.brands b where b.id = p.brand_id and b.is_active) as brand_is_demo
         from public.products p ${CARD_JOINS(tx)}
         where p.slug = ${slug}`;
     if (!row) return null;
@@ -255,6 +259,7 @@ export const getProductBySlug = cache(async (slug: string): Promise<ProductDetai
       ...toCard(row, availability),
       description: row.description,
       warrantyMonths: row.warranty_months,
+      brand: row.brand_name ? { name: row.brand_name, isDemo: row.brand_is_demo ?? false } : null,
       variants: variants.map((v) => ({
         id: v.id,
         sku: v.sku,

@@ -142,6 +142,17 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
                 </dd>
               </div>
             ) : null}
+            {product.brand ? (
+              <div className="grid grid-cols-[9rem_1fr] gap-3 py-4">
+                <dt className="font-semibold">Marque</dt>
+                <dd className="text-fg-muted">
+                  {product.brand.name}
+                  {product.brand.isDemo ? (
+                    <span className="ml-2 text-xs font-semibold">[DÉMO] fictive</span>
+                  ) : null}
+                </dd>
+              </div>
+            ) : null}
             <div className="grid grid-cols-[9rem_1fr] gap-3 py-4">
               <dt className="font-semibold">Garantie</dt>
               <dd className="text-fg-muted">

@@ -72,6 +72,8 @@ export interface ProductDetail extends ProductCard {
   description: string | null;
   /** null = non communiquée par CIS-TECH (jamais présumée). */
   warrantyMonths: number | null;
+  /** Marque associée par l'équipe (aucune n'est relevée sur le site officiel). */
+  brand: { name: string; isDemo: boolean } | null;
   variants: ProductVariant[];
   images: (ProductImage & { variantId: string | null })[];
   compatibility: {
