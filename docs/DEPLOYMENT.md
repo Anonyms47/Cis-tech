@@ -30,3 +30,14 @@ avant toute migration ; restauration testée trimestriellement.
 
 `APP_ENV=production`, `DEMO_MODE=false`, drapeaux réels activés un par un après validation,
 `ALLOW_INDEXING=true` seulement à l'ouverture officielle, `ENABLE_LAB` absent.
+
+## Chargement initial de la démonstration distante (Vercel)
+
+`scripts/db/seed-demo-remote.mjs` charge le catalogue observé et le stock **fictif** dans la base
+de démonstration, une seule fois, **avant** `next build` (commande de build Vercel :
+`node scripts/db/seed-demo-remote.mjs && next build`). Il ne fait rien sans
+`SEED_DEMO_ON_BUILD=true`, refuse hors `DEMO_MODE=true` / `APP_ENV=preview`, et s'arrête si un
+produit existe déjà. La connexion reste dans l'environnement Vercel. Les commandes fictives
+(`30_demo_orders.sql`) ne sont pas chargées (elles exigent le propriétaire des tables).
+Vérifié en local sur une base vide : empreintes produits/prix identiques à la base de référence.
+Retirer `SEED_DEMO_ON_BUILD` après le premier chargement.
