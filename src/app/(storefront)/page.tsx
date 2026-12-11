@@ -19,6 +19,7 @@ import {
 import { formatXof } from "@/lib/commerce/money";
 import { formatDate } from "@/lib/locale/dates";
 import { cn } from "@/lib/utils/cn";
+import { photoSource } from "@/features/catalog/media/source";
 
 export const metadata: Metadata = {
   title: { absolute: `${SITE.brandName} — ${SITE.commercialSignature}` },
@@ -75,7 +76,7 @@ export default async function HomePage() {
               <OctagonFrame className="absolute -inset-3 text-line sm:-inset-5" />
               <div className="chamfer chamfer-lg relative aspect-[4/5] bg-white">
                 <Image
-                  src={hero.image.src}
+                  {...photoSource(hero.image.src, "26rem")}
                   alt={hero.image.alt}
                   width={hero.image.width}
                   height={hero.image.height}
@@ -188,7 +189,7 @@ export default async function HomePage() {
           <Container className="grid items-center gap-10 lg:grid-cols-2">
             <div className="chamfer chamfer-lg relative order-2 aspect-square bg-white lg:order-1">
               <Image
-                src={spotlight.image.src}
+                {...photoSource(spotlight.image.src, "45vw")}
                 alt={spotlight.image.alt}
                 width={spotlight.image.width}
                 height={spotlight.image.height}

@@ -10,6 +10,10 @@ describe("provenance d'une fiche relevée", () => {
 
   it("ne présente plus comme relevé un champ modifié par l'équipe", () => {
     expect(observedFieldsText(["priceXOF"])).toBe("Nom, description et photos relevés");
+    expect(observedFieldsText(["photos"])).toBe("Nom, prix et description relevés");
+    expect(observedFieldsText(["name", "priceXOF", "description", "photos"])).toBe(
+      "Plus aucun champ relevé n'est affiché tel quel",
+    );
     expect(observedFieldsText(["name", "priceXOF", "description"])).toBe("Photos relevés");
   });
 

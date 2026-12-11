@@ -25,7 +25,9 @@ import {
 /** Borne de sécurité du nombre de résultats triés en mémoire. */
 const MAX_MATCHES = 2000;
 
-const imageSrc = (storagePath: string) => `/images/${storagePath}`;
+/** Photos relevées : fichiers statiques ; photos téléversées par l'équipe : route `/media` (D-055). */
+const imageSrc = (storagePath: string) =>
+  storagePath.startsWith("media/") ? `/${storagePath}` : `/images/${storagePath}`;
 
 export type ImageRow = {
   storage_path: string;
@@ -33,6 +35,7 @@ export type ImageRow = {
   width: number;
   height: number;
   presentation?: string;
+  is_demo?: boolean;
 };
 export const toImage = (row: ImageRow): ProductImage => ({
   presentation: row.presentation === "scene" ? "scene" : "packshot",
@@ -40,6 +43,7 @@ export const toImage = (row: ImageRow): ProductImage => ({
   alt: row.alt_text,
   width: row.width,
   height: row.height,
+  ...(row.is_demo ? { isDemo: true } : {}),
 });
 
 type CardRow = {
@@ -239,7 +243,7 @@ export const getProductBySlug = cache(async (slug: string): Promise<ProductDetai
         where product_id = ${row.id} and status = 'active'
         order by position, name`;
     const images = await tx<(ImageRow & { variant_id: string | null })[]>`
-        select storage_path, alt_text, width, height, presentation, variant_id
+        select storage_path, alt_text, width, height, presentation, is_demo, variant_id
         from public.product_images where product_id = ${row.id}
         order by position`;
     const compatibility = await tx<

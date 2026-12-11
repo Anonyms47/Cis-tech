@@ -19,6 +19,7 @@ const EDITED_LABELS: Record<string, string> = {
   variants: "variantes",
   brand: "marque",
   compatibility: "compatibilité",
+  photos: "photos",
 };
 
 function frenchList(items: readonly string[]): string {
@@ -29,7 +30,9 @@ function frenchList(items: readonly string[]): string {
 /** « Nom, prix, description et photos relevés », moins les champs modifiés. */
 export function observedFieldsText(edited: readonly string[]): string {
   const kept = RELEVE_FIELDS.filter(([key]) => !edited.includes(key)).map(([, label]) => label);
-  const list = frenchList([...kept, "photos"]);
+  const items = edited.includes("photos") ? kept : [...kept, "photos"];
+  if (items.length === 0) return "Plus aucun champ relevé n'est affiché tel quel";
+  const list = frenchList(items);
   return `${list.charAt(0).toUpperCase()}${list.slice(1)} relevés`;
 }
 

@@ -15,9 +15,12 @@ import {
   productInfoSchema,
   variantSchema,
 } from "./admin-rules";
+import { PhotoError, processProductPhoto } from "./media/process";
 import {
+  addProductImage,
   type CatalogFailure,
   createProduct,
+  deleteProductImage,
   saveBrand,
   saveDevice,
   saveVariant,
@@ -27,6 +30,7 @@ import {
   setVariantBarcode,
   setVariantCost,
   updateProduct,
+  updateProductImage,
 } from "./server/admin-catalog";
 
 /**
@@ -340,5 +344,120 @@ export async function setCompatibilityAction(input: unknown): Promise<CatalogAct
     return { ok: true, version: outcome.version };
   } catch (error) {
     return failure(error, "admin.catalog_compatibility_failed");
+  }
+}
+
+// Photos (D-055) ------------------------------------------------------------------------
+
+const photoMetaSchema = ref.extend({
+  alt: z.string().trim().min(3, "Décrivez la photo (3 caractères au moins).").max(250),
+  presentation: z.enum(["packshot", "scene"]),
+  rights: z.literal(true, { error: "Confirmez avoir le droit d'utiliser cette photo." }),
+});
+
+/** Envoi d'une photo : fichier lu côté serveur, réencodé en WebP sans métadonnées. */
+export async function uploadProductImageAction(formData: FormData): Promise<CatalogActionResult> {
+  try {
+    if (!(await enforceRateLimit("staffUpload")).allowed) throw new AppError("RATE_LIMITED");
+    const parsedRef = ref.safeParse({
+      productId: formData.get("productId"),
+      version: Number(formData.get("version")),
+      slug: formData.get("slug"),
+    });
+    if (!parsedRef.success) throw new AppError("VALIDATION");
+    const parsed = photoMetaSchema.safeParse({
+      ...parsedRef.data,
+      alt: formData.get("alt") ?? "",
+      presentation: formData.get("presentation"),
+      rights: formData.get("rights") === "on",
+    });
+    if (!parsed.success) return invalid(parsed.error);
+    const file = formData.get("photo");
+    if (!(file instanceof File) || file.size === 0) {
+      return {
+        ok: false,
+        message: "Vérifiez les champs signalés.",
+        fieldErrors: { photo: "Choisissez une photo." },
+      };
+    }
+    const { userId } = await requirePermission("catalog.write");
+    let processed: Awaited<ReturnType<typeof processProductPhoto>>;
+    try {
+      processed = await processProductPhoto(Buffer.from(await file.arrayBuffer()));
+    } catch (error) {
+      if (error instanceof PhotoError) {
+        return { ok: false, message: error.message, fieldErrors: { photo: error.message } };
+      }
+      throw error;
+    }
+    const { productId, version, slug, alt, presentation } = parsed.data;
+    const outcome = await addProductImage(userId, {
+      productId,
+      expectedVersion: version,
+      alt,
+      presentation,
+      rightsConfirmed: true,
+      ...processed,
+    });
+    revalidateCatalog(productId, slug);
+    if (!outcome.ok) return fromOutcome(outcome);
+    // Journal : tailles seulement, jamais le nom du fichier ni le texte.
+    logger.info("admin.catalog_image_added", {
+      bytes: processed.main.bytes.length,
+      demo: outcome.isDemo,
+    });
+    return { ok: true, id: outcome.id, version: outcome.version, isDemo: outcome.isDemo };
+  } catch (error) {
+    return failure(error, "admin.catalog_image_failed");
+  }
+}
+
+const imageUpdateSchema = ref.extend({
+  imageId: z.uuid(),
+  alt: z.string().trim().min(3, "Décrivez la photo (3 caractères au moins).").max(250).nullable(),
+  move: z.union([z.literal(-1), z.literal(0), z.literal(1)]),
+});
+
+export async function updateProductImageAction(input: unknown): Promise<CatalogActionResult> {
+  try {
+    if (!(await enforceRateLimit("staffAction")).allowed) throw new AppError("RATE_LIMITED");
+    const parsedRef = ref.safeParse(input);
+    if (!parsedRef.success) throw new AppError("VALIDATION");
+    const parsed = imageUpdateSchema.safeParse(input);
+    if (!parsed.success) return invalid(parsed.error);
+    const { userId } = await requirePermission("catalog.write");
+    const { productId, version, slug, imageId, alt, move } = parsed.data;
+    const outcome = await updateProductImage(userId, {
+      productId,
+      expectedVersion: version,
+      imageId,
+      alt,
+      move,
+    });
+    revalidateCatalog(productId, slug);
+    if (!outcome.ok) return fromOutcome(outcome);
+    logger.info("admin.catalog_image_updated", { moved: move !== 0, alt: alt !== null });
+    return { ok: true, version: outcome.version };
+  } catch (error) {
+    return failure(error, "admin.catalog_image_update_failed");
+  }
+}
+
+const imageDeleteSchema = ref.extend({ imageId: z.uuid() });
+
+export async function deleteProductImageAction(input: unknown): Promise<CatalogActionResult> {
+  try {
+    if (!(await enforceRateLimit("staffAction")).allowed) throw new AppError("RATE_LIMITED");
+    const parsed = imageDeleteSchema.safeParse(input);
+    if (!parsed.success) throw new AppError("VALIDATION");
+    const { userId } = await requirePermission("catalog.write");
+    const { productId, version, slug, imageId } = parsed.data;
+    const outcome = await deleteProductImage(userId, productId, version, imageId);
+    revalidateCatalog(productId, slug);
+    if (!outcome.ok) return fromOutcome(outcome);
+    logger.info("admin.catalog_image_deleted", {});
+    return { ok: true, version: outcome.version };
+  } catch (error) {
+    return failure(error, "admin.catalog_image_delete_failed");
   }
 }

@@ -114,6 +114,7 @@ hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMI
 - **Export du catalogue (D-052)** : route privée (`catalog.read`, limitation de débit, `no-store`,
   `noindex`) ; coûts seulement avec `margins.view` et stock seulement avec `inventory.read`, décidés
   côté serveur et doublés par RLS ; formules neutralisées ; journal sans contenu ni filtres.
+- **Photos produits (D-055)** : téléversement seulement (aucune URL distante, donc aucune SSRF) ; Server Action limitée (`staffUpload` : 20 envois par 10 min, refus si le store est indisponible), `catalog.write` exigée, corps limité à 9 Mo ; signature des octets vérifiée puis confirmée par le décodeur, SVG et animations refusés, bombe de pixels bornée (40 Mpx), **réencodage** WebP qui supprime EXIF/GPS et tout contenu actif ; nom de fichier jamais conservé ni journalisé ; droit d'usage confirmé obligatoire ; plus d'écriture directe sur `product_images` ni `media_objects` ; lecture par `/media/<uuid>.webp` sous RLS (brouillons réservés à `catalog.read`), `nosniff`, CSP `sandbox`, `no-store` pour l'équipe.
 - **Compatibilité appareils (D-054)** : plus d'écriture directe sur `device_models` et `product_compatibility` (droits retirés à `anon` et `authenticated`) ; fonctions `catalog_*` exigeant `catalog.write` avec verrou de version ; déclarations relevées intouchables en démonstration ; vérifications fictives exclues du Finder et de la recherche par appareil ; lecture du mode (`catalog_edits_are_demo`) réservée à `catalog.read`.
 - **Marques et codes-barres (D-053)** : plus d'écriture directe sur `brands` (droits retirés à `anon` et `authenticated`) ; création, renommage, désactivation et association par fonctions `catalog_*` exigeant `catalog.write`, avec verrou de version sur le produit ; GTIN validé (clé de contrôle) et unique en base ; Server Actions validées par Zod et limitées.
 - **Recherche globale (D-050)** : Server Action limitée (`staffSearch`), validée par Zod, session relue en base ; chaque groupe de résultats exige sa permission de lecture et passe par RLS (une session falsifiée ne voit aucune commande, testé) ; raccourcis filtrés côté serveur ; terme recherché jamais journalisé.
@@ -165,6 +166,9 @@ hors démonstration. Le scanner de secrets surveille désormais aussi `RATE_LIMI
 10. **Fonctions `SECURITY DEFINER` exposées à `authenticated`** (alerte Supabase 0029) : voulu,
     chacune vérifie `private.has_permission` ; toute nouvelle fonction exposée doit faire de même
     et être couverte par un test négatif (D-042).
+11. **Photos en base (D-055)** : adapté au volume d'une démonstration (2 Mo par fichier au plus,
+    12 photos par produit) ; au-delà, prévoir Supabase Storage privé avec URL signées ou un CDN,
+    et surveiller la taille de la base sur l'offre gratuite.
 
 ## Exigences pour les phases suivantes
 

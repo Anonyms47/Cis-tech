@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import sharp from "sharp";
 
 import { collectPageErrors } from "./support/page-errors";
 
@@ -650,6 +651,108 @@ test.describe("console d'équipe — compatibilité appareils", () => {
 
     await row.getByRole("button", { name: /^Retirer/ }).click();
     await expect(page.getByText("Aucune compatibilité connue")).toBeVisible();
+  });
+});
+
+test.describe("console d'équipe — photos produits", () => {
+  test("fichier refusé, droit d'usage exigé, photo fictive envoyée, réordonnée, servie selon la visibilité", async ({
+    page,
+    request,
+  }, testInfo) => {
+    const name = `[DÉMO] Photos E2E ${testInfo.project.name} ${randomUUID().slice(0, 6)}`;
+    await loginAs(page, "catalogue", "/admin/catalogue/nouveau");
+    await page.getByLabel("Nom du produit").fill(name);
+    await page.getByLabel("Catégorie").selectOption({ label: "Trépieds" });
+    await page.getByLabel("Prix (F CFA)").fill("8 000");
+    await page.getByRole("button", { name: "Créer le brouillon" }).click();
+    await expect(page).toHaveURL(/\/admin\/catalogue\/[0-9a-f-]{36}\?cree=1$/);
+    await waitForConsole(page);
+    await expect(page.getByText("Aucune photo : la boutique affiche")).toBeVisible();
+
+    const fileInput = page.getByLabel("Fichier", { exact: true });
+    const add = page.getByRole("button", { name: "Ajouter la photo" });
+
+    // Un SVG déguisé en image : refusé par la signature, pas par l'extension.
+    await fileInput.setInputFiles({
+      name: "piege.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
+      ),
+    });
+    await page
+      .getByRole("textbox", { name: "Texte alternatif", exact: true })
+      .fill("Trépied déplié");
+    await page.getByRole("checkbox", { name: /droit d'utiliser/ }).check();
+    await add.click();
+    await expect(
+      page.getByText("Format refusé : JPEG, PNG ou WebP uniquement.").first(),
+    ).toBeVisible();
+
+    // Vraie photo, mais droit d'usage non confirmé : refusé.
+    const photo = await sharp({
+      create: { width: 900, height: 600, channels: 3, background: "#2563eb" },
+    })
+      .jpeg()
+      .toBuffer();
+    await fileInput.setInputFiles({ name: "trepied.jpg", mimeType: "image/jpeg", buffer: photo });
+    await page.getByRole("checkbox", { name: /droit d'utiliser/ }).uncheck();
+    await add.click();
+    await expect(page.getByText("Confirmez avoir le droit d'utiliser cette photo.")).toBeVisible();
+
+    await page.getByRole("checkbox", { name: /droit d'utiliser/ }).check();
+    await add.click();
+    await expect(page.getByText("Photo ajoutée (fictive, démonstration).")).toBeVisible();
+    await expect(page.locator("[aria-busy=true]")).toHaveCount(0);
+
+    await fileInput.setInputFiles({ name: "scene.jpg", mimeType: "image/jpeg", buffer: photo });
+    await page
+      .getByRole("textbox", { name: "Texte alternatif", exact: true })
+      .fill("Trépied sur une table");
+    await page.getByLabel("Type de photo").selectOption({ label: "En situation" });
+    await page.getByRole("checkbox", { name: /droit d'utiliser/ }).check();
+    await add.click();
+    await expect(page.getByText("Photo ajoutée (fictive, démonstration).")).toBeVisible();
+    await expect(page.locator("[aria-busy=true]")).toHaveCount(0);
+
+    const list = page.getByRole("list", { name: "Photos du produit, dans l'ordre" });
+    await expect(list.getByRole("listitem")).toHaveCount(2);
+    await list.getByRole("button", { name: "Monter la photo 2" }).click();
+    await expect(page.locator("[aria-busy=true]")).toHaveCount(0);
+    await expect(page.getByLabel("Texte alternatif de la photo 1")).toHaveValue(
+      "Trépied sur une table",
+    );
+    await expectNoA11yViolations(page);
+
+    // Brouillon : l'équipe lit la photo (réponse privée), un visiteur ne la trouve pas.
+    const src = await list.getByRole("img").first().getAttribute("src");
+    expect(src).toMatch(/^\/media\/[0-9a-f-]{36}-thumb\.webp$/);
+    const staffRes = await page.request.get(src ?? "");
+    expect(staffRes.status()).toBe(200);
+    expect(staffRes.headers()["content-type"]).toBe("image/webp");
+    expect(staffRes.headers()["cache-control"]).toContain("no-store");
+    // Fixture `request` : identifiants de préproduction, sans la session d'équipe de la page.
+    const visitor = request;
+    expect((await visitor.get(src ?? "")).status()).toBe(404);
+    expect((await visitor.get("/media/..%2F..%2Fetc%2Fpasswd")).status()).toBe(404);
+
+    // Publié : la photo devient publique et la fiche la signale fictive.
+    await page.getByRole("button", { name: "Publier sur la boutique" }).click();
+    await expect(
+      page.getByRole("button", { name: "Retirer de la vente (brouillon)" }),
+    ).toBeVisible();
+    const publicRes = await visitor.get(src ?? "");
+    expect(publicRes.status()).toBe(200);
+    expect(publicRes.headers()["cache-control"]).toContain("immutable");
+
+    await page.getByRole("link", { name: "Voir sur la boutique" }).click();
+    await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+    await expect(page.getByTestId("photo-demo-note")).toBeVisible();
+    const shown = page.getByRole("img", { name: "Trépied sur une table" }).first();
+    await expect(shown).toBeVisible();
+    await expect
+      .poll(() => shown.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
   });
 });
 

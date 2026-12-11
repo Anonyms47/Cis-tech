@@ -125,6 +125,11 @@ export function ProductPurchase({ product, initialSku }: Props) {
             <ProductImageFallback name={product.name} />
           )}
         </div>
+        {shown?.isDemo ? (
+          <p className="text-xs text-fg-subtle" data-testid="photo-demo-note">
+            [DÉMO] Photo ajoutée en démonstration : fictive, ne représente pas le produit réel.
+          </p>
+        ) : null}
         {images.length > 1 ? (
           <ul className="flex gap-2" aria-label="Photos du produit">
             {images.map((img, i) => (

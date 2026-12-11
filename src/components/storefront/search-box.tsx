@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { photoSource } from "@/features/catalog/media/source";
 import { cn } from "@/lib/utils/cn";
 
 type Suggestion = {
@@ -167,7 +168,7 @@ export function SearchBox({ id }: { id: string }) {
               <span className="chamfer chamfer-sm grid size-11 shrink-0 place-items-center bg-surface-muted">
                 {item.image ? (
                   <Image
-                    src={item.image.src}
+                    {...photoSource(item.image.src, "44px")}
                     alt=""
                     width={item.image.width}
                     height={item.image.height}

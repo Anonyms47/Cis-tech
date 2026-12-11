@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { BarcodeEditor, BrandPicker } from "@/components/admin/catalog/brand-barcode";
 import { CompatibilityForm, CompatibilityList } from "@/components/admin/catalog/compatibility";
+import { PhotoList, PhotoUploadForm } from "@/components/admin/catalog/photos";
 import { ProductForm } from "@/components/admin/catalog/product-form";
 import { ProductStatusControls } from "@/components/admin/catalog/product-status";
 import { ProductStatusPill } from "@/components/admin/catalog/status-pill";
@@ -22,6 +23,7 @@ import {
   listCategoryOptions,
   listDevices,
   listProductCompatibility,
+  listProductImages,
 } from "@/features/catalog/server/admin-catalog";
 import { formatXof, toXof } from "@/lib/commerce/money";
 import { formatDate, formatShortDateTime } from "@/lib/locale/dates";
@@ -47,14 +49,16 @@ export default async function AdminProductPage({
   const { id } = await params;
   if (!UUID.test(id)) notFound();
   const canSeeCosts = session.permissions.has("margins.view");
-  const [product, categories, brands, devices, compatibility, editsAreDemo] = await Promise.all([
-    getAdminProduct(session.userId, id, canSeeCosts),
-    listCategoryOptions(session.userId),
-    listBrands(session.userId),
-    listDevices(session.userId),
-    listProductCompatibility(session.userId, id),
-    catalogEditsAreDemo(session.userId),
-  ]);
+  const [product, categories, brands, devices, compatibility, editsAreDemo, photos] =
+    await Promise.all([
+      getAdminProduct(session.userId, id, canSeeCosts),
+      listCategoryOptions(session.userId),
+      listBrands(session.userId),
+      listDevices(session.userId),
+      listProductCompatibility(session.userId, id),
+      catalogEditsAreDemo(session.userId),
+      listProductImages(session.userId, id),
+    ]);
   if (!product) notFound();
   const created = (await searchParams).cree === "1";
   const canWrite = session.permissions.has("catalog.write");
@@ -133,6 +137,27 @@ export default async function AdminProductPage({
 
             <Panel title="Codes-barres (facultatifs)">
               <BarcodesSection product={product} editable={editable} />
+            </Panel>
+
+            <Panel title="Photos">
+              <div className="flex flex-col gap-4">
+                <PhotoList
+                  product={{ productId: product.id, slug: product.slug, version: product.version }}
+                  photos={photos}
+                  editable={editable}
+                  sourceLocked={editsAreDemo}
+                />
+                {editable ? (
+                  <PhotoUploadForm
+                    product={{
+                      productId: product.id,
+                      slug: product.slug,
+                      version: product.version,
+                    }}
+                    full={photos.length >= 12}
+                  />
+                ) : null}
+              </div>
             </Panel>
 
             <Panel title="Compatibilité appareils">
@@ -254,11 +279,7 @@ export default async function AdminProductPage({
                 ) : null}
                 <div>
                   <dt className="text-fg-muted">Photos</dt>
-                  <dd className="text-fg">
-                    {product.imageCount === 0
-                      ? "Aucune. L'ajout de photos arrive avec la gestion des médias."
-                      : `${product.imageCount} photo${product.imageCount > 1 ? "s" : ""}`}
-                  </dd>
+                  <dd className="text-fg">{photoSummary(photos)}</dd>
                 </div>
                 <div>
                   <dt className="text-fg-muted">Dernière modification</dt>
@@ -464,4 +485,23 @@ function BarcodesSection({ product, editable }: { product: AdminProduct; editabl
       </ul>
     </div>
   );
+}
+
+/** « 1 photo relevée sur le site officiel, 2 photos ajoutées en démonstration (fictives) ». */
+function photoSummary(photos: readonly { isDemo: boolean }[]): string {
+  if (photos.length === 0) return "Aucune.";
+  const count = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;
+  const observed = photos.filter((p) => !p.isDemo).length;
+  const demo = photos.length - observed;
+  return [
+    observed > 0
+      ? count(observed, "photo relevée", "photos relevées") + " sur le site officiel"
+      : null,
+    demo > 0
+      ? count(demo, "photo ajoutée", "photos ajoutées") +
+        ` en démonstration (${demo > 1 ? "fictives" : "fictive"})`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
 }

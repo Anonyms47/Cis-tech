@@ -38,6 +38,8 @@ export interface ProductImage {
   alt: string;
   width: number;
   height: number;
+  /** Photo téléversée en démonstration : fictive, signalée comme telle (D-055). */
+  isDemo?: boolean;
 }
 
 export interface ProductCard {

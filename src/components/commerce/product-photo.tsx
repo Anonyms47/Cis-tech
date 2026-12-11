@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { photoSource } from "@/features/catalog/media/source";
 import type { ProductImage } from "@/features/catalog/types";
 import { cn } from "@/lib/utils/cn";
 
@@ -25,7 +26,7 @@ export function ProductPhoto({
   const scene = image.presentation === "scene";
   return (
     <Image
-      src={image.src}
+      {...photoSource(image.src, sizes)}
       alt={alt}
       width={image.width}
       height={image.height}

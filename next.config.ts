@@ -25,9 +25,10 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
-    // Import du catalogue (D-051) : fichier de 2 Mo au plus, encodé en multipart ; la
-    // limite par défaut (1 Mo) refuserait un fichier valide. Taille revérifiée côté serveur.
-    serverActions: { bodySizeLimit: "3mb" },
+    // Import du catalogue (D-051, 2 Mo) et photos produits (D-055, 8 Mo) encodés en
+    // multipart ; la limite par défaut (1 Mo) refuserait un fichier valide. Tailles
+    // revérifiées côté serveur ; l'envoi de photos est limité en débit (`staffUpload`).
+    serverActions: { bodySizeLimit: "9mb" },
   },
   images: {
     formats: ["image/avif", "image/webp"],
@@ -36,7 +37,11 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
     // Images locales optimisables : uniquement le futur répertoire public/images (produits,
     // collections…), sans paramètre de requête. Les fichiers de marque ne passent pas par là.
-    localPatterns: [{ pathname: "/images/**", search: "" }],
+    // Photos envoyées par l'équipe : WebP produits par le serveur, servis par /media (D-055).
+    localPatterns: [
+      { pathname: "/images/**", search: "" },
+      { pathname: "/media/**", search: "" },
+    ],
     // Seul le stockage Supabase PUBLIC du projet est autorisé comme source distante : les
     // compartiments privés (URL signées) ne transitent jamais par l'optimiseur partagé.
     // Pas de SVG via l'optimiseur (dangerouslyAllowSVG reste à false) : les logos sont inline.

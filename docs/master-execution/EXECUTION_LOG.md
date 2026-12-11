@@ -395,3 +395,39 @@ Date UTC : 2026-12-11 | Commit de départ : `df987e8`.
   console, fiche publique) : aucun débordement, aucune erreur console.
 - Migration `catalog_compatibility` à installer sur le projet Supabase de démonstration
   (accord requis).
+
+## Entrée 18 — Compatibilité installée sur Supabase
+
+Date UTC : 2026-12-11 | Commit de départ : `7740f98`.
+
+- Migration `catalog_compatibility` installée sur `cis-tech-demo` à la demande de l'utilisateur
+  (« Fait tous ce que tu dois faire », en réponse à la demande d'accord) ; droits et refus
+  vérifiés dans une transaction annulée, 3 alertes attendues de l'audit de sécurité (détail dans
+  `DATABASE_SCHEMA.md`). 26 migrations sur 26 installées.
+- CI n°16 (commit `7740f98`, compatibilité) : 5 jobs verts, 339 tests de bout en bout réussis sur
+  5 navigateurs, 6 ignorés volontairement, aucun test réussi seulement au second essai.
+
+## Entrée 19 — Photos produits et miniatures (AD-02, D-055)
+
+Date UTC : 2026-12-11 | Commit de départ : `7740f98`.
+
+- Migration `20261211180000_catalog_media.sql` : table `media_objects` (WebP en base, RLS),
+  `product_images` étendue (`is_demo`, miniature), fonctions `catalog_image_add`,
+  `catalog_image_update` (texte, ordre), `catalog_image_delete` ; purge des photos fictives.
+- Serveur : `src/features/catalog/media/process.ts` (sharp ajouté en dépendance directe) vérifie
+  la signature, refuse SVG, animations, petites et trop grandes images, réencode en WebP sans
+  métadonnées ; Server Actions limitées (`staffUpload`) ; route `/media/<uuid>.webp`.
+- Console : panneau « Photos » sur la fiche (vignettes, texte alternatif, monter/descendre,
+  supprimer, badge [DÉMO], envoi avec droit d'usage obligatoire). Boutique : légende
+  « [DÉMO] Photo ajoutée en démonstration », provenance « photos » retirée des champs relevés.
+- Défaut trouvé par l'E2E et corrigé à la cause : l'optimiseur d'images de Next relisait
+  `/media` sans les identifiants de préproduction (401) ; les photos téléversées, déjà
+  dimensionnées, sont servies directement (miniature pour les petites tailles). `/media` n'a pas
+  été exclu de la protection de préproduction. Autres corrections : test d'intégration (champ
+  d'erreur), libellés des vignettes au pluriel.
+- Résultats locaux : `pnpm check` (351 unitaires, aucun secret, 427 fichiers), `pnpm test:db`
+  (24 nouvelles assertions SQL, 66 tests d'intégration dont 3 nouveaux), E2E Chromium + Android
+  **138 réussis, 2 ignorés volontairement**. Contrôle visuel 1440 et 390 px (panneau console,
+  fiche publique) : aucun débordement, aucune erreur console.
+- Non vérifié : Firefox, Safari et iPhone (CI après envoi) ; volume de la base avec de vraies
+  photos nombreuses. Migration `catalog_media` à installer sur Supabase (accord requis).

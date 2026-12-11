@@ -346,6 +346,24 @@ const HINTS: Record<string, { message: string; field?: string; conflict?: boolea
     message: "Décrivez la vérification faite (10 caractères au moins).",
     field: "evidence",
   },
+  rights_required: {
+    message: "Confirmez avoir le droit d'utiliser cette photo.",
+    field: "rights",
+  },
+  alt_required: {
+    message: "Décrivez la photo (3 caractères au moins) pour les personnes qui ne la voient pas.",
+    field: "alt",
+  },
+  invalid_presentation: { message: "Choisissez un type de photo.", field: "presentation" },
+  too_many_images: { message: "12 photos au plus par produit." },
+  image_edge: { message: "Cette photo est déjà en bout de liste." },
+  source_image: {
+    message:
+      "Photo relevée sur le site officiel : ni modifiable, ni déplaçable, ni supprimable en démonstration.",
+  },
+  last_image: {
+    message: "Un produit en vente garde au moins une photo : retirez-le de la vente d'abord.",
+  },
   source_compat: {
     message:
       "Déclaration relevée sur le site officiel : elle ne peut être ni modifiée ni retirée en démonstration.",
@@ -729,4 +747,125 @@ export async function catalogEditsAreDemo(userId: string): Promise<boolean> {
     (tx) => tx<{ demo: boolean }[]>`select public.catalog_edits_are_demo() as demo`,
   );
   return row?.demo ?? true;
+}
+
+// ---------------------------------------------------------------------------------------
+// Photos produits (D-055)
+// ---------------------------------------------------------------------------------------
+
+export interface AdminImage {
+  id: string;
+  src: string;
+  thumbSrc: string;
+  alt: string;
+  width: number;
+  height: number;
+  presentation: "packshot" | "scene";
+  isDemo: boolean;
+}
+
+/** Chemin public d'une photo : envoyée par l'équipe (`media/…`) ou relevée (`/images/…`). */
+export const mediaSrc = (storagePath: string) =>
+  storagePath.startsWith("media/") ? `/${storagePath}` : `/images/${storagePath}`;
+
+export async function listProductImages(userId: string, productId: string): Promise<AdminImage[]> {
+  return withActor(asUser(userId), async (tx) => {
+    const rows = await tx<
+      {
+        id: string;
+        storage_path: string;
+        thumb_path: string | null;
+        alt_text: string;
+        width: number;
+        height: number;
+        presentation: string;
+        is_demo: boolean;
+      }[]
+    >`
+      select id, storage_path, thumb_path, alt_text, width, height, presentation, is_demo
+      from public.product_images where product_id = ${productId}
+      order by position`;
+    return rows.map((r) => ({
+      id: r.id,
+      src: mediaSrc(r.storage_path),
+      thumbSrc: mediaSrc(r.thumb_path ?? r.storage_path),
+      alt: r.alt_text,
+      width: r.width,
+      height: r.height,
+      presentation: r.presentation === "scene" ? "scene" : "packshot",
+      isDemo: r.is_demo,
+    }));
+  });
+}
+
+export async function addProductImage(
+  userId: string,
+  input: {
+    productId: string;
+    expectedVersion: number;
+    alt: string;
+    presentation: "packshot" | "scene";
+    rightsConfirmed: boolean;
+    main: { bytes: Buffer; width: number; height: number; sha256: string };
+    thumb: { bytes: Buffer; width: number; height: number; sha256: string };
+  },
+): Promise<CatalogOutcome<{ id: string; version: number; isDemo: boolean }>> {
+  try {
+    const { main, thumb } = input;
+    const [row] = await withActor(
+      asUser(userId),
+      (tx) => tx<{ r: { id: string; version: number; is_demo: boolean } }[]>`
+        select public.catalog_image_add(${input.productId}::uuid, ${input.expectedVersion},
+          ${input.alt}, ${input.presentation}, ${input.rightsConfirmed},
+          ${main.bytes}, ${main.width}, ${main.height}, ${main.sha256},
+          ${thumb.bytes}, ${thumb.width}, ${thumb.height}, ${thumb.sha256}) as r`,
+    );
+    if (!row) throw new Error("photo non enregistrée");
+    return { ok: true, id: row.r.id, version: row.r.version, isDemo: row.r.is_demo };
+  } catch (error) {
+    return mapError(error);
+  }
+}
+
+export async function updateProductImage(
+  userId: string,
+  input: {
+    productId: string;
+    expectedVersion: number;
+    imageId: string;
+    alt: string | null;
+    move: -1 | 0 | 1;
+  },
+): Promise<CatalogOutcome<{ version: number }>> {
+  try {
+    const [row] = await withActor(
+      asUser(userId),
+      (tx) => tx<{ r: { version: number } }[]>`
+        select public.catalog_image_update(${input.productId}::uuid, ${input.expectedVersion},
+          ${input.imageId}::uuid, ${input.alt}, ${input.move}) as r`,
+    );
+    if (!row) throw new Error("photo non modifiée");
+    return { ok: true, version: row.r.version };
+  } catch (error) {
+    return mapError(error);
+  }
+}
+
+export async function deleteProductImage(
+  userId: string,
+  productId: string,
+  expectedVersion: number,
+  imageId: string,
+): Promise<CatalogOutcome<{ version: number }>> {
+  try {
+    const [row] = await withActor(
+      asUser(userId),
+      (tx) => tx<{ r: { version: number } }[]>`
+        select public.catalog_image_delete(${productId}::uuid, ${expectedVersion}, ${imageId}::uuid) as r`,
+    );
+    if (!row) throw new Error("photo non supprimée");
+    return { ok: true, version: row.r.version };
+  } catch (error) {
+    return mapError(error);
+  }
 }
