@@ -314,5 +314,13 @@ Date UTC : 2026-12-11 | Commit de départ : `03fb9cb`.
   assertions `95_catalog_import`, 52 tests d'intégration dont 7 pour l'import avec un vrai
   classeur XLSX), E2E Chromium + Android **130 réussis, 2 ignorés volontairement**. Contrôle
   visuel 1440 et 390 px : aucun débordement, aucune erreur console.
-- Non fait : migration `catalog_import` sur le projet Supabase de démonstration (accord à
-  demander) ; confirmation Firefox, Safari et iPhone par la CI après envoi.
+- Commit `b8474a4` envoyé (accord de l'utilisateur). CI n°12 : qualité, base de données, build
+  et gitleaks verts ; E2E 322 réussis, 6 ignorés, mais le nouveau test d'import échoue sur
+  WebKit et iPhone (deux essais) : l'événement « download » n'est jamais émis par WebKit sous
+  Linux, alors que la route renvoie bien `Content-Disposition: attachment`. Correction : le test
+  lit l'adresse du lien et la récupère avec la session de la page (méthode déjà utilisée pour
+  les PDF), en vérifiant aussi les en-têtes `attachment` et `no-store`. Aucun code applicatif
+  modifié.
+- Migration `catalog_import` installée sur le projet Supabase de démonstration (accord de
+  l'utilisateur), vérifiée dans une transaction annulée ; audit : 3 alertes attendues
+  (`docs/DATABASE_SCHEMA.md`). Les 24 migrations du dépôt y sont installées.

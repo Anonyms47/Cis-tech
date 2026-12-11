@@ -608,12 +608,18 @@ test.describe("console d'équipe — import du catalogue", () => {
     await dialog.getByRole("button", { name: "Confirmer l'import" }).click();
     await expect(page.getByRole("heading", { name: "Import appliqué" })).toBeVisible();
 
-    const download = page.waitForEvent("download");
-    await page.getByRole("link", { name: "Télécharger le rapport (CSV)" }).click();
-    const report = await (await download).createReadStream();
-    const chunks: Buffer[] = [];
-    for await (const chunk of report) chunks.push(chunk as Buffer);
-    const text = Buffer.concat(chunks).toString("utf8");
+    // Même méthode que pour les PDF : l'adresse du lien est lue avec la session de la page
+    // (l'événement « download » n'est pas émis de façon fiable par WebKit sous Linux).
+    const href = await page
+      .getByRole("link", { name: "Télécharger le rapport (CSV)" })
+      .getAttribute("href");
+    const report = await page.request.get(href ?? "");
+    expect(report.status()).toBe(200);
+    expect(report.headers()["content-disposition"]).toMatch(
+      /^attachment; filename="rapport-import-/,
+    );
+    expect(report.headers()["cache-control"]).toContain("no-store");
+    const text = await report.text();
     expect(text).toContain("Création");
     expect(text).toContain("Rejetée");
 
