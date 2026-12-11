@@ -101,7 +101,7 @@ export async function SiteFooter({ demo }: { demo: boolean }) {
               © {new Date().getFullYear()} {SITE.brandName}. Prix en F CFA.
             </p>
           )}
-          <p>Conception : {SITE.agency}</p>
+          {demo ? <p>Conception : {SITE.agency}</p> : null}
         </div>
       </div>
     </footer>

@@ -165,7 +165,7 @@ export default async function HomePage() {
               <h2 id="selection-titre" className="font-display text-3xl font-medium">
                 La sélection
               </h2>
-              <p className="text-fg-muted">Un produit de chaque univers, au prix relevé.</p>
+              <p className="text-fg-muted">Un produit de chaque univers.</p>
             </div>
             <ul className="-mx-[var(--gutter)] flex snap-x snap-mandatory [scrollbar-width:thin] gap-4 overflow-x-auto px-[var(--gutter)] pb-2 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
               {selection.map((p) => (
