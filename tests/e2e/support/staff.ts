@@ -20,6 +20,16 @@ export async function loginAs(page: Page, role: DemoRole, path = "/admin") {
   await page.getByLabel("Mot de passe").fill(localEnv("DEMO_STAFF_PASSWORD"));
   await page.getByRole("button", { name: "Se connecter" }).click();
   await expect(page).toHaveURL(new RegExp(`${path.replace(/[/?]/g, "\\$&")}$`));
+  await waitForConsole(page);
+}
+
+/**
+ * Attend l'hydratation de la console : un clic ou un raccourci envoyé avant que React ait
+ * branché ses gestionnaires est perdu (observé en CI sous charge). La palette de recherche,
+ * montée dans le layout de toute page de la console, pose `data-ready` une fois prête.
+ */
+export async function waitForConsole(page: Page) {
+  await page.locator("dialog[data-ready]").waitFor({ state: "attached" });
 }
 
 /**

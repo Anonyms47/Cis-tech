@@ -114,6 +114,8 @@ Projet de démonstration `cis-tech-demo` (D-041). Résultats observés :
 
 | Migrations `order_assignment` et `order_documents` (même jour, accord du 2026-12-10) | `apply_migration`, puis transaction annulée sous un compte authentifié sans rôle | RLS active sur `order_documents`, déclencheur d'immuabilité présent, axes `assignment`/`document` ; `order_document_issue`, `order_assign`, `order_assignees` et mise à jour directe de `assigned_to` refusés (42501) ; aucun document visible |
 | Nouvel audit de sécurité Supabase | `get_advisors` | 4 nouvelles alertes « fonction SECURITY DEFINER exécutable » (`order_assign`, `order_assignees`, `order_document_issue`, `order_document_void`) : voulues, chaque fonction vérifie la permission en premier (même motif que D-042) |
+| Migration `catalog_admin` (accord du 2026-12-11) | `apply_migration` (contenu identique au fichier, commentaires abrégés), puis contrôles de droits et transaction annulée sous un compte authentifié sans rôle | Colonnes `version` et `staff_edited_fields` présentes, `catalog.real_edits_enabled` = false ; aucun droit d'écriture directe pour `anon` et `authenticated` sur produits, variantes et coûts ; fonctions privées non exécutables ; génération de slug sans accents vérifiée ; `catalog_product_create`, `catalog_variant_set_cost` et mise à jour directe de `products` refusés (42501) |
+| Audit de sécurité après `catalog_admin` | `get_advisors` | 5 nouvelles alertes « fonction SECURITY DEFINER exécutable par un utilisateur connecté » (fonctions `catalog_*`), voulues : chacune vérifie `catalog.write` (et `margins.view` pour le coût) avant toute action (D-042, D-049) |
 
 Aucune donnée ne reste dans le projet après ces tests (transactions annulées).
 

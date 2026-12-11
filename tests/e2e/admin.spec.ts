@@ -11,6 +11,7 @@ import {
   loginAs,
   pickInStockSku,
   pickIsolatedSku,
+  waitForConsole,
   withFreshAddress,
 } from "./support/staff";
 
@@ -280,6 +281,7 @@ test.describe("console d'équipe — affectation", () => {
     await expect(page.getByText("1 commande", { exact: false }).first()).toBeVisible();
 
     await page.goto(`/admin/commandes/${order.number}`);
+    await waitForConsole(page);
     await page.getByLabel("Affecter à").selectOption({ label: "Personne (non affectée)" });
     await page.getByRole("button", { name: "Valider" }).click();
     await expect(
@@ -378,6 +380,8 @@ test.describe("console d'équipe — stock", () => {
     const row = page.getByRole("row").filter({ hasText: sku });
     await expect(row).toHaveCount(1);
     const before = Number(await row.getByRole("cell").nth(2).innerText());
+    // La recherche recharge la page : attendre l'hydratation avant d'ouvrir le dialogue.
+    await waitForConsole(page);
 
     await row.getByRole("button", { name: /Ajuster/ }).click();
     const dialog = page.getByRole("dialog", { name: "Ajuster le stock" });

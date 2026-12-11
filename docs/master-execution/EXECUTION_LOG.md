@@ -270,3 +270,23 @@ Date UTC : 2026-12-10 | Commit de départ : `fea0f1e`.
   contrôle visuel à 1440 et 390 px sans erreur de console. Le débordement de 1 px mesuré sur
   `/admin` en 1440 px existait avant ce travail ; aucun élément ne dépasse (arrondi sub-pixel).
 - Aucune migration ; rien à appliquer au projet Supabase de démonstration pour cette entrée.
+
+## Entrée 12 — CI n°10, migration du catalogue sur Supabase, stabilité des tests
+
+Date UTC : 2026-12-11 | Commit de départ : `c5992f2`.
+
+- CI n°10 (commits `fea0f1e` et `c5992f2`) : 5 jobs verts (qualité 328 unitaires, base de
+  données, build, gitleaks, E2E sur 5 navigateurs : 311 réussis, 6 ignorés volontairement), mais
+  **3 tests instables** réussis au second essai : deux tests de la recherche globale et le test de
+  stock sur Android. Cause : le test appuyait sur Ctrl+K ou cliquait avant l'hydratation de la
+  page (gestionnaires React pas encore branchés), geste perdu sous la charge de la CI.
+- Correction de la cause : la palette pose `data-ready` sur son dialogue une fois ses écouteurs
+  branchés (après l'hydratation de toute la console) ; `loginAs` attend ce repère
+  (`waitForConsole`), de même que les tests qui rechargent une page avant d'agir. Aucun délai
+  arbitraire ni nouvel essai ajouté.
+- Migration `catalog_admin` appliquée au projet Supabase de démonstration avec l'accord de
+  l'utilisateur, vérifiée (droits, refus 42501, slug sans accents) dans une transaction annulée ;
+  audit de sécurité : 5 alertes attendues (`docs/DATABASE_SCHEMA.md`). Les 23 migrations du dépôt
+  y sont installées.
+- Résultats locaux : `pnpm check` (328 unitaires, aucun secret), E2E Chromium + Android
+  126 réussis, 2 ignorés volontairement. La confirmation multi-navigateurs viendra de la CI.

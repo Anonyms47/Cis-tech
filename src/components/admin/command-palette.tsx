@@ -133,7 +133,12 @@ export function CommandPalette({ shortcuts }: { shortcuts: readonly PaletteShort
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener(OPEN_EVENT, openPalette);
+    // Écouteurs branchés : la console est hydratée (repère pour les tests de bout en bout,
+    // qui ne doivent pas agir avant que les gestionnaires d'événements existent).
+    const dialog = dialogRef.current;
+    dialog?.setAttribute("data-ready", "");
     return () => {
+      dialog?.removeAttribute("data-ready");
       window.removeEventListener("keydown", onKey);
       window.removeEventListener(OPEN_EVENT, openPalette);
       if (timer.current) clearTimeout(timer.current);
