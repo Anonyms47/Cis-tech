@@ -364,3 +364,13 @@ Date UTC : 2026-12-11 | Commit de départ : `946bedc`.
   aucune erreur console.
 - Migration `catalog_brands_barcodes` à installer sur le projet Supabase de démonstration
   (accord requis).
+
+## Entrée 16 — CI n°15 verte, marques et codes-barres installés sur Supabase
+
+Date UTC : 2026-12-11 | Commit de départ : `20ef1c4`.
+
+- CI n°15 (commit `20ef1c4`) : 5 jobs verts, E2E sur 5 navigateurs **334 réussis, 6 ignorés
+  volontairement, aucun test instable**.
+- Migration `catalog_brands_barcodes` installée sur `cis-tech-demo` avec l'accord de
+  l'utilisateur ; droits et refus vérifiés dans une transaction annulée, 3 alertes de l'audit de
+  sécurité attendues (détail dans `DATABASE_SCHEMA.md`). 25 migrations sur 25 installées.
