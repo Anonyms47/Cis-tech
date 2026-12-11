@@ -89,6 +89,14 @@ export const SEARCH_SHORTCUTS: readonly SearchShortcut[] = [
     permission: "catalog.write",
   },
   {
+    key: "catalog-import",
+    label: "Importer le catalogue",
+    hint: "Fichier CSV ou Excel",
+    href: "/admin/catalogue/import",
+    keywords: "import csv excel xlsx fichier",
+    permission: "catalog.write",
+  },
+  {
     key: "stock",
     label: "Stock",
     hint: "Niveaux et ajustements",

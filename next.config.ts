@@ -24,6 +24,11 @@ const nextConfig: NextConfig = {
       "./public/brand/marks/horizontal-lockup-obsidian.svg",
     ],
   },
+  experimental: {
+    // Import du catalogue (D-051) : fichier de 2 Mo au plus, encodé en multipart ; la
+    // limite par défaut (1 Mo) refuserait un fichier valide. Taille revérifiée côté serveur.
+    serverActions: { bodySizeLimit: "3mb" },
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [360, 414, 640, 768, 1024, 1280, 1536, 1920],

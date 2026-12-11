@@ -25,7 +25,7 @@ versionnées dans `supabase/migrations/`, toutes **appliquées et testées** (`p
 | Clients & livraison | `customers` (invités possibles), `addresses` (repère/landmark), `delivery_zones`                                                                         |
 | Commandes           | `orders`, `order_items`, `order_events`, `order_documents` (D-048), `order_status_history`, `payments`, `shipments`                                      |
 | Engagement          | `promotions`, `promo_codes`, `wishlist_items`, `return_requests`, `return_items`, `warranty_claims`                                                      |
-| Plateforme          | `settings`, `analytics_events`, `audit_log`                                                                                                              |
+| Plateforme          | `settings`, `analytics_events`, `audit_log`, `catalog_import_batches` (D-051)                                                                            |
 
 Choix notables :
 
@@ -52,6 +52,9 @@ Choix notables :
 
 - Catalogue : `status` draft/active/archived (+ `archived_at`) ; `ON DELETE RESTRICT` dès qu'un
   historique existe. Les commandes survivent à la suppression d'une variante (`SET NULL` + copie).
+- Imports du catalogue (D-051) : lot `staged` purgé après 7 jours ; lot `applied` conservé avec son
+  rapport. `private.purge_demo_data()` supprime les lots fictifs et archive (sans supprimer) un
+  produit fictif encore cité par une commande conservée (lignes de commande immuables).
 - Clients : suppression du compte ⇒ `customers.user_id` à NULL (commandes conservées).
   Politique de conservation / anonymisation RGPD-CDP à définir (loi sénégalaise n° 2008-12).
 

@@ -1,4 +1,4 @@
-import { Plus, Search } from "lucide-react";
+import { FileUp, Plus, Search } from "lucide-react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 
@@ -68,10 +68,16 @@ export default async function AdminCatalogPage({ searchParams }: { searchParams:
         description="Produits relevés sur le site officiel et brouillons de l'équipe. Toute création est fictive en démonstration."
         actions={
           canWrite ? (
-            <ButtonLink href="/admin/catalogue/nouveau">
-              <Plus aria-hidden="true" className="size-4" />
-              Nouveau produit
-            </ButtonLink>
+            <div className="flex flex-wrap gap-2">
+              <ButtonLink href="/admin/catalogue/import" variant="secondary">
+                <FileUp aria-hidden="true" className="size-4" />
+                Importer
+              </ButtonLink>
+              <ButtonLink href="/admin/catalogue/nouveau">
+                <Plus aria-hidden="true" className="size-4" />
+                Nouveau produit
+              </ButtonLink>
+            </div>
           ) : null
         }
       />

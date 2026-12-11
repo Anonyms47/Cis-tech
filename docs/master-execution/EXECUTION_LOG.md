@@ -290,3 +290,29 @@ Date UTC : 2026-12-11 | Commit de départ : `c5992f2`.
   y sont installées.
 - Résultats locaux : `pnpm check` (328 unitaires, aucun secret), E2E Chromium + Android
   126 réussis, 2 ignorés volontairement. La confirmation multi-navigateurs viendra de la CI.
+
+## Entrée 13 — CI n°11 verte, import du catalogue CSV/XLSX (AD-02, D-051)
+
+Date UTC : 2026-12-11 | Commit de départ : `03fb9cb`.
+
+- CI n°11 (commit `03fb9cb`) : 5 jobs verts, E2E sur 5 navigateurs **314 réussis, 6 ignorés
+  volontairement, aucun test instable** (aucun second essai) ; durée ramenée de 5,5 à 3,5 min.
+  La correction de l'hydratation (entrée 12) est confirmée sur Firefox, Safari et iPhone.
+- Import du catalogue : migration `20261211120000_catalog_import.sql`, page
+  `/admin/catalogue/import`, modèle CSV et rapport CSV par routes privées, lien « Importer »
+  sur le catalogue et raccourci « Importer le catalogue » dans la recherche globale.
+  Dépendances ajoutées : `read-excel-file` 9.3.25 et `fflate` 0.8.4 (MIT, audit sans
+  vulnérabilité).
+- Défauts trouvés et corrigés pendant le développement : « [DÉMO] Chargeur » et
+  « [demo] chargeur » pris pour un conflit (la première écriture fait désormais foi) ; la purge
+  de démonstration échouait si un produit fictif figurait dans une commande conservée (le
+  produit est maintenant archivé ; anomalie notée lors de AD-05) ; directive ESLint inutile
+  retirée ; tableau de l'aperçu défilant sans être focalisable (violation axe sur mobile,
+  rendu focalisable et nommé) ; libellé « Mise à jours » ; colonne « Détail » hors écran sur
+  mobile (cartes par ligne sous 640 px).
+- Résultats locaux : `pnpm check` (342 unitaires, aucun secret), `pnpm test:db` (dont 27
+  assertions `95_catalog_import`, 52 tests d'intégration dont 7 pour l'import avec un vrai
+  classeur XLSX), E2E Chromium + Android **130 réussis, 2 ignorés volontairement**. Contrôle
+  visuel 1440 et 390 px : aucun débordement, aucune erreur console.
+- Non fait : migration `catalog_import` sur le projet Supabase de démonstration (accord à
+  demander) ; confirmation Firefox, Safari et iPhone par la CI après envoi.

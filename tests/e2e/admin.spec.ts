@@ -554,6 +554,84 @@ test.describe("console d'équipe — catalogue", () => {
   });
 });
 
+test.describe("console d'équipe — import du catalogue", () => {
+  test("CSV : aperçu sans écriture, rejet expliqué, confirmation, rapport téléchargeable", async ({
+    page,
+  }, testInfo) => {
+    const name = `[DÉMO] Import E2E ${testInfo.project.name} ${randomUUID().slice(0, 6)}`;
+    const csv = [
+      "produit;variante;prix_xof;categorie",
+      `${name};Noir;4 500;Trépieds`,
+      `${name};Blanc;4 500;Trépieds`,
+      `${name} sans prix;Noir;;Trépieds`,
+    ].join("\r\n");
+    await loginAs(page, "catalogue", "/admin/catalogue");
+    await page.getByRole("link", { name: "Importer" }).click();
+    await expect(page).toHaveURL(/\/admin\/catalogue\/import$/);
+    await waitForConsole(page);
+    await expectNoA11yViolations(page);
+
+    await page.getByLabel(/Fichier à importer/).setInputFiles({
+      name: "import-e2e.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from(csv, "utf8"),
+    });
+    await page.getByRole("button", { name: "Analyser le fichier" }).click();
+    await expect(page).toHaveURL(/\/admin\/catalogue\/import\?lot=[0-9a-f-]{36}$/);
+    await waitForConsole(page);
+    await expect(page.getByRole("heading", { level: 1, name: "Aperçu de l'import" })).toBeVisible();
+    await expect(
+      page
+        .getByText("Prix obligatoire pour une création.", { exact: false })
+        .filter({ visible: true }),
+    ).toBeVisible();
+    await expectNoA11yViolations(page);
+
+    // Rien n'est encore au catalogue.
+    await page.goto(`/admin/catalogue?q=${encodeURIComponent(name)}`);
+    await expect(page.getByRole("link", { name })).toHaveCount(0);
+    await page.goBack();
+    await waitForConsole(page);
+
+    await page.getByRole("link", { name: "Rejets" }).click();
+    // Tableau (bureau) ou cartes (mobile) : seul le badge visible compte.
+    await expect(page.getByText("Rejetée", { exact: true }).filter({ visible: true })).toHaveCount(
+      1,
+    );
+    await expect(page.getByText("Création", { exact: true }).filter({ visible: true })).toHaveCount(
+      0,
+    );
+
+    await page.getByRole("button", { name: "Appliquer 2 lignes" }).click();
+    const dialog = page.getByRole("dialog", { name: "Appliquer l'import ?" });
+    await expect(dialog.getByText("1 ligne rejetée")).toBeVisible();
+    await dialog.getByRole("button", { name: "Confirmer l'import" }).click();
+    await expect(page.getByRole("heading", { name: "Import appliqué" })).toBeVisible();
+
+    const download = page.waitForEvent("download");
+    await page.getByRole("link", { name: "Télécharger le rapport (CSV)" }).click();
+    const report = await (await download).createReadStream();
+    const chunks: Buffer[] = [];
+    for await (const chunk of report) chunks.push(chunk as Buffer);
+    const text = Buffer.concat(chunks).toString("utf8");
+    expect(text).toContain("Création");
+    expect(text).toContain("Rejetée");
+
+    await page.getByRole("link", { name: /import-e2e/ }).click();
+    await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+    await expect(page.getByText("Brouillon", { exact: true }).first()).toBeVisible();
+  });
+
+  test("service client : import refusé, modèle refusé", async ({ page }) => {
+    await loginAs(page, "service-client", "/admin/catalogue");
+    await expect(page.getByRole("link", { name: "Importer" })).toHaveCount(0);
+    await page.goto("/admin/catalogue/import");
+    await expect(page.getByRole("heading", { name: "Accès non autorisé" })).toBeVisible();
+    const response = await page.request.get("/admin/catalogue/import/modele");
+    expect(response.status()).toBe(403);
+  });
+});
+
 test.describe("console d'équipe — recherche globale", () => {
   test("Ctrl+K : une commande retrouvée par son numéro s'ouvre au clavier", async ({ page }) => {
     const order = await createDemoOrder();
