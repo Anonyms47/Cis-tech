@@ -21,8 +21,10 @@ select tests.assert_fails(
   '23514', 'prix barré inférieur au prix courant refusé (fausse promotion)');
 select tests.assert_fails($$insert into public.customers (full_name, phone) values ('X', '771234567')$$,
   '23514', 'téléphone non E.164 refusé');
-select tests.assert_fails($$update public.delivery_zones set fee_xof = null where slug = 'demo-zone-a'$$,
-  '23514', 'zone active sans tarif refusée');
+-- D-057 : une zone active peut avoir un tarif inconnu (« à confirmer », jamais 0 implicite) ;
+-- un tarif négatif reste refusé par le domaine amount_xof.
+select tests.assert_fails($$update public.delivery_zones set fee_xof = -1 where slug = 'demo-zone-a'$$,
+  '23514', 'tarif de zone négatif refusé');
 
 -- Copie figée des prix de commande.
 update public.product_variants set price_xof = 99999 where sku = 'DEMO-PWR-001';
