@@ -19,7 +19,9 @@ import {
   type CatalogFailure,
   createProduct,
   saveBrand,
+  saveDevice,
   saveVariant,
+  setCompatibility,
   setProductBrand,
   setProductStatus,
   setVariantBarcode,
@@ -273,5 +275,70 @@ export async function setVariantBarcodeAction(input: unknown): Promise<CatalogAc
     return { ok: true, version: outcome.version, barcode: outcome.barcode };
   } catch (error) {
     return failure(error, "admin.catalog_barcode_failed");
+  }
+}
+
+const deviceSchema = z.object({
+  deviceId: z.uuid().nullable(),
+  name: z.string().trim().min(1, "Le nom est obligatoire.").max(120, "120 caractères au plus."),
+  family: z.string().trim().max(60, "60 caractères au plus.").nullable(),
+});
+
+export async function saveDeviceAction(input: unknown): Promise<CatalogActionResult> {
+  try {
+    if (!(await enforceRateLimit("staffAction")).allowed) throw new AppError("RATE_LIMITED");
+    const parsed = deviceSchema.safeParse(input);
+    if (!parsed.success) return invalid(parsed.error);
+    const { userId } = await requirePermission("catalog.write");
+    const { deviceId, name, family } = parsed.data;
+    const outcome = await saveDevice(userId, deviceId, name, family === "" ? null : family);
+    if (!outcome.ok) return fromOutcome(outcome);
+    revalidatePath("/admin/catalogue/appareils");
+    // Un modèle renommé change les fiches, le Finder et la recherche par appareil.
+    revalidatePath("/", "layout");
+    logger.info("admin.catalog_device_saved", { created: deviceId === null, demo: outcome.isDemo });
+    return { ok: true, id: outcome.id, isDemo: outcome.isDemo };
+  } catch (error) {
+    return failure(error, "admin.catalog_device_failed");
+  }
+}
+
+const compatibilitySchema = ref.extend({
+  deviceId: z.uuid("Choisissez un modèle d'appareil de la liste."),
+  status: z.enum(["confirmed", "incompatible"]).nullable(),
+  evidence: z.string().trim().max(300, "300 caractères au plus.").nullable(),
+});
+
+export async function setCompatibilityAction(input: unknown): Promise<CatalogActionResult> {
+  try {
+    if (!(await enforceRateLimit("staffAction")).allowed) throw new AppError("RATE_LIMITED");
+    const parsedRef = ref.safeParse(input);
+    if (!parsedRef.success) throw new AppError("VALIDATION");
+    const parsed = compatibilitySchema.safeParse(input);
+    if (!parsed.success) return invalid(parsed.error);
+    if (parsed.data.status !== null && (parsed.data.evidence ?? "").length < 10) {
+      return {
+        ok: false,
+        message: "Vérifiez les champs signalés.",
+        fieldErrors: { evidence: "Décrivez la vérification faite (10 caractères au moins)." },
+      };
+    }
+    const { userId } = await requirePermission("catalog.write");
+    const { productId, version, slug, deviceId, status, evidence } = parsed.data;
+    const outcome = await setCompatibility(userId, {
+      productId,
+      expectedVersion: version,
+      deviceId,
+      status,
+      evidence: status === null ? null : evidence,
+    });
+    revalidateCatalog(productId, slug);
+    if (!outcome.ok) return fromOutcome(outcome);
+    // La recherche par appareil et le Finder lisent les compatibilités.
+    revalidatePath("/", "layout");
+    logger.info("admin.catalog_compatibility_set", { status: status ?? "removed" });
+    return { ok: true, version: outcome.version };
+  } catch (error) {
+    return failure(error, "admin.catalog_compatibility_failed");
   }
 }

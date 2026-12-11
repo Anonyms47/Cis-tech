@@ -9,6 +9,7 @@ import { parseDescription } from "@/features/catalog/description";
 import { editedFieldsText, observedFieldsText } from "@/features/catalog/provenance";
 import { catalogHref } from "@/features/catalog/query-params";
 import { getProductBySlug, getRelatedProducts } from "@/features/catalog/server/catalog";
+import type { ProductDetail } from "@/features/catalog/types";
 import { formatDate } from "@/lib/locale/dates";
 
 type PageProps = {
@@ -131,17 +132,7 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
             Informations pratiques
           </h2>
           <dl className="divide-y divide-line border-y border-line text-sm">
-            {product.compatibility.length > 0 ? (
-              <div className="flex flex-col gap-2 py-4">
-                <dt className="font-semibold">Modèles proposés</dt>
-                <dd className="flex flex-col gap-2 text-fg-muted">
-                  <span>{product.compatibility.map((c) => c.device).join(", ")}</span>
-                  <span className="text-xs text-fg-subtle">
-                    Modèles déclarés par le vendeur ; non vérifiés par Drifty.
-                  </span>
-                </dd>
-              </div>
-            ) : null}
+            <CompatibilityRows compatibility={product.compatibility} />
             {product.brand ? (
               <div className="grid grid-cols-[9rem_1fr] gap-3 py-4">
                 <dt className="font-semibold">Marque</dt>
@@ -198,6 +189,54 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
             </ul>
           </Container>
         </section>
+      ) : null}
+    </>
+  );
+}
+
+/**
+ * Compatibilités par origine (D-054) : déclaration du vendeur (non testée) d'un côté,
+ * vérification de l'équipe avec sa preuve de l'autre ; aucune ligne = inconnu, rien n'est
+ * déduit. Une vérification fictive de démonstration est signalée comme telle.
+ */
+function CompatibilityRows({ compatibility }: { compatibility: ProductDetail["compatibility"] }) {
+  const vendor = compatibility.filter((c) => c.basis === "vendor_listing");
+  const verified = compatibility.filter((c) => c.basis === "staff_verified");
+  return (
+    <>
+      {vendor.length > 0 ? (
+        <div className="flex flex-col gap-2 py-4">
+          <dt className="font-semibold">Modèles proposés</dt>
+          <dd className="flex flex-col gap-2 text-fg-muted">
+            <span>{vendor.map((c) => c.device).join(", ")}</span>
+            <span className="text-xs text-fg-subtle">
+              Modèles déclarés par le vendeur ; non vérifiés par Drifty.
+            </span>
+          </dd>
+        </div>
+      ) : null}
+      {verified.length > 0 ? (
+        <div className="flex flex-col gap-2 py-4">
+          <dt className="font-semibold">Compatibilité vérifiée</dt>
+          <dd>
+            <ul className="flex flex-col gap-3">
+              {verified.map((c) => (
+                <li key={c.device} className="flex flex-col gap-1">
+                  <span className="text-fg">
+                    {c.device} :{" "}
+                    <strong className="font-semibold">
+                      {c.status === "confirmed" ? "compatible" : "non compatible"}
+                    </strong>
+                    {c.isDemo ? (
+                      <span className="ml-2 text-xs font-semibold">[DÉMO] fictive</span>
+                    ) : null}
+                  </span>
+                  <span className="text-xs text-fg-muted">Vérification : {c.evidence}</span>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
       ) : null}
     </>
   );

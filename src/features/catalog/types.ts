@@ -76,10 +76,17 @@ export interface ProductDetail extends ProductCard {
   brand: { name: string; isDemo: boolean } | null;
   variants: ProductVariant[];
   images: (ProductImage & { variantId: string | null })[];
+  /**
+   * Compatibilités connues (aucune ligne = inconnu, jamais déduit). `basis` : déclaration du
+   * vendeur relevée sur le site officiel (non testée) ou vérification de l'équipe (preuve
+   * décrite) ; `isDemo` : vérification fictive de démonstration.
+   */
   compatibility: {
     device: string;
     status: "confirmed" | "incompatible" | "unknown";
     evidence: string;
+    basis: "vendor_listing" | "staff_verified";
+    isDemo: boolean;
   }[];
   /**
    * Relevé sur le site officiel. `editedFields` : champs relevés puis modifiés par l'équipe

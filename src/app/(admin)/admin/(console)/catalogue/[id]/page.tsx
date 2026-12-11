@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BarcodeEditor, BrandPicker } from "@/components/admin/catalog/brand-barcode";
+import { CompatibilityForm, CompatibilityList } from "@/components/admin/catalog/compatibility";
 import { ProductForm } from "@/components/admin/catalog/product-form";
 import { ProductStatusControls } from "@/components/admin/catalog/product-status";
 import { ProductStatusPill } from "@/components/admin/catalog/status-pill";
@@ -15,9 +16,12 @@ import { editedFieldsText } from "@/features/catalog/provenance";
 import {
   type AdminProduct,
   type AdminVariant,
+  catalogEditsAreDemo,
   getAdminProduct,
   listBrands,
   listCategoryOptions,
+  listDevices,
+  listProductCompatibility,
 } from "@/features/catalog/server/admin-catalog";
 import { formatXof, toXof } from "@/lib/commerce/money";
 import { formatDate, formatShortDateTime } from "@/lib/locale/dates";
@@ -43,10 +47,13 @@ export default async function AdminProductPage({
   const { id } = await params;
   if (!UUID.test(id)) notFound();
   const canSeeCosts = session.permissions.has("margins.view");
-  const [product, categories, brands] = await Promise.all([
+  const [product, categories, brands, devices, compatibility, editsAreDemo] = await Promise.all([
     getAdminProduct(session.userId, id, canSeeCosts),
     listCategoryOptions(session.userId),
     listBrands(session.userId),
+    listDevices(session.userId),
+    listProductCompatibility(session.userId, id),
+    catalogEditsAreDemo(session.userId),
   ]);
   if (!product) notFound();
   const created = (await searchParams).cree === "1";
@@ -126,6 +133,38 @@ export default async function AdminProductPage({
 
             <Panel title="Codes-barres (facultatifs)">
               <BarcodesSection product={product} editable={editable} />
+            </Panel>
+
+            <Panel title="Compatibilité appareils">
+              <div className="flex flex-col gap-4">
+                <CompatibilityList
+                  product={{ productId: product.id, slug: product.slug, version: product.version }}
+                  rows={compatibility}
+                  editable={editable}
+                  sourceLocked={editsAreDemo}
+                />
+                {editable ? (
+                  <CompatibilityForm
+                    product={{
+                      productId: product.id,
+                      slug: product.slug,
+                      version: product.version,
+                    }}
+                    devices={devices}
+                    lockedDeviceIds={
+                      editsAreDemo
+                        ? compatibility.filter((c) => !c.isDemo).map((c) => c.deviceId)
+                        : []
+                    }
+                  />
+                ) : null}
+                <Link
+                  href="/admin/catalogue/appareils"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-interactive underline-offset-4 hover:underline"
+                >
+                  {canWrite ? "Gérer les appareils" : "Voir les appareils"}
+                </Link>
+              </div>
             </Panel>
 
             <Panel title="Informations">

@@ -601,6 +601,58 @@ test.describe("console d'équipe — marques et codes-barres", () => {
   });
 });
 
+test.describe("console d'équipe — compatibilité appareils", () => {
+  test("modèle fictif créé ; vérification avec preuve obligatoire, puis retrait", async ({
+    page,
+  }, testInfo) => {
+    const suffix = `${testInfo.project.name} ${randomUUID().slice(0, 6)}`;
+    const device = `[DÉMO] Téléphone E2E ${suffix}`;
+    await loginAs(page, "catalogue", "/admin/catalogue/appareils");
+    await page.getByLabel("Nom du nouveau modèle").fill(device);
+    await page.getByLabel("Famille (facultatif)").fill("Téléphones");
+    await page.getByRole("button", { name: "Créer le modèle" }).click();
+    await expect(page.getByText("Modèle créé (fictif, démonstration).")).toBeVisible();
+    await expect(page.getByLabel(`Nom du modèle ${device}`)).toBeVisible();
+    // Les modèles relevés sur le site officiel ne sont pas renommables en démonstration.
+    await expect(page.getByLabel("Nom du modèle AirPods 4")).toHaveCount(0);
+    await expectNoA11yViolations(page);
+
+    await page.goto("/admin/catalogue/nouveau");
+    await waitForConsole(page);
+    await page.getByLabel("Nom du produit").fill(`[DÉMO] Produit compatibilité E2E ${suffix}`);
+    await page.getByLabel("Prix (F CFA)").fill("6 000");
+    await page.getByRole("button", { name: "Créer le brouillon" }).click();
+    await expect(page).toHaveURL(/\/admin\/catalogue\/[0-9a-f-]{36}\?cree=1$/);
+    await waitForConsole(page);
+    await expect(page.getByText("Aucune compatibilité connue")).toBeVisible();
+
+    await page
+      .getByLabel("Modèle d'appareil")
+      .selectOption({ label: `Téléphones — ${device} [DÉMO]` });
+    await page.getByLabel("Résultat de la vérification").selectOption({ label: "Non compatible" });
+    await page.getByLabel("Comment l'avez-vous vérifié ?").fill("court");
+    await page.getByRole("button", { name: "Enregistrer la vérification" }).click();
+    await expect(
+      page.getByText("Décrivez la vérification faite (10 caractères au moins)."),
+    ).toBeVisible();
+
+    await page
+      .getByLabel("Comment l'avez-vous vérifié ?")
+      .fill("Essai fictif : le connecteur ne s'insère pas");
+    await page.getByRole("button", { name: "Enregistrer la vérification" }).click();
+    await expect(page.getByText("Vérification enregistrée.")).toBeVisible();
+    await expect(page.locator("[aria-busy=true]")).toHaveCount(0);
+    const row = page.getByRole("listitem").filter({ hasText: device });
+    await expect(row.getByText("Non compatible", { exact: true })).toBeVisible();
+    await expect(row.getByText("[DÉMO]", { exact: true })).toBeVisible();
+    await expect(row.getByText(/Vérifiée par l'équipe — Essai fictif/)).toBeVisible();
+    await expectNoA11yViolations(page);
+
+    await row.getByRole("button", { name: /^Retirer/ }).click();
+    await expect(page.getByText("Aucune compatibilité connue")).toBeVisible();
+  });
+});
+
 test.describe("console d'équipe — import du catalogue", () => {
   test("CSV : aperçu sans écriture, rejet expliqué, confirmation, rapport téléchargeable", async ({
     page,

@@ -242,8 +242,10 @@ export const getProductBySlug = cache(async (slug: string): Promise<ProductDetai
         select storage_path, alt_text, width, height, presentation, variant_id
         from public.product_images where product_id = ${row.id}
         order by position`;
-    const compatibility = await tx<{ name: string; status: string; evidence: string }[]>`
-        select d.name, pc.status, pc.evidence
+    const compatibility = await tx<
+      { name: string; status: string; evidence: string; basis: string; is_demo: boolean }[]
+    >`
+        select d.name, pc.status, pc.evidence, pc.basis, pc.is_demo
         from public.product_compatibility pc
         join public.device_models d on d.id = pc.device_model_id
         where pc.product_id = ${row.id}
@@ -275,6 +277,8 @@ export const getProductBySlug = cache(async (slug: string): Promise<ProductDetai
         device: c.name,
         status: c.status as "confirmed" | "incompatible" | "unknown",
         evidence: c.evidence,
+        basis: c.basis as "vendor_listing" | "staff_verified",
+        isDemo: c.is_demo,
       })),
       source: source
         ? {
@@ -479,7 +483,10 @@ export async function listProductsBySlugs(slugs: readonly string[]): Promise<Pro
   });
 }
 
-/** Modèles d'appareils ayant au moins une compatibilité déclarée, par famille. */
+/**
+ * Modèles d'appareils ayant au moins une compatibilité confirmée, par famille. Les
+ * vérifications fictives de démonstration ne guident jamais le choix (D-054).
+ */
 export async function listDeviceModels(): Promise<
   { slug: string; name: string; family: string | null; productCount: number }[]
 > {
@@ -490,6 +497,7 @@ export async function listDeviceModels(): Promise<
       select dm.slug, dm.name, dm.family, count(distinct p.id)::integer as product_count
         from public.device_models dm
         join public.product_compatibility pc on pc.device_model_id = dm.id and pc.status = 'confirmed'
+                                             and not pc.is_demo
         join public.products p on p.id = pc.product_id
        group by dm.id
        order by dm.family nulls last, dm.name`;
@@ -502,7 +510,7 @@ export async function listDeviceModels(): Promise<
   });
 }
 
-/** Produits publiés déclarés compatibles avec un modèle d'appareil (déclaration vendeur). */
+/** Produits publiés confirmés compatibles avec un modèle d'appareil (hors fictif). */
 export async function listProductsForDevice(deviceSlug: string): Promise<ProductCard[]> {
   return withActor(asVisitor, async (tx) => {
     const rows = await tx<CardRow[]>`
@@ -510,7 +518,8 @@ export async function listProductsForDevice(deviceSlug: string): Promise<Product
       from public.products p ${CARD_JOINS(tx)}
       where exists (select 1 from public.product_compatibility pc
                       join public.device_models dm on dm.id = pc.device_model_id
-                     where pc.product_id = p.id and pc.status = 'confirmed' and dm.slug = ${deviceSlug})
+                     where pc.product_id = p.id and pc.status = 'confirmed' and not pc.is_demo
+                       and dm.slug = ${deviceSlug})
       order by pv.price_min, p.name`;
     const availability = await availabilityFor(
       tx,

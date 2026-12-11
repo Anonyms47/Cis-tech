@@ -374,3 +374,24 @@ Date UTC : 2026-12-11 | Commit de départ : `20ef1c4`.
 - Migration `catalog_brands_barcodes` installée sur `cis-tech-demo` avec l'accord de
   l'utilisateur ; droits et refus vérifiés dans une transaction annulée, 3 alertes de l'audit de
   sécurité attendues (détail dans `DATABASE_SCHEMA.md`). 25 migrations sur 25 installées.
+
+## Entrée 17 — Compatibilité appareils vérifiée (AD-02, ST-04, D-054)
+
+Date UTC : 2026-12-11 | Commit de départ : `df987e8`.
+
+- Console : panneau « Compatibilité appareils » sur la fiche produit (modèle, résultat,
+  preuve obligatoire ; retrait = retour à « inconnu ») et page `/admin/catalogue/appareils`
+  (création, renommage des modèles de l'équipe). Raccourcis « Marques » et « Appareils »
+  ajoutés à la recherche globale.
+- Boutique : « Modèles proposés » (déclaration du vendeur, inchangée) séparés de
+  « Compatibilité vérifiée » (équipe, avec la preuve, « [DÉMO] fictive » si fictive). Le Finder
+  et la recherche par appareil ignorent les vérifications fictives.
+- Défauts corrigés en cours : espaces multiples conservés dans la preuve (réduits en base) ;
+  libellé « Résultat » en double sur la fiche (renommé) ; mention « déclaration du vendeur »
+  répétée deux fois dans la console.
+- Résultats locaux : `pnpm check` (344 unitaires, aucun secret), `pnpm test:db` (28 nouvelles
+  assertions SQL, 63 tests d'intégration dont 3 nouveaux), E2E Chromium + Android **136
+  réussis, 2 ignorés volontairement**. Contrôle visuel 1440 et 390 px (page Appareils, panneau
+  console, fiche publique) : aucun débordement, aucune erreur console.
+- Migration `catalog_compatibility` à installer sur le projet Supabase de démonstration
+  (accord requis).

@@ -18,6 +18,7 @@ const EDITED_LABELS: Record<string, string> = {
   warranty: "garantie",
   variants: "variantes",
   brand: "marque",
+  compatibility: "compatibilité",
 };
 
 function frenchList(items: readonly string[]): string {

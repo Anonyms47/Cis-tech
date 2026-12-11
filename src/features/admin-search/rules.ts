@@ -97,6 +97,22 @@ export const SEARCH_SHORTCUTS: readonly SearchShortcut[] = [
     permission: "catalog.write",
   },
   {
+    key: "catalog-brands",
+    label: "Marques",
+    hint: "Gestion des marques",
+    href: "/admin/catalogue/marques",
+    keywords: "marque fabricant",
+    permission: "catalog.read",
+  },
+  {
+    key: "catalog-devices",
+    label: "Appareils",
+    hint: "Modèles pour la compatibilité",
+    href: "/admin/catalogue/appareils",
+    keywords: "compatibilité modèle téléphone écouteurs",
+    permission: "catalog.read",
+  },
+  {
     key: "stock",
     label: "Stock",
     hint: "Niveaux et ajustements",

@@ -332,6 +332,24 @@ const HINTS: Record<string, { message: string; field?: string; conflict?: boolea
   },
   brand_exists: { message: "Une marque porte déjà ce nom.", field: "name" },
   invalid_brand: { message: "Choisissez une marque active de la liste.", field: "brandId" },
+  device_exists: { message: "Un modèle d'appareil porte déjà ce nom.", field: "name" },
+  source_device: {
+    message: "Modèle relevé sur le site officiel : il garde son nom en démonstration.",
+    field: "name",
+  },
+  invalid_device: { message: "Choisissez un modèle d'appareil de la liste.", field: "deviceId" },
+  invalid_compat_status: {
+    message: "Choisissez « compatible » ou « non compatible ».",
+    field: "status",
+  },
+  evidence_required: {
+    message: "Décrivez la vérification faite (10 caractères au moins).",
+    field: "evidence",
+  },
+  source_compat: {
+    message:
+      "Déclaration relevée sur le site officiel : elle ne peut être ni modifiée ni retirée en démonstration.",
+  },
 };
 
 function mapError(error: unknown): CatalogFailure {
@@ -573,4 +591,142 @@ export async function setVariantBarcode(
   } catch (error) {
     return mapError(error);
   }
+}
+
+// ---------------------------------------------------------------------------------------
+// Compatibilité appareils (D-054)
+// ---------------------------------------------------------------------------------------
+
+export interface DeviceRow {
+  id: string;
+  slug: string;
+  name: string;
+  family: string | null;
+  isDemo: boolean;
+  productCount: number;
+}
+
+export async function listDevices(userId: string): Promise<DeviceRow[]> {
+  return withActor(asUser(userId), async (tx) => {
+    const rows = await tx<
+      {
+        id: string;
+        slug: string;
+        name: string;
+        family: string | null;
+        is_demo: boolean;
+        product_count: number;
+      }[]
+    >`
+      select d.id, d.slug::text as slug, d.name, d.family, d.is_demo,
+             (select count(*)::int from public.product_compatibility pc
+               where pc.device_model_id = d.id) as product_count
+      from public.device_models d
+      order by d.family nulls last, private.normalize_search(d.name)`;
+    return rows.map((r) => ({
+      id: r.id,
+      slug: r.slug,
+      name: r.name,
+      family: r.family,
+      isDemo: r.is_demo,
+      productCount: r.product_count,
+    }));
+  });
+}
+
+export async function saveDevice(
+  userId: string,
+  deviceId: string | null,
+  name: string,
+  family: string | null,
+): Promise<CatalogOutcome<{ id: string; isDemo: boolean }>> {
+  try {
+    const [row] = await withActor(
+      asUser(userId),
+      (tx) => tx<{ r: { id: string; is_demo: boolean } }[]>`
+        select public.catalog_device_save(${deviceId}::uuid, ${name}, ${family}) as r`,
+    );
+    if (!row) throw new Error("modèle non enregistré");
+    return { ok: true, id: row.r.id, isDemo: row.r.is_demo };
+  } catch (error) {
+    return mapError(error);
+  }
+}
+
+export interface CompatibilityRow {
+  deviceId: string;
+  device: string;
+  status: "confirmed" | "incompatible" | "unknown";
+  basis: "vendor_listing" | "staff_verified";
+  evidence: string;
+  isDemo: boolean;
+  updatedAt: Date;
+}
+
+export async function listProductCompatibility(
+  userId: string,
+  productId: string,
+): Promise<CompatibilityRow[]> {
+  return withActor(asUser(userId), async (tx) => {
+    const rows = await tx<
+      {
+        device_id: string;
+        device: string;
+        status: string;
+        basis: string;
+        evidence: string;
+        is_demo: boolean;
+        updated_at: Date;
+      }[]
+    >`
+      select pc.device_model_id as device_id, d.name as device, pc.status, pc.basis, pc.evidence,
+             pc.is_demo, pc.updated_at
+      from public.product_compatibility pc
+      join public.device_models d on d.id = pc.device_model_id
+      where pc.product_id = ${productId}
+      order by d.family nulls last, private.normalize_search(d.name)`;
+    return rows.map((r) => ({
+      deviceId: r.device_id,
+      device: r.device,
+      status: r.status as CompatibilityRow["status"],
+      basis: r.basis as CompatibilityRow["basis"],
+      evidence: r.evidence,
+      isDemo: r.is_demo,
+      updatedAt: r.updated_at,
+    }));
+  });
+}
+
+/** `status` null : retirer la ligne (retour à « inconnu »). */
+export async function setCompatibility(
+  userId: string,
+  input: {
+    productId: string;
+    expectedVersion: number;
+    deviceId: string;
+    status: "confirmed" | "incompatible" | null;
+    evidence: string | null;
+  },
+): Promise<CatalogOutcome<{ version: number }>> {
+  try {
+    const [row] = await withActor(
+      asUser(userId),
+      (tx) => tx<{ r: { version: number } }[]>`
+        select public.catalog_compatibility_set(${input.productId}::uuid, ${input.expectedVersion},
+          ${input.deviceId}::uuid, ${input.status}, ${input.evidence}) as r`,
+    );
+    if (!row) throw new Error("compatibilité non enregistrée");
+    return { ok: true, version: row.r.version };
+  } catch (error) {
+    return mapError(error);
+  }
+}
+
+/** Vrai tant que `catalog.real_edits_enabled` est faux : modifications fictives (démonstration). */
+export async function catalogEditsAreDemo(userId: string): Promise<boolean> {
+  const [row] = await withActor(
+    asUser(userId),
+    (tx) => tx<{ demo: boolean }[]>`select public.catalog_edits_are_demo() as demo`,
+  );
+  return row?.demo ?? true;
 }

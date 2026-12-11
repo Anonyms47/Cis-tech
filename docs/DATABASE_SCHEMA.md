@@ -37,18 +37,19 @@ Choix notables :
 
 ## Intégrité garantie par la base
 
-| Règle                     | Mécanisme                                                                                                                                            |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Totaux cohérents          | `CHECK (total = sous-total − remise + livraison)`, remise ≤ sous-total                                                                               |
-| Prix figés à la commande  | Copie dans `order_items` (nom, SKU, prix unitaire, garantie) ; `line_total` généré ; triggers d'immutabilité des montants et lignes                  |
-| Prix barré honnête        | `compare_at_price_xof > price_xof`                                                                                                                   |
-| Pas de survente           | `0 ≤ reserved ≤ on_hand` ; `private.reserve_stock` = mise à jour conditionnelle atomique (test : 25 réservations concurrentes sur 10 → 10 acceptées) |
-| Traçabilité du stock      | `public.apply_stock_movement` : variation + journal dans la même transaction                                                                         |
-| Zone active ⇒ tarif connu | `CHECK (not is_active or fee_xof is not null)`                                                                                                       |
-| Historique des statuts    | trigger `order_status_history`                                                                                                                       |
-| Codes-barres valides      | `CHECK private.gtin_valid(barcode)` (GTIN-8/12/13/14, clé mod 10) + index unique partiel ; code interne EAN-13 préfixe 20 par séquence               |
-| Marques uniques           | index unique sur `private.normalize_search(btrim(name))` (accents et casse ignorés) ; `brands.is_demo`                                               |
-| Audit                     | triggers sur 18 tables ; valeurs complètes sauf tables à données personnelles (noms de colonnes seulement) ; append-only                             |
+| Règle                     | Mécanisme                                                                                                                                                                         |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Totaux cohérents          | `CHECK (total = sous-total − remise + livraison)`, remise ≤ sous-total                                                                                                            |
+| Prix figés à la commande  | Copie dans `order_items` (nom, SKU, prix unitaire, garantie) ; `line_total` généré ; triggers d'immutabilité des montants et lignes                                               |
+| Prix barré honnête        | `compare_at_price_xof > price_xof`                                                                                                                                                |
+| Pas de survente           | `0 ≤ reserved ≤ on_hand` ; `private.reserve_stock` = mise à jour conditionnelle atomique (test : 25 réservations concurrentes sur 10 → 10 acceptées)                              |
+| Traçabilité du stock      | `public.apply_stock_movement` : variation + journal dans la même transaction                                                                                                      |
+| Zone active ⇒ tarif connu | `CHECK (not is_active or fee_xof is not null)`                                                                                                                                    |
+| Historique des statuts    | trigger `order_status_history`                                                                                                                                                    |
+| Codes-barres valides      | `CHECK private.gtin_valid(barcode)` (GTIN-8/12/13/14, clé mod 10) + index unique partiel ; code interne EAN-13 préfixe 20 par séquence                                            |
+| Compatibilité honnête     | `basis` (vendeur / équipe) ; une vérification de l'équipe est confirmée ou incompatible avec preuve ; inconnu = aucune ligne ; lignes relevées protégées en démonstration (D-054) |
+| Marques uniques           | index unique sur `private.normalize_search(btrim(name))` (accents et casse ignorés) ; `brands.is_demo`                                                                            |
+| Audit                     | triggers sur 18 tables ; valeurs complètes sauf tables à données personnelles (noms de colonnes seulement) ; append-only                                                          |
 
 ## Suppression et archivage
 
