@@ -46,7 +46,7 @@
     "motion": "15.0.2",
     "next": "16.5.1",
     "pdfkit": "0.21.0",
-    "postgres": "3.4.10",
+    "postgres": "4.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "read-excel-file": "9.3.25",
